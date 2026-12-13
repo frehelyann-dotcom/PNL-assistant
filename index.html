@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GOELAND">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=71">
-<link rel="manifest" href="manifest.webmanifest?v=71">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=71">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=72">
+<link rel="manifest" href="manifest.webmanifest?v=72">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=72">
 <meta name="theme-color" content="#F7F3EE">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -1865,7 +1865,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v71 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v72 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -1880,15 +1880,15 @@ button, input, select, textarea { font-family: var(--font-ui); }
       <div class="about-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
       <button class="about-close" onclick="closeAbout()">✕</button>
     </div>
-    <div class="about-title">Les outils du coach · Protocoles PNL</div>
-    <div class="about-lines">
+    <div class="about-title" id="about-titre">Les outils du coach · Protocoles PNL</div>
+    <div class="about-lines" id="about-lignes">
       <div class="about-line"><span class="about-pip r"></span>Je sais quoi faire… mais j'oublie une étape.</div>
       <div class="about-line"><span class="about-pip b"></span>Je doute si je suis dans le bon protocole.</div>
       <div class="about-line"><span class="about-pip y"></span>Je perds le fil en guidant.</div>
       <div class="about-line"><span class="about-pip r"></span>Je manque de précision dans les questions.</div>
       <div class="about-line"><span class="about-pip b"></span>J'utilise toujours les mêmes protocoles et j'aimerais changer.</div>
     </div>
-    <div class="about-cta">Utilisez les critères pour trouver le bon protocole.</div>
+    <div class="about-cta" id="about-cta">Utilisez les critères pour trouver le bon protocole.</div>
     <div class="about-theme">
       <span>Apparence</span>
       <div class="seg" id="theme-seg">
@@ -2007,7 +2007,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 <!-- ECRAN DE CONNEXION (v54) -->
 <div class="pin-overlay" id="login-overlay">
   <div class="pin-box" id="login-box">
-    <img class="login-ico" src="icon-192.png?v=71" alt="" width="72" height="72">
+    <img class="login-ico" src="icon-192.png?v=72" alt="" width="72" height="72">
     <div class="pin-title">GOELAND</div>
     <div class="pin-sub">Connexion</div>
     <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -2139,7 +2139,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v71';
+var APP_VERSION = 'v72';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -4877,7 +4877,52 @@ function resetFilters() {
 // ═══════════════════════════════════════
 // ABOUT POPUP
 // ═══════════════════════════════════════
+// v72 : la fenêtre « à propos » parle de l'outil ouvert ; apparence et installation restent communes
+var TEXTES_APROPOS = {
+  accueil: { titre: 'Les outils du coach', lignes: [
+    'J’ai plusieurs outils et je veux les retrouver au même endroit.',
+    'Je veux ouvrir à chaque client seulement ce qui lui sert.',
+    'Je travaille sur téléphone en séance et sur ordinateur au bureau.'],
+    cta: 'Choisissez un outil sur la page d’accueil.' },
+  protocoles: { titre: 'Les outils du coach · Protocoles PNL', lignes: [
+    'Je sais quoi faire… mais j’oublie une étape.',
+    'Je doute si je suis dans le bon protocole.',
+    'Je perds le fil en guidant.',
+    'Je manque de précision dans les questions.',
+    'J’utilise toujours les mêmes protocoles et j’aimerais changer.'],
+    cta: 'Utilisez les critères pour trouver le bon protocole.' },
+  sante: { titre: 'Les outils du coach · Coaching de santé', lignes: [
+    'Je veux suivre la démarche SCORE sans sauter d’étape.',
+    'Je cherche le protocole qui répond à ce que montre le diagnostic.',
+    'Je veux garder la trace des séances sans jamais écrire le nom du client.',
+    'Je dois faire signer le contrat dès la première séance.'],
+    cta: 'Démarrez une séance avec le code du client.' },
+  epure: { titre: 'Les outils du coach · EPURE', lignes: [
+    'Je veux une image claire de la situation du dirigeant avant de l’accompagner.',
+    'Je veux mesurer son énergie, sa clarté, sa posture, sa décision et son écosystème.',
+    'Je veux qu’il réponde seul, et recevoir ses réponses.'],
+    cta: 'Le questionnaire EPURE arrive dans une prochaine version.' },
+  enneade: { titre: 'Les outils du coach · ENNEADE', lignes: [
+    'Je veux comprendre ce qui fait avancer un dirigeant, pas seulement ce qu’il fait.',
+    'Je veux mon propre questionnaire, pas un test du commerce.',
+    'Je veux recevoir son profil avant la séance de restitution.'],
+    cta: 'Le questionnaire ENNEADE arrive dans une prochaine version.' },
+  gestion: { titre: 'Les outils du coach · Gestion', lignes: [
+    'Je veux corriger une fiche sans toucher au code.',
+    'Je veux ouvrir ou fermer un outil à un compte en un geste.',
+    'Je veux faire évoluer le contrat et les modèles quand ma pratique change.'],
+    cta: 'Tout se règle ici. Réservé aux administrateurs.' }
+};
+function remplirAPropos() {
+  var t = TEXTES_APROPOS[currentView] || TEXTES_APROPOS.accueil, pips = ['r', 'b', 'y'];
+  document.getElementById('about-titre').textContent = t.titre;
+  document.getElementById('about-lignes').innerHTML = t.lignes.map(function(l, i) {
+    return '<div class="about-line"><span class="about-pip ' + pips[i % 3] + '"></span>' + esc(l) + '</div>';
+  }).join('');
+  document.getElementById('about-cta').textContent = t.cta;
+}
 function openAbout() {
+  remplirAPropos();
   document.getElementById('about-overlay').classList.add('open');
   document.getElementById('about-popup').classList.add('open');
 }
