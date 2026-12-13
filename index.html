@@ -1970,6 +1970,65 @@ button, input, select, textarea { font-family: var(--font-ui); }
   .ep-barre { grid-template-columns: 110px 1fr 52px 120px; grid-template-areas: "n b p m"; align-items: center; }
   .ep-bp { text-align: right; }
 }
+/* ═══════════════ v75 : module ENNEADE (réutilise les styles EPURE) ═══════════════ */
+#view-enneade { overflow: hidden; }
+#enneade-content { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--paper); }
+#enneade-content .ep-hero p + p { margin-top: -2px; }
+.en-coach-acces { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--black); border-radius: 14px; padding: 14px 16px; color: var(--black); font-family: var(--font-ui); }
+.en-coach-acces svg { grid-row: 1 / 3; grid-column: 2; color: var(--text-3); }
+.en-ca-t { font-size: 15px; font-weight: 600; } .en-ca-s { font-size: 13px; color: var(--text-3); }
+.en-themes { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.en-theme { border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.en-theme.t1 { border-top-color: var(--red); } .en-theme.t2 { border-top-color: var(--yellow); } .en-theme.t3 { border-top-color: var(--black); }
+.en-theme b { font-size: 14px; font-weight: 600; }
+.en-theme span { font-family: var(--font-txt); font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.en-theme-tete { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.en-theme-tete.t1 { border-left-color: var(--red); } .en-theme-tete.t2 { border-left-color: var(--yellow); } .en-theme-tete.t3 { border-left-color: var(--black); }
+.en-theme-tete b { font-size: 19px; font-weight: 600; color: var(--black); }
+.en-theme-tete span { font-family: var(--font-txt); font-size: 15px; line-height: 1.45; color: var(--text-2); }
+/* Profil */
+.en-rhero { position: relative; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--blue); border-radius: 14px; padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.en-basenum { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--red-txt); margin-top: 4px; }
+.en-rhero h1 { font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--black); max-width: 520px; padding-right: 60px; }
+.en-txt { font-family: var(--font-txt); font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.en-txt + .en-txt { margin-top: 10px; }
+.ep-bloc.en-sec.jaune .ep-bt::before { background: var(--yellow); } .ep-bloc.en-sec.marine .ep-bt::before { background: var(--black); }
+.ep-bloc.en-sec.vert .ep-bt::before { background: var(--green); } .ep-bloc.en-sec.rouge .ep-bt::before { background: var(--red); }
+.ep-bloc.en-sec.bleu .ep-bt::before { background: var(--blue); }
+.en-facette { border-left: 4px solid var(--yellow); padding: 2px 0 2px 12px; margin-top: 12px; }
+.en-facette.b { border-left-color: var(--blue); }
+.en-facette b { display: block; font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 3px; }
+.en-dir { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.en-recos { list-style: none; counter-reset: r; display: flex; flex-direction: column; gap: 10px; }
+.en-recos li { counter-increment: r; position: relative; padding-left: 40px; min-height: 28px; font-family: var(--font-txt); font-size: 15px; line-height: 1.5; color: var(--black); }
+.en-recos li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 28px; height: 28px; line-height: 28px; text-align: center; font: 600 12px var(--font-ui); color: var(--on-blue); background: var(--black); }
+.en-barre .ep-bn { font-weight: 500; } .en-barre.top .ep-bn, .en-barre.top .ep-bp { color: var(--blue-txt); font-weight: 600; }
+.en-n { background: var(--line-2); }
+.en-byline { text-align: center; font-size: 11px; color: var(--text-3); letter-spacing: .04em; padding: 4px 0 0; }
+/* Espace coach */
+.en-coach-bandeau { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: var(--black); }
+.en-coach-bandeau span { flex: 1; }
+.en-maj { border: 1px solid var(--line-2); background: var(--card); color: var(--black); width: 32px; height: 32px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+.en-liste { display: flex; flex-direction: column; gap: 8px; }
+.en-pass { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--black); font-family: var(--font-ui); }
+.en-pass svg { color: var(--text-3); flex-shrink: 0; }
+.en-pass-base { width: 38px; height: 38px; line-height: 38px; text-align: center; flex-shrink: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); font-size: 17px; font-weight: 600; }
+.en-pass-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.en-pass-c { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-pass-s { font-size: 12px; color: var(--text-3); }
+.en-det-bloc + .en-det-bloc { margin-top: 14px; }
+.en-det-t { font-size: 13px; font-weight: 600; color: var(--blue-txt); margin-bottom: 4px; }
+.en-det { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-top: 1px solid var(--line); }
+.en-det-q { font-family: var(--font-txt); font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.en-det-r { font-size: 13px; font-weight: 600; color: var(--black); }
+@media (min-width: 700px) {
+  .en-themes { grid-template-columns: repeat(2, 1fr); }
+  .en-rhero { padding: 28px 28px 24px; } .en-rhero h1 { font-size: 30px; }
+  .en-choix { flex-direction: column; }
+  .en-barre { grid-template-columns: 70px 1fr 52px 1.4fr; }
+  .en-det { flex-direction: row; justify-content: space-between; gap: 16px; } .en-det-r { flex-shrink: 0; max-width: 45%; text-align: right; }
+}
 </style>
 
 </head>
@@ -1985,7 +2044,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v74 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v75 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2093,9 +2152,9 @@ button, input, select, textarea { font-family: var(--font-ui); }
   <!-- v71 : page d'accueil, une fiche par outil ouvert au compte -->
   <div class="view active" id="view-accueil"><div class="acc-scroll" id="accueil-content"><div class="load-st">Chargement…</div></div></div>
 
-  <!-- v70 : outils en préparation, et compte sans outil -->
+  <!-- v75 : EPURE, ENNEADE, et compte sans outil -->
   <div class="view" id="view-epure"><div id="epure-content"></div></div>
-  <div class="view" id="view-enneade"><div class="outil-vide"><h2>ENNEADE</h2><p>L’Ennéagramme professionnel arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
+  <div class="view" id="view-enneade"><div id="enneade-content"></div></div>
   <div class="view" id="view-aucun"><div class="outil-vide"><h2>Aucun outil ouvert</h2><p>Votre compte est bien actif, mais aucun outil ne vous est encore ouvert. Votre coach ou l’administrateur de GOELAND vous donnera accès aux outils de votre abonnement.</p></div></div>
 
   <!-- BOTTOM TAB BAR : remplacée par la page d'accueil en v71, gardée masquée -->
@@ -2259,7 +2318,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v74';
+var APP_VERSION = 'v75';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2390,6 +2449,7 @@ function appliquerDonnees(d) {
   PROFIL_COACH = HAS_SANTE ? (d.profil_coach || null) : null;
   SANTE = HAS_SANTE ? preparerSante(d.sante_contenu) : null;
   EPURE_C = d.epure_contenu || null;
+  ENNEADE_C = d.enneade_contenu || null;  // v75
   if (d.sante === false) { lsDel(NOTES_RAPIDES_KEY); verrouiller(); }  // accès retiré : notes effacées, dossiers déchargés
   appliquerFavoris();
 }
@@ -2437,7 +2497,11 @@ function chargerDepuisServeur() {
       // v73 : contenus EPURE (lot 7), avec la même règle de repli sur la copie précédente
       return chargerEpure().then(function(e) {
         d.epure_contenu = e.acces ? (e.contenu || (DERNIERES_DONNEES && DERNIERES_DONNEES.epure_contenu) || null) : null;
-        return d;
+        // v75 : contenus ENNEADE (lot 8), même règle de repli
+        return chargerEnneade().then(function(n) {
+          d.enneade_contenu = n.acces ? (n.contenu || (DERNIERES_DONNEES && DERNIERES_DONNEES.enneade_contenu) || null) : null;
+          return d;
+        });
       });
     });
   });
@@ -2531,6 +2595,7 @@ function rafraichirAffichage() {
   if (!HAS_SANTE && PS.id) fermerProtoSante();
   if (HAS_SANTE && currentView === 'sante') renderSante();
   if (currentView === 'epure') renderEpure();
+  if (currentView === 'enneade') renderEnneade();
   buildFilters();
   buildCriteriaCards();
   renderProtocols();
@@ -2649,7 +2714,7 @@ function ouvrirSession(user) {
 }
 
 function reinitialiserSession() {
-  COFFRE = null; SEANCE = null; CLIENT_OUVERT = null; EPURE_C = null; epReinit();
+  COFFRE = null; SEANCE = null; CLIENT_OUVERT = null; EPURE_C = null; epReinit(); ENNEADE_C = null; enReinit();
   USER = null; IS_ADMIN = false; HAS_SANTE = false; PROFIL_COACH = null; SANTE = null; COMPTES = null; DERNIERES_DONNEES = null; DONNEES_PRETES = false; HORS_LIGNE = false;
   PROTOCOLES = []; POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
   MES_NOTES = []; MES_FAVORIS = [];
@@ -4857,6 +4922,7 @@ function _rawSwitchView(v) {
   if (v === 'gestion') renderGestion();
   if (v === 'sante') renderSante();
   if (v === 'epure') renderEpure();
+  if (v === 'enneade') renderEnneade();
 }
 
 // ═══════════════════════════════════════
@@ -4890,9 +4956,9 @@ var FICHES_OUTILS = {
   pnl:     { vue: 'protocoles', forme: 'carre', texte: 'Trouver le bon protocole par critères et guider la séance étape par étape.' },
   sante:   { vue: 'sante',      forme: 'rond',  texte: 'Démarche SCORE, protocoles santé, contrat et suivi des clients par code.' },
   epure:   { vue: 'epure',      forme: 'tri',   texte: 'Diagnostic du dirigeant en cinq axes : énergie, clarté, posture, décision, écosystème.' },
-  enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du client et lecture du profil.' }
+  enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du dirigeant, profil transmis au coach.' }
 };
-var OUTILS_EN_PREPARATION = ['enneade'];
+var OUTILS_EN_PREPARATION = [];  // v75 : ENNEADE est en service
 function fichesAccueil() {
   var l = CATALOGUE_OUTILS.filter(function(o) { return aOutil(o.code); }).map(function(o) {
     var f = FICHES_OUTILS[o.code] || { vue: null, forme: 'carre', texte: '' };
@@ -5442,6 +5508,451 @@ function epMailto(mail, coach, objet, corps, octets, r) {
 }
 
 // ═══════════════════════════════════════
+// v75 : MODULE ENNEADE (Ennéagramme professionnel)
+// Contenus lus en base (lot 8), réservés aux comptes qui ont l'accès ENNEADE.
+// La grille de notation n'est jamais envoyée au navigateur : les réponses
+// partent vers la base, qui calcule le score, enregistre la passation sous
+// le compte (aucun nom demandé) et renvoie les scores. Le client voit son
+// profil ; le coach (administrateur) retrouve toutes les passations ici.
+// ═══════════════════════════════════════
+var ENNEADE_C = null;  // contenus {blocs, questions, bases, parametres}
+var EN = { etape: 'accueil', page: 0, rep: null, res: null, manque: null, erreur: '', msg: '', liste: null, listeErr: '', detail: false };
+var EN_LIB_DEFAUT = ['Pas du tout', 'Peu', 'Parfois', 'Souvent', 'Tout à fait'];
+
+function cleEnEnCours() { return 'goeland_enneade_encours:' + suffixeU(); }
+function cleEnProfil() { return 'goeland_enneade_profil:' + suffixeU(); }
+function enParam(k, def) { var p = (ENNEADE_C && ENNEADE_C.parametres) || {}; return p[k] != null && p[k] !== '' ? p[k] : def; }
+function enBlocs() { return (ENNEADE_C && ENNEADE_C.blocs) || []; }
+function enQ() { return (ENNEADE_C && ENNEADE_C.questions) || []; }
+function enBase(n) { return (ENNEADE_C && ENNEADE_C.bases && ENNEADE_C.bases[String(n)]) || null; }
+function enNbQ() { return enQ().reduce(function(a, b) { return a + b.length; }, 0); }
+function enLibs(q) { return q.lbs || enParam('libelles_defaut', EN_LIB_DEFAUT); }
+function enLireEnCours() { try { return JSON.parse(lsGet(cleEnEnCours()) || 'null'); } catch (e) { return null; } }
+function enLireProfil() { try { return JSON.parse(lsGet(cleEnProfil()) || 'null'); } catch (e) { return null; } }
+function enNbReponses(rep) { var n = 0; enQ().forEach(function(b, bi) { b.forEach(function(q, i) { if (rep && rep[bi + '_' + i] !== undefined) n++; }); }); return n; }
+function enReinit() { EN = { etape: 'accueil', page: 0, rep: null, res: null, manque: null, erreur: '', msg: '', liste: null, listeErr: '', detail: false }; }
+function enHaut() { var el = document.getElementById('enneade-content'); if (el) el.scrollTop = 0; }
+
+// ── Lecture serveur (lot 8). Ne bloque jamais le reste de l'appli. ──
+function chargerEnneade() {
+  return sb.rpc('a_module', { m: 'enneade' }).abortSignal(T()).then(function(r) {
+    if (r.error || r.data !== true) return { acces: false };
+    return sb.from('enneade_contenus').select('cle, contenu').abortSignal(T()).then(function(rc) {
+      if (rc.error) return { acces: true, contenu: null };
+      var c = {}; (rc.data || []).forEach(function(x) { c[x.cle] = x.contenu; });
+      return { acces: true, contenu: (c.questions && c.blocs && c.bases) ? c : null };
+    }, function() { return { acces: true, contenu: null }; });
+  }).catch(function(err) {
+    if (estErreurSession(err)) throw err;
+    return { acces: false };
+  });
+}
+
+// ── Affichage ──
+function renderEnneade() {
+  var el = document.getElementById('enneade-content'); if (!el) return;
+  if (!DONNEES_PRETES) { el.innerHTML = '<div class="load-st">Chargement…</div>'; return; }
+  if (!ENNEADE_C) {
+    el.innerHTML = '<div class="outil-vide"><h2>ENNEADE</h2><p>' + (IS_ADMIN
+      ? 'Les contenus ENNEADE ne sont pas encore en base. Exécutez le script « goeland-lot8-enneade.sql » dans Supabase, puis rechargez l’appli.'
+      : 'Le questionnaire n’est pas disponible pour le moment. Vérifiez votre connexion, puis réessayez.') + '</p></div>';
+    return;
+  }
+  if (EN.etape === 'questions' && EN.rep) { el.innerHTML = enHtmlQuestions(); return; }
+  if (EN.etape === 'envoi') { el.innerHTML = enHtmlEnvoi(); return; }
+  if (EN.etape === 'profil' && EN.res) { el.innerHTML = enHtmlProfil(EN.res, false); return; }
+  if (EN.etape === 'coach' && IS_ADMIN) { el.innerHTML = enHtmlCoach(); return; }
+  if (EN.etape === 'passation' && IS_ADMIN && EN.res) { el.innerHTML = enHtmlProfil(EN.res, true); return; }
+  EN.etape = 'accueil';
+  el.innerHTML = enHtmlAccueil();
+}
+
+// ── Présentation ──
+function enHtmlAccueil() {
+  var enCours = enLireEnCours(), dernier = enLireProfil(), n = enNbQ(), coach = enParam('coach_nom', 'Yann Fréhel');
+  var fait = enCours ? enNbReponses(enCours.rep) : 0;
+  var h = '<div class="ep-hero"><div class="ep-formes" aria-hidden="true"><span class="f-r"></span><span class="f-c"></span><span class="f-t"></span></div>' +
+    '<div class="ep-sur">ENNEADE · Moi dirigeant</div>' +
+    '<h1>Ce questionnaire ouvre le capot.</h1>' +
+    '<p>Il explore comment vous fonctionnez vraiment quand vous dirigez, pas comment vous pensez devoir fonctionner.</p>' +
+    '<p>Il n’y a pas de bonnes ou de mauvaises réponses. Répondez avec votre premier mouvement, en vous basant sur ce que vous faites vraiment au quotidien, pas sur ce que vous aimeriez faire.</p>' +
+    '<div class="ep-chiffres"><div><b>' + n + '</b>questions</div><div><b>' + enBlocs().length + '</b>thèmes</div><div><b>9</b>bases</div><div><b>30 min</b>environ</div></div>';
+  if (enCours && fait > 0) {
+    h += '<button class="btn-sante" onclick="enDemarrer(true)">Reprendre le questionnaire · ' + fait + ' sur ' + n + '</button>' +
+      '<button class="ep-lien" onclick="enDemarrer(false)">Tout recommencer</button>';
+  } else {
+    h += '<button class="btn-sante" onclick="enDemarrer(false)">Commencer le questionnaire</button>';
+  }
+  if (dernier) h += '<button class="ep-lien" onclick="enRevoir()">Revoir mon dernier profil · ' + esc(dernier.date) + '</button>';
+  h += '</div>';
+
+  if (IS_ADMIN) {
+    h += '<button class="en-coach-acces" onclick="enOuvrirCoach()"><span class="en-ca-t">Espace coach</span>' +
+      '<span class="en-ca-s">Les passations reçues, leur profil et le détail des réponses.</span>' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  }
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Les huit thèmes</div><div class="en-themes">' +
+    enBlocs().map(function(b, i) { return '<div class="en-theme t' + (i % 4) + '"><b>' + esc(b.t) + '</b><span>' + esc(b.d) + '</span></div>'; }).join('') + '</div></div>';
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Le déroulé</div><ol class="ep-etapes">' +
+    '<li><b>Le questionnaire</b><span>' + n + ' questions en huit thèmes, sur téléphone ou ordinateur. Vous pouvez vous arrêter et reprendre plus tard sur le même appareil.</span></li>' +
+    '<li><b>Votre profil</b><span>Il s’affiche dès la dernière réponse : votre base, ce qui vous met en mouvement, votre façon d’opérer, vous sous pression, ce sur quoi travailler.</span></li>' +
+    '<li><b>La transmission</b><span>Votre profil part automatiquement vers votre coach, ' + esc(coach) + '. Vous n’avez rien à envoyer.</span></li>' +
+    '<li><b>La restitution</b><span>Une séance pour confronter ce profil à votre réalité de dirigeant et en tirer des leviers concrets.</span></li></ol></div>';
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Le cadre</div><div class="ep-cadre">' +
+    '<div><b>Un point de départ</b>Le profil décrit des tendances naturelles, pas une étiquette. Quand plusieurs bases sont proches, c’est justement ce qui mérite d’être exploré en séance.</div>' +
+    '<div><b>Confidentialité</b>Aucun nom n’est demandé. Vos réponses et votre profil sont enregistrés sous votre compte GOELAND et ne sont lisibles que par votre coach.</div>' +
+    '<div><b>Un outil exclusif</b>Questionnaire conçu par ' + esc(coach) + ' pour les dirigeants. Tous droits réservés.</div>' +
+    '</div></div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+
+function enDemarrer(reprendre) {
+  var enCours = enLireEnCours();
+  if (!reprendre && enCours && enNbReponses(enCours.rep) > 0 && !confirm('Effacer vos réponses en cours et recommencer ?')) return;
+  EN.rep = reprendre && enCours ? (enCours.rep || {}) : {};
+  EN.page = 0; EN.manque = null; EN.erreur = '';
+  if (reprendre) {
+    var Q = enQ();
+    outer: for (var bi = 0; bi < Q.length; bi++) for (var i = 0; i < Q[bi].length; i++) if (EN.rep[bi + '_' + i] === undefined) { EN.page = bi; break outer; }
+  }
+  EN.etape = 'questions';
+  enSauverEnCours();
+  renderEnneade(); enHaut();
+}
+function enRevoir() { var r = enLireProfil(); if (!r) return; EN.res = r; EN.etape = 'profil'; EN.msg = ''; renderEnneade(); enHaut(); }
+function enAccueil() { EN.etape = 'accueil'; EN.msg = ''; renderEnneade(); enHaut(); }
+function enSauverEnCours() { lsSet(cleEnEnCours(), JSON.stringify({ rep: EN.rep, maj: new Date().toISOString() })); }
+
+// ── Questionnaire : un thème par page ──
+function enHtmlQuestions() {
+  var Q = enQ(), B = enBlocs(), bi = EN.page, qs = Q[bi] || [], b = B[bi] || { t: '', d: '' }, nbp = Q.length;
+  var fait = enNbReponses(EN.rep), deb = 0;
+  for (var k = 0; k < bi; k++) deb += Q[k].length;
+  var h = '<div class="ep-qtete"><div class="ep-qt-l"><button class="ep-retour" onclick="enAccueil()" aria-label="Retour à la présentation">‹</button>' +
+    '<span class="ep-num"><b>' + (bi + 1) + '</b>sur ' + nbp + '</span><span class="ep-qt-n">' + fait + ' réponses sur ' + enNbQ() + '</span></div>' +
+    '<div class="ep-seg" aria-hidden="true">' + Q.map(function(_, j) { return '<span class="' + (j < bi ? 'fait' : j === bi ? 'cours' : '') + '"></span>'; }).join('') + '</div></div>';
+  h += '<div class="en-theme-tete t' + (bi % 4) + '"><b>' + esc(b.t) + '</b><span>' + esc(b.d) + '</span></div>';
+  h += '<div class="ep-qliste p' + (bi % 3) + '">';
+  qs.forEach(function(q, i) {
+    var cle = bi + '_' + i, v = EN.rep[cle], manque = EN.manque === cle;
+    h += '<div class="ep-q' + (manque ? ' manque' : '') + '" id="enq-' + cle + '"><div class="ep-qn">' + (deb + i + 1) + '</div><div class="ep-qtxt">' + esc(q.q) + '</div>';
+    if (q.t === 'l') {
+      h += '<div class="ep-echelle">' + enLibs(q).map(function(lib, j) {
+        return '<button class="ep-opt' + (v === j + 1 ? ' on' : '') + '" data-q="' + cle + '" data-v="' + (j + 1) + '" onclick="enRepondre(this)"><span class="ep-pt" aria-hidden="true"></span><span>' + esc(lib) + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="ep-ab en-choix">' + (q.opts || []).map(function(lib, j) {
+        return '<button class="ep-opt ab' + (v === j ? ' on' : '') + '" data-q="' + cle + '" data-v="' + j + '" onclick="enRepondre(this)"><span class="ep-l">' + 'ABCDE'.charAt(j) + '</span><span>' + esc(lib) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+  });
+  h += '</div><div class="ep-nav"><button class="ss-btn" onclick="enPrecedent()"' + (bi === 0 ? ' disabled' : '') + '>Précédent</button>' +
+    '<button class="ss-btn prim" onclick="enSuivant()">' + (bi >= nbp - 1 ? 'Voir mon profil' : 'Suivant') + '</button></div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+function enRepondre(btn) {
+  var cle = btn.dataset.q;
+  EN.rep[cle] = parseInt(btn.dataset.v, 10);
+  enSauverEnCours();
+  var bloc = btn.closest('.ep-q');
+  bloc.querySelectorAll('.ep-opt').forEach(function(b) { b.classList.toggle('on', b === btn); });
+  bloc.classList.remove('manque');
+  if (EN.manque === cle) EN.manque = null;
+  var t = document.querySelector('#enneade-content .ep-qt-n');
+  if (t) t.textContent = enNbReponses(EN.rep) + ' réponses sur ' + enNbQ();
+}
+function enSuivant() {
+  var qs = enQ()[EN.page] || [];
+  for (var i = 0; i < qs.length; i++) {
+    var cle = EN.page + '_' + i;
+    if (EN.rep[cle] === undefined) {
+      EN.manque = cle; renderEnneade();
+      var el = document.getElementById('enq-' + cle); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+  }
+  EN.manque = null;
+  if (EN.page >= enQ().length - 1) { enEnvoyer(); return; }
+  EN.page++; renderEnneade(); enHaut();
+}
+function enPrecedent() { if (EN.page > 0) { EN.page--; EN.manque = null; renderEnneade(); enHaut(); } }
+
+// ── Envoi des réponses : la base calcule et enregistre ──
+function enHtmlEnvoi() {
+  if (EN.erreur) {
+    return '<div class="ep-scroll"><div class="outil-vide"><h2>L’envoi n’a pas abouti</h2><p>' + esc(EN.erreur) + '</p>' +
+      '<p>Vos réponses sont conservées sur cet appareil.</p>' +
+      '<button class="btn-sante" onclick="enEnvoyer()">Réessayer</button><button class="ep-lien" onclick="enRetourQuestions()">Revenir aux questions</button></div></div>';
+  }
+  return '<div class="ep-scroll"><div class="outil-vide"><h2>Envoi en cours</h2><p>Votre profil est en cours de calcul et d’enregistrement. Merci de ne pas fermer cette page.</p><div class="ep-ia-att" style="justify-content:center"><span class="ep-spin"></span>Un instant…</div></div></div>';
+}
+function enRetourQuestions() { EN.erreur = ''; EN.etape = 'questions'; EN.page = enQ().length - 1; renderEnneade(); enHaut(); }
+function enEnvoyer() {
+  if (!sb || !EN.rep) return;
+  EN.etape = 'envoi'; EN.erreur = ''; renderEnneade(); enHaut();
+  sb.rpc('enneade_soumettre', { p_reponses: EN.rep }).abortSignal(T()).then(function(r) {
+    if (r.error) throw r.error;
+    var d = r.data || {}, quand = d.cree_le ? new Date(d.cree_le) : new Date();
+    EN.res = { date: quand.toLocaleDateString('fr-FR'), iso: quand.toISOString(), base: d.base, scores: d.scores, id: d.id };
+    lsSet(cleEnProfil(), JSON.stringify(EN.res));
+    lsDel(cleEnEnCours());
+    EN.rep = null; EN.etape = 'profil'; EN.msg = '';
+    renderEnneade(); enHaut();
+  }).catch(function(err) {
+    if (estErreurSession(err)) { EN.erreur = 'Votre session a expiré. Reconnectez-vous, vos réponses vous attendent.'; }
+    else if (scriptSanteAbsent(err)) { EN.erreur = IS_ADMIN ? 'Le script « goeland-lot8-enneade.sql » n’est pas encore exécuté dans Supabase.' : 'Le questionnaire n’est pas encore ouvert à l’envoi. Prévenez votre coach.'; }
+    else { var m = messageErreur(err); EN.erreur = /fetch|network|abort|timeout/i.test(m) ? 'Connexion impossible : vérifiez le réseau, puis réessayez.' : m; }
+    renderEnneade();
+  });
+}
+
+// ── Profil (client et coach) ──
+function enTri(scores) {
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(n) { return [n, Number(scores[n] || scores[String(n)] || 0)]; })
+    .sort(function(a, b) { return b[1] - a[1] || a[0] - b[0]; });
+}
+function enSection(cls, titre, corps) {
+  return '<div class="ep-bloc en-sec ' + cls + '"><div class="ep-bt">' + esc(titre) + '</div>' + corps + '</div>';
+}
+function enP(t) { return '<p class="en-txt">' + esc(t) + '</p>'; }
+function enHtmlProfil(r, vueCoach) {
+  var top = r.base, T = enBase(top);
+  if (!T) return '<div class="ep-scroll"><div class="outil-vide"><h2>Profil illisible</h2><p>La base de ce profil est introuvable dans les contenus.</p><button class="ep-lien" onclick="' + (vueCoach ? 'enOuvrirCoach()' : 'enAccueil()') + '">Retour</button></div></div>';
+  var coach = enParam('coach_nom', 'Yann Fréhel'), tri = enTri(r.scores), mx = tri[0][1] || 0;
+  var w1 = T.wings[0], w2 = T.wings[1], B1 = enBase(w1) || {}, B2 = enBase(w2) || {}, Bi = enBase(T.int) || {}, Bd = enBase(T.des) || {};
+  var h = '';
+  if (vueCoach) h += '<div class="en-coach-bandeau"><button class="ep-retour" onclick="enOuvrirCoach()" aria-label="Retour aux passations">‹</button><span>Passation du ' + esc(r.date) + (r.compte ? ' · ' + esc(r.compte) : '') + '</span></div>';
+  h += '<div class="en-rhero"><div class="ep-formes" aria-hidden="true"><span class="f-r"></span><span class="f-c"></span><span class="f-t"></span></div>' +
+    '<div class="ep-sur">ENNEADE · ' + (vueCoach ? 'Profil' : 'Votre profil') + ' · ' + esc(r.date) + '</div>' +
+    '<div class="en-basenum">Base ' + top + '</div><h1>' + esc(T.vi) + '</h1>' + enP(T.motiv) + '</div>';
+  h += enSection('jaune', 'Ce qui vous émeut et vous met en mouvement', enP(T.emotion));
+  h += enSection('marine', 'Votre façon d’opérer',
+    '<p class="ep-intro">Votre base explique pourquoi vous faites ce que vous faites. Votre façon d’opérer dit comment vous le faites concrètement au quotidien. L’une de ces deux facettes est souvent plus présente selon les périodes.</p>' +
+    '<div class="en-facette a"><b>Facette ' + w1 + ' · ' + esc(B1.vi || '') + '</b>' + enP(T.wingDesc[0]) + '</div>' +
+    '<div class="en-facette b"><b>Facette ' + w2 + ' · ' + esc(B2.vi || '') + '</b>' + enP(T.wingDesc[1]) + '</div>');
+  h += enSection('vert', 'Quand vous êtes au meilleur de vous-même', enP(T.intDesc) + '<div class="en-dir">Direction naturelle · Base ' + T.int + ' · ' + esc(Bi.vi || '') + '</div>');
+  h += enSection('rouge', 'Sous forte pression', enP(T.stress) + enP(T.desDesc) + '<div class="en-dir">Direction de stress · Base ' + T.des + ' · ' + esc(Bd.vi || '') + '</div>');
+  h += enSection('bleu', 'Ce qui vous freine et votre vraie force', enP(T.dragon));
+  h += enSection('marine', 'Ce sur quoi travailler', '<ol class="en-recos">' + T.reco.map(function(x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>');
+  h += enSection('jaune', 'Comparaison des profils',
+    '<p class="ep-intro">Quand plusieurs bases sont proches, cela mérite d’être exploré avec un accompagnateur.</p><div class="ep-barres">' +
+    tri.map(function(x) {
+      var p = mx > 0 ? Math.round(x[1] / mx * 100) : 0, b = enBase(x[0]) || {};
+      return '<div class="ep-barre en-barre' + (x[0] === top ? ' top' : '') + '"><span class="ep-bn">Base ' + x[0] + '</span><span class="ep-bp">' + p + ' %</span>' +
+        '<span class="ep-bpiste"><span class="' + (x[0] === top ? 'n2' : 'en-n') + '" style="width:' + p + '%"></span></span><span class="ep-mot">' + esc(b.vi || '') + '</span></div>';
+    }).join('') + '</div>' + (vueCoach ? '<p class="ep-note">Points bruts : ' + tri.map(function(x) { return x[0] + ' = ' + x[1]; }).join(', ') + '.</p>' : ''));
+  h += enSection('bleu', 'Et maintenant ?', enP('Ce questionnaire identifie ' + (vueCoach ? 'les' : 'vos') + ' tendances naturelles de dirigeant. Il est un point de départ, pas une conclusion. Un accompagnement avec ' + coach + ' permet de valider ce profil dans la réalité du quotidien, d’identifier les leviers de progression et de construire un plan concret.'));
+
+  if (vueCoach) {
+    h += '<div class="ep-bloc"><div class="ep-bt">Détail des réponses</div>' + (EN.detail
+      ? enHtmlDetail(r)
+      : '<button class="ss-btn" onclick="enVoirDetail()">Afficher les ' + enNbQ() + ' réponses</button>') + '</div>';
+    h += '<div class="ss-carte active"><div class="ss-ligne"><button class="ss-btn prim" onclick="enTelechargerPdf()">Télécharger le PDF</button>' +
+      '<button class="ss-btn" onclick="enSupprimerPassation()">Supprimer la passation</button></div><div class="sante-msg" id="en-msg">' + esc(EN.msg) + '</div></div>';
+  } else {
+    h += '<div class="ss-carte active"><div class="ss-t">Votre profil est transmis</div>' +
+      '<div class="ss-s">' + esc(coach) + ' l’a reçu et le reprendra avec vous en séance. Vous pouvez en garder une copie.</div>' +
+      '<div class="ss-ligne"><button class="ss-btn prim" onclick="enTelechargerPdf()">Télécharger le PDF</button></div><div class="sante-msg" id="en-msg">' + esc(EN.msg) + '</div></div>';
+    h += '<div class="ep-actions"><button class="ep-lien" onclick="enAccueil()">Retour à la présentation</button>' +
+      '<button class="ep-lien dang" onclick="enEffacerProfil()">Effacer ce profil de l’appareil</button></div>';
+  }
+  h += '<div class="en-byline">' + esc(coach) + ' · Outil exclusif · Tous droits réservés</div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+function enEffacerProfil() {
+  if (!confirm('Effacer ce profil de cet appareil ? Votre coach en garde la copie transmise.')) return;
+  lsDel(cleEnProfil()); EN.res = null; enAccueil();
+}
+function enMsg(t, cls) { EN.msg = t; var m = document.getElementById('en-msg'); if (m) { m.textContent = t; m.className = 'sante-msg' + (cls ? ' ' + cls : ''); } }
+
+// Réponses en clair, question par question (vue coach)
+function enLibReponse(q, v) {
+  if (v === undefined || v === null) return '(non répondu)';
+  if (q.t === 'l') { var l = enLibs(q)[v - 1]; return l ? v + ' · ' + l : String(v); }
+  var o = (q.opts || [])[v]; return o ? 'ABCDE'.charAt(v) + ' · ' + o : String(v);
+}
+function enHtmlDetail(r) {
+  if (!r.reponses) return '<div class="ep-ia-att"><span class="ep-spin"></span>Chargement des réponses…</div>';
+  var n = 0;
+  return enQ().map(function(qs, bi) {
+    return '<div class="en-det-bloc"><div class="en-det-t">' + esc((enBlocs()[bi] || {}).t || '') + '</div>' + qs.map(function(q, i) {
+      n++;
+      return '<div class="en-det"><span class="en-det-q">' + n + '. ' + esc(q.q) + '</span><span class="en-det-r">' + esc(enLibReponse(q, r.reponses[bi + '_' + i])) + '</span></div>';
+    }).join('') + '</div>';
+  }).join('');
+}
+function enVoirDetail() {
+  EN.detail = true; renderEnneade();
+  var r = EN.res; if (!r || r.reponses) return;
+  sb.from('enneade_passations').select('reponses').eq('id', r.id).abortSignal(T()).maybeSingle().then(function(x) {
+    if (x.error) throw x.error;
+    r.reponses = (x.data && x.data.reponses) || {};
+    if (EN.res === r) renderEnneade();
+  }).catch(function(err) { EN.detail = false; renderEnneade(); enMsg('Réponses indisponibles : ' + messageErreur(err), 'err'); });
+}
+
+// ── Espace coach (administrateurs) ──
+function enOuvrirCoach() {
+  if (!IS_ADMIN) return;
+  EN.etape = 'coach'; EN.res = null; EN.detail = false; EN.msg = '';
+  renderEnneade(); enHaut();
+  enChargerListe();
+}
+function enChargerListe() {
+  EN.liste = null; EN.listeErr = '';
+  return sb.rpc('enneade_lister_passations').abortSignal(T()).then(function(r) {
+    if (r.error) throw r.error;
+    EN.liste = r.data || [];
+  }).catch(function(err) {
+    EN.listeErr = scriptSanteAbsent(err) ? 'Le script « goeland-lot8-enneade.sql » n’est pas encore exécuté dans Supabase.' : 'Liste indisponible : ' + messageErreur(err);
+  }).then(function() { if (currentView === 'enneade' && EN.etape === 'coach') renderEnneade(); });
+}
+function enHtmlCoach() {
+  var h = '<div class="en-coach-bandeau"><button class="ep-retour" onclick="enAccueil()" aria-label="Retour à la présentation">‹</button><span>Espace coach · Passations reçues</span>' +
+    '<button class="en-maj" onclick="enChargerListe(); renderEnneade();" aria-label="Actualiser la liste">↻</button></div>';
+  if (EN.listeErr) return '<div class="ep-scroll">' + h + '<div class="load-st">' + esc(EN.listeErr) + '</div></div>';
+  if (EN.liste === null) return '<div class="ep-scroll">' + h + '<div class="load-st">Chargement des passations…</div></div>';
+  if (!EN.liste.length) return '<div class="ep-scroll">' + h + '<div class="outil-vide"><h2>Aucune passation</h2><p>Les questionnaires remplis par vos clients apparaîtront ici, du plus récent au plus ancien.</p></div></div>';
+  h += '<div class="en-liste">' + EN.liste.map(function(p, i) {
+    var b = enBase(p.base_dominante) || {}, tri = enTri(p.scores || {}), proche = tri[1] && tri[0][1] - tri[1][1] <= 2;
+    return '<button class="en-pass" data-i="' + i + '" onclick="enOuvrirPassation(+this.dataset.i)">' +
+      '<span class="en-pass-base">' + p.base_dominante + '</span>' +
+      '<span class="en-pass-txt"><span class="en-pass-c">' + esc(p.compte || '') + '</span>' +
+      '<span class="en-pass-s">' + esc(new Date(p.cree_le).toLocaleDateString('fr-FR')) + ' · ' + esc(b.vi || '') + (proche ? ' · base ' + tri[1][0] + ' très proche' : '') + '</span></span>' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  }).join('') + '</div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+function enOuvrirPassation(i) {
+  var p = EN.liste && EN.liste[i]; if (!p) return;
+  var d = new Date(p.cree_le);
+  EN.res = { date: d.toLocaleDateString('fr-FR'), iso: d.toISOString(), base: p.base_dominante, scores: p.scores, id: p.id, compte: p.compte };
+  EN.etape = 'passation'; EN.detail = false; EN.msg = '';
+  renderEnneade(); enHaut();
+}
+function enSupprimerPassation() {
+  var r = EN.res; if (!r || !IS_ADMIN) return;
+  if (!confirm('Supprimer définitivement cette passation (' + (r.compte || '') + ', ' + r.date + ') ? Elle ne pourra pas être récupérée.')) return;
+  sb.from('enneade_passations').delete().eq('id', r.id).abortSignal(T()).then(function(x) {
+    if (x.error) throw x.error;
+    enOuvrirCoach();
+  }).catch(function(err) { enMsg('Suppression impossible : ' + messageErreur(err), 'err'); });
+}
+
+// ── PDF du profil ──
+function enNomPdf(r) { return 'Profil-ENNEADE_' + r.iso.slice(0, 10) + '.pdf'; }
+function genererPdfEnneade(r) {
+  var T = enBase(r.base), coach = enParam('coach_nom', 'Yann Fréhel');
+  return chargerPdfLib().then(function(L) {
+    var A4 = [595.28, 841.89], M = 50, LARG = A4[0] - 2 * M, doc, fR, fB, fI, page, y, cache = {};
+    var C = { noir: L.rgb(0.106, 0.165, 0.267), gris: L.rgb(0.29, 0.33, 0.4), clair: L.rgb(0.48, 0.5, 0.56), ligne: L.rgb(0.894, 0.859, 0.804),
+      bleu: L.rgb(0.118, 0.302, 0.545), rouge: L.rgb(0.871, 0.247, 0.212), jaune: L.rgb(0.937, 0.698, 0.133), vert: L.rgb(0.243, 0.541, 0.353), papier: L.rgb(0.969, 0.953, 0.933) };
+    function propre(t, f) {
+      return Array.from(String(t == null ? '' : t).replace(/[  ]/g, ' ').replace(/[’‘]/g, '\'').replace(/[“”«»]/g, '"')).map(function(ch) {
+        var k = f.name + ch;
+        if (cache[k] === undefined) { try { f.encodeText(ch); cache[k] = ch; } catch (e) { cache[k] = ({ '—': '-', '–': '-', '…': '...', 'œ': 'oe', 'Œ': 'OE' })[ch] || '?'; } }
+        return cache[k];
+      }).join('');
+    }
+    function nouvelle() { page = doc.addPage(A4); y = A4[1] - M; }
+    function place(h) { if (y - h < M + 24) nouvelle(); }
+    function lignes(t, f, s, w) {
+      var mots = propre(t, f).split(/\s+/), out = [], cur = '';
+      mots.forEach(function(m) { var e = cur ? cur + ' ' + m : m; if (f.widthOfTextAtSize(e, s) > w && cur) { out.push(cur); cur = m; } else cur = e; });
+      if (cur) out.push(cur); return out;
+    }
+    function ecrire(t, o) {
+      o = o || {}; var f = o.f || fR, s = o.s || 10.5, ih = s * 1.4, x = M + (o.ind || 0);
+      lignes(t, f, s, (o.w || LARG) - (o.ind || 0)).forEach(function(l) { place(ih); page.drawText(l, { x: x, y: y - s, size: s, font: f, color: o.c || C.noir }); y -= ih; });
+      y -= (o.apres != null ? o.apres : 6);
+    }
+    function titre(t, coul) {
+      place(52); y -= 10;
+      page.drawRectangle({ x: M, y: y - 12, width: 4, height: 13, color: coul || C.bleu });
+      page.drawText(propre(t.toUpperCase(), fB), { x: M + 11, y: y - 11, size: 10, font: fB, color: C.noir });
+      y -= 22;
+    }
+    return L.PDFDocument.create().then(function(d) {
+      doc = d; doc.setTitle('Profil ENNEADE du ' + r.date); doc.setAuthor(coach); doc.setCreator('GOELAND · ' + APP_VERSION);
+      return Promise.all([doc.embedFont(L.StandardFonts.Helvetica), doc.embedFont(L.StandardFonts.HelveticaBold), doc.embedFont(L.StandardFonts.HelveticaOblique)]);
+    }).then(function(f) {
+      fR = f[0]; fB = f[1]; fI = f[2];
+      nouvelle();
+      page.drawCircle({ x: M + 7, y: y - 7, size: 7, color: C.jaune });
+      page.drawRectangle({ x: M + 20, y: y - 14, width: 14, height: 14, color: C.bleu });
+      page.drawSvgPath('M 0 0 L 8 14 L -8 14 Z', { x: M + 48, y: y, color: C.rouge });
+      page.drawText(propre('ENNEADE · MOI DIRIGEANT', fB), { x: M + 66, y: y - 12, size: 11, font: fB, color: C.noir });
+      var dt = propre('Profil du ' + r.date, fR);
+      page.drawText(dt, { x: A4[0] - M - fR.widthOfTextAtSize(dt, 9), y: y - 11, size: 9, font: fR, color: C.clair });
+      y -= 40;
+      page.drawText(propre('BASE ' + r.base, fB), { x: M, y: y - 10, size: 10, font: fB, color: C.bleu }); y -= 18;
+      ecrire(T.vi, { f: fB, s: 20, apres: 6 });
+      ecrire(T.motiv, { s: 10.5, c: C.gris, apres: 4 });
+      titre('Ce qui vous émeut et vous met en mouvement', C.jaune);
+      ecrire(T.emotion);
+      titre('Votre façon d’opérer', C.noir);
+      ecrire('Votre base explique pourquoi vous faites ce que vous faites. Votre façon d’opérer dit comment vous le faites concrètement au quotidien.', { f: fI, s: 9.5, c: C.clair });
+      [[T.wings[0], T.wingDesc[0], C.jaune], [T.wings[1], T.wingDesc[1], C.bleu]].forEach(function(w) {
+        place(40);
+        page.drawRectangle({ x: M, y: y - 11, width: 3, height: 11, color: w[2] });
+        page.drawText(propre('Facette ' + w[0] + ' · ' + ((enBase(w[0]) || {}).vi || ''), fB), { x: M + 9, y: y - 10, size: 10, font: fB, color: C.noir }); y -= 15;
+        ecrire(w[1], { s: 10, ind: 9, c: C.gris, apres: 8 });
+      });
+      titre('Quand vous êtes au meilleur de vous-même', C.vert);
+      ecrire(T.intDesc);
+      ecrire('Direction naturelle : Base ' + T.int + ' · ' + ((enBase(T.int) || {}).vi || ''), { f: fB, s: 8.5, c: C.clair });
+      titre('Sous forte pression', C.rouge);
+      ecrire(T.stress); ecrire(T.desDesc);
+      ecrire('Direction de stress : Base ' + T.des + ' · ' + ((enBase(T.des) || {}).vi || ''), { f: fB, s: 8.5, c: C.clair });
+      titre('Ce qui vous freine et votre vraie force', C.bleu);
+      ecrire(T.dragon);
+      titre('Ce sur quoi travailler', C.noir);
+      T.reco.forEach(function(x, i) {
+        place(20);
+        page.drawText(String(i + 1).padStart(2, '0'), { x: M, y: y - 10.5, size: 10.5, font: fB, color: C.rouge });
+        ecrire(x, { ind: 24, apres: 5 });
+      });
+      titre('Comparaison des profils', C.jaune);
+      var tri = enTri(r.scores), mx = tri[0][1] || 0;
+      tri.forEach(function(x) {
+        var p = mx > 0 ? Math.round(x[1] / mx * 100) : 0; place(20);
+        page.drawText('Base ' + x[0], { x: M, y: y - 10, size: 9.5, font: x[0] === r.base ? fB : fR, color: C.noir });
+        var bx = M + 52, bw = 150;
+        page.drawRectangle({ x: bx, y: y - 10, width: bw, height: 7, color: C.ligne });
+        page.drawRectangle({ x: bx, y: y - 10, width: Math.max(1, bw * p / 100), height: 7, color: x[0] === r.base ? C.bleu : C.clair });
+        page.drawText(p + ' %', { x: bx + bw + 8, y: y - 10, size: 9.5, font: fB, color: C.noir });
+        page.drawText(propre((enBase(x[0]) || {}).vi || '', fR).slice(0, 62), { x: bx + bw + 44, y: y - 10, size: 8.5, font: fR, color: C.clair });
+        y -= 18;
+      });
+      ecrire('Quand plusieurs bases sont proches, cela mérite d’être exploré avec un accompagnateur.', { f: fI, s: 9, c: C.clair, apres: 4 });
+      titre('Et maintenant ?', C.bleu);
+      ecrire('Ce questionnaire identifie des tendances naturelles de dirigeant. Il est un point de départ, pas une conclusion. Un accompagnement avec ' + coach + ' permet de valider ce profil dans la réalité du quotidien, d’identifier les leviers de progression et de construire un plan concret.');
+      var n = doc.getPageCount(), pied = coach + ' · Outil exclusif · Document privé, non destiné à une diffusion sans l’accord de ' + coach;
+      doc.getPages().forEach(function(pg, i) {
+        pg.drawText(propre(pied, fR), { x: M, y: 26, size: 7, font: fR, color: C.clair });
+        var t = 'page ' + (i + 1) + ' sur ' + n; pg.drawText(t, { x: A4[0] - M - fR.widthOfTextAtSize(t, 7), y: 26, size: 7, font: fR, color: C.clair });
+      });
+      return doc.save();
+    });
+  });
+}
+function enTelechargerPdf() {
+  var r = EN.res; if (!r || !enBase(r.base)) return;
+  enMsg('Préparation du PDF…');
+  return genererPdfEnneade(r).then(function(octets) {
+    var url = URL.createObjectURL(new Blob([octets], { type: 'application/pdf' }));
+    var a = document.createElement('a'); a.href = url; a.download = enNomPdf(r);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+    enMsg('PDF téléchargé.', 'ok');
+  }).catch(function() { enMsg('Le PDF n’a pas pu être préparé : vérifiez la connexion et réessayez.', 'err'); });
+}
+
+// ═══════════════════════════════════════
 // FILTER SHEET
 // ═══════════════════════════════════════
 function openFilters() {
@@ -5538,11 +6049,11 @@ var TEXTES_APROPOS = {
     'Je sens que quelque chose s’use sans savoir le nommer.',
     'Je décide seul et je veux un regard extérieur avant de trancher.'],
     cta: 'Quinze minutes de questionnaire, votre rapport aussitôt. La suite vous appartient.' },
-  enneade: { titre: 'Les outils du coach · ENNEADE', lignes: [
-    'Je veux comprendre ce qui fait avancer un dirigeant, pas seulement ce qu’il fait.',
-    'Je veux mon propre questionnaire, pas un test du commerce.',
-    'Je veux recevoir son profil avant la séance de restitution.'],
-    cta: 'Le questionnaire ENNEADE arrive dans une prochaine version.' },
+  enneade: { titre: 'ENNEADE · Moi dirigeant', lignes: [
+    'Je sais ce que je fais, moins pourquoi je le fais de cette façon.',
+    'Sous pression, je ne me reconnais plus toujours.',
+    'Je veux un regard sur ma façon de diriger, pas un test du commerce.'],
+    cta: 'Trente minutes de questionnaire, votre profil aussitôt, transmis à votre coach.' },
   gestion: { titre: 'Les outils du coach · Gestion', lignes: [
     'Je veux corriger une fiche sans toucher au code.',
     'Je veux ouvrir ou fermer un outil à un compte en un geste.',
