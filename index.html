@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GOELAND">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=72">
-<link rel="manifest" href="manifest.webmanifest?v=72">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=72">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=74">
+<link rel="manifest" href="manifest.webmanifest?v=74">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=74">
 <meta name="theme-color" content="#F7F3EE">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -1850,6 +1850,126 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .acc-fl { color: var(--text-3); flex-shrink: 0; }
 @media (min-width: 720px) { .acc-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acc-fiche { align-items: flex-start; min-height: 120px; } }
 @media (min-width: 1000px) { .acc-scroll { padding-top: 36px; } .acc-tete h1 { font-size: 28px; } }
+
+/* ═══════════════ v73 : module EPURE ═══════════════ */
+#view-epure { overflow: hidden; }
+#epure-content { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--paper); }
+.ep-scroll { max-width: 760px; margin: 0 auto; padding: 14px 12px calc(28px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.ep-hero { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.ep-formes { position: absolute; top: 16px; right: 16px; display: flex; align-items: flex-end; gap: 5px; }
+.ep-formes .f-r { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); }
+.ep-formes .f-c { width: 14px; height: 14px; background: var(--blue); }
+.ep-formes .f-t { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid var(--red); }
+.ep-sur { font-size: 13px; font-weight: 600; color: var(--blue-txt); }
+.ep-hero h1 { font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--black); max-width: 460px; }
+.ep-hero p { font-family: var(--font-txt); font-size: 15px; line-height: 1.55; color: var(--text-2); }
+.ep-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 4px 0 6px; }
+.ep-chiffres div { padding: 10px 4px; text-align: center; font-size: 11px; color: var(--text-3); line-height: 1.3; }
+.ep-chiffres div + div { border-left: 1px solid var(--line); }
+.ep-chiffres b { display: block; font-size: 20px; font-weight: 600; color: var(--black); }
+.ep-chiffres div:nth-child(1) b { color: var(--red-txt); } .ep-chiffres div:nth-child(2) b { color: var(--blue-txt); } .ep-chiffres div:nth-child(3) b { color: var(--yellow-txt); }
+.ep-lien { background: none; border: 0; color: var(--blue-txt); font: 500 14px var(--font-ui); padding: 6px 0; cursor: pointer; text-align: center; }
+.ep-lien.dang { color: var(--red-txt); }
+.ep-bloc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.ep-bt { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 10px; }
+.ep-bt::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: var(--blue); flex-shrink: 0; }
+.ep-bloc:nth-child(3n+2) .ep-bt::before { background: var(--red); } .ep-bloc:nth-child(3n) .ep-bt::before { background: var(--yellow); }
+.ep-intro, .ep-note { font-family: var(--font-txt); font-size: 14px; line-height: 1.55; color: var(--text-2); margin-bottom: 12px; }
+.ep-note { margin: 10px 0 0; font-style: italic; }
+.ep-axes { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.ep-axe { border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: 10px; padding: 10px 12px; }
+.ep-axe.a1 { border-top-color: var(--blue); } .ep-axe.a2 { border-top-color: var(--yellow); } .ep-axe.a3 { border-top-color: var(--black); } .ep-axe.a4 { border-top-color: var(--red); }
+.ep-axe-t { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+.ep-axe-t span { font-size: 11px; font-weight: 500; color: var(--text-3); }
+.ep-axe p { font-family: var(--font-txt); font-size: 14px; line-height: 1.5; color: var(--text-2); margin: 4px 0 6px; }
+.ep-axe-q { font-family: var(--font-txt); font-style: italic; font-size: 13px; color: var(--text-3); }
+.ep-etapes { list-style: none; counter-reset: e; display: flex; flex-direction: column; gap: 10px; }
+.ep-etapes li { counter-increment: e; position: relative; padding-left: 38px; display: flex; flex-direction: column; gap: 2px; }
+.ep-etapes li::before { content: counter(e); position: absolute; left: 0; top: 0; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 13px; font-weight: 600; color: var(--on-blue); background: var(--blue); }
+.ep-etapes li:nth-child(1)::before { background: var(--red); } .ep-etapes li:nth-child(3)::before { background: var(--yellow); color: var(--on-yellow); border-radius: 50%; }
+.ep-etapes b { font-size: 14px; font-weight: 600; }
+.ep-etapes span { font-family: var(--font-txt); font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.ep-cadre { display: flex; flex-direction: column; gap: 10px; }
+.ep-cadre div { font-family: var(--font-txt); font-size: 14px; line-height: 1.5; color: var(--text-2); border-left: 3px solid var(--line-2); padding-left: 10px; }
+.ep-cadre b { display: block; font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--black); }
+/* Questionnaire */
+.ep-qtete { position: sticky; top: 0; border-bottom: 1px solid var(--line); z-index: 2; background: var(--paper); padding: 6px 0 8px; display: flex; flex-direction: column; gap: 8px; }
+.ep-qt-l { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.ep-num { font-size: 14px; color: var(--text-3); } .ep-num b { font-size: 32px; font-weight: 600; color: var(--blue-txt); line-height: 1; margin-right: 4px; }
+.ep-seg { display: flex; gap: 4px; } .ep-seg span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); } .ep-seg span.fait { background: var(--blue); } .ep-seg span.cours { background: var(--yellow); }
+.ep-qt-n { margin-left: auto; color: var(--text-3); }
+.ep-retour { border: 1px solid var(--line-2); background: var(--card); color: var(--black); width: 32px; height: 32px; border-radius: 10px; font-size: 20px; line-height: 1; cursor: pointer; }
+.ep-qliste { display: flex; flex-direction: column; gap: 10px; }
+.ep-q { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 14px; padding: 14px; }
+.ep-qliste.p1 .ep-q { border-left-color: var(--red); } .ep-qliste.p2 .ep-q { border-left-color: var(--blue); }
+.ep-q.manque { border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent); }
+.ep-qn { font-size: 12px; font-weight: 600; color: var(--blue-txt); }
+.ep-qtxt { font-family: var(--font-txt); font-size: 16px; line-height: 1.45; color: var(--black); margin: 2px 0 12px; }
+.ep-echelle, .ep-ab { display: flex; flex-direction: column; gap: 6px; }
+.ep-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--line-2); background: var(--paper); color: var(--black); border-radius: 10px; padding: 10px 12px; font: 400 14px var(--font-ui); cursor: pointer; }
+.ep-opt .ep-pt { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-2); flex-shrink: 0; }
+.ep-opt.on { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--card)); font-weight: 500; }
+.ep-opt.on .ep-pt { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 2px var(--card); }
+.ep-opt.ab { align-items: flex-start; font-family: var(--font-txt); font-size: 15px; line-height: 1.4; }
+.ep-l { width: 24px; height: 24px; line-height: 24px; text-align: center; flex-shrink: 0; font: 600 12px var(--font-ui); background: var(--surface-2); color: var(--text-2); }
+.ep-opt.on .ep-l { background: var(--blue); color: var(--on-blue); }
+.ep-nav { display: flex; gap: 10px; justify-content: space-between; padding-top: 4px; }
+.ep-nav .ss-btn { flex: 1; padding: 13px; font-size: 14px; }
+.ep-nav .ss-btn:disabled { opacity: .4; cursor: default; }
+/* Rapport */
+.ep-rhero { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--green); border-radius: 14px; padding: 18px; text-align: center; }
+.ep-rhero.att { border-top-color: var(--yellow); } .ep-rhero.al { border-top-color: var(--red); }
+.ep-score { margin-top: 6px; } .ep-score b { font-size: 60px; font-weight: 600; line-height: 1; color: var(--black); } .ep-score span { font-size: 15px; color: var(--text-3); margin-left: 4px; }
+.ep-qualif { font-size: 15px; font-weight: 600; margin-top: 4px; color: var(--green-txt); }
+.ep-rhero.att .ep-qualif { color: var(--yellow-txt); } .ep-rhero.al .ep-qualif { color: var(--red-txt); }
+.ep-phrase { font-family: var(--font-txt); font-style: italic; font-size: 16px; line-height: 1.5; color: var(--text-2); margin: 10px auto 0; max-width: 520px; }
+.ep-barres { display: flex; flex-direction: column; gap: 12px; }
+.ep-barre { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n p" "b b" "m m"; gap: 3px 8px; }
+.ep-bn { grid-area: n; font-size: 14px; font-weight: 500; } .ep-bp { grid-area: p; font-size: 14px; font-weight: 600; }
+.ep-bpiste { grid-area: b; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.ep-bpiste span { display: block; height: 100%; border-radius: 4px; }
+.ep-mot { grid-area: m; font-size: 12px; color: var(--text-3); }
+.n1 { background: var(--green); } .n2 { background: var(--blue); } .n3 { background: var(--yellow); } .n4 { background: var(--red); }
+.ep-mot.n1, .ep-mot.n2, .ep-mot.n3, .ep-mot.n4 { background: none; }
+.ep-mot.n1 { color: var(--green-txt); } .ep-mot.n2 { color: var(--blue-txt); } .ep-mot.n3 { color: var(--yellow-txt); } .ep-mot.n4 { color: var(--red-txt); }
+.ep-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+.ep-leg span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; background: var(--blue); }
+.ep-leg .nourrit::before { background: var(--green); } .ep-leg .freine::before { background: var(--red); }
+.ep-mode { border-top: 1px solid var(--line); padding: 10px 0 4px; }
+.ep-mt { font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.ep-md { font-family: var(--font-txt); font-size: 15px; line-height: 1.5; color: var(--black); }
+.ep-ma { font-family: var(--font-txt); font-size: 13px; line-height: 1.45; color: var(--text-3); margin-top: 6px; }
+.ep-tag { display: inline-block; font: 600 11px var(--font-ui); padding: 2px 9px; margin-right: 7px; border-radius: 999px; vertical-align: 2px; color: var(--on-blue); background: var(--blue); }
+.ep-md.nourrit .ep-tag { background: var(--green); } .ep-md.freine .ep-tag { background: var(--red); }
+.ep-ma .ep-tag { background: var(--surface-2); color: var(--text-3); }
+.ep-sig { font-family: var(--font-txt); font-size: 15px; line-height: 1.5; color: var(--text-2); border-left: 4px solid var(--green); padding: 2px 0 2px 12px; margin-top: 12px; }
+.ep-sig:first-of-type { margin-top: 0; }
+.ep-sig.retient { border-left-color: var(--red); } .ep-sig.signal { border-left-color: var(--blue); }
+.ep-sig b { display: block; font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
+.ep-ia p { font-family: var(--font-txt); font-size: 15px; line-height: 1.6; color: var(--black); }
+.ep-ia p + p { margin-top: 10px; }
+.ep-ia-att { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-3); }
+.ep-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--blue); animation: epTour .8s linear infinite; }
+@keyframes epTour { to { transform: rotate(360deg); } }
+.ep-niveaux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ep-niveaux div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: var(--font-txt); font-size: 13px; line-height: 1.45; color: var(--text-3); }
+.ep-niveaux div.on { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, var(--card)); color: var(--text-2); }
+.ep-niveaux b { display: block; font: 600 16px var(--font-ui); color: var(--black); }
+.ep-niveaux span { display: block; font: 600 12px var(--font-ui); color: var(--blue-txt); margin-bottom: 4px; }
+.ep-envoi input { width: 100%; }
+.ep-fin { text-align: center; font-size: 18px; font-weight: 600; color: var(--red-txt); padding: 6px 0 0; }
+.ep-actions { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+@media (min-width: 700px) {
+  .ep-scroll { padding: 22px 20px 40px; gap: 14px; }
+  .ep-hero { padding: 30px 28px 24px; } .ep-hero h1 { font-size: 30px; }
+  .ep-hero .btn-sante { max-width: 360px; }
+  .ep-axes { grid-template-columns: repeat(5, 1fr); }
+  .ep-echelle { flex-direction: row; } .ep-echelle .ep-opt { flex-direction: column; text-align: center; justify-content: flex-start; font-size: 13px; padding: 10px 6px; }
+  .ep-ab { flex-direction: row; } .ep-ab .ep-opt { flex: 1; }
+  .ep-niveaux { grid-template-columns: repeat(4, 1fr); }
+  .ep-barre { grid-template-columns: 110px 1fr 52px 120px; grid-template-areas: "n b p m"; align-items: center; }
+  .ep-bp { text-align: right; }
+}
 </style>
 
 </head>
@@ -1865,7 +1985,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v72 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v74 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -1974,7 +2094,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
   <div class="view active" id="view-accueil"><div class="acc-scroll" id="accueil-content"><div class="load-st">Chargement…</div></div></div>
 
   <!-- v70 : outils en préparation, et compte sans outil -->
-  <div class="view" id="view-epure"><div class="outil-vide"><h2>EPURE</h2><p>Le diagnostic EPURE arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
+  <div class="view" id="view-epure"><div id="epure-content"></div></div>
   <div class="view" id="view-enneade"><div class="outil-vide"><h2>ENNEADE</h2><p>L’Ennéagramme professionnel arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
   <div class="view" id="view-aucun"><div class="outil-vide"><h2>Aucun outil ouvert</h2><p>Votre compte est bien actif, mais aucun outil ne vous est encore ouvert. Votre coach ou l’administrateur de GOELAND vous donnera accès aux outils de votre abonnement.</p></div></div>
 
@@ -2007,7 +2127,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 <!-- ECRAN DE CONNEXION (v54) -->
 <div class="pin-overlay" id="login-overlay">
   <div class="pin-box" id="login-box">
-    <img class="login-ico" src="icon-192.png?v=72" alt="" width="72" height="72">
+    <img class="login-ico" src="icon-192.png?v=74" alt="" width="72" height="72">
     <div class="pin-title">GOELAND</div>
     <div class="pin-sub">Connexion</div>
     <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -2139,7 +2259,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v72';
+var APP_VERSION = 'v74';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2269,6 +2389,7 @@ function appliquerDonnees(d) {
   if (IS_ADMIN) OUTILS = CATALOGUE_OUTILS.map(function(o) { return o.code; });
   PROFIL_COACH = HAS_SANTE ? (d.profil_coach || null) : null;
   SANTE = HAS_SANTE ? preparerSante(d.sante_contenu) : null;
+  EPURE_C = d.epure_contenu || null;
   if (d.sante === false) { lsDel(NOTES_RAPIDES_KEY); verrouiller(); }  // accès retiré : notes effacées, dossiers déchargés
   appliquerFavoris();
 }
@@ -2313,7 +2434,11 @@ function chargerDepuisServeur() {
       d.sante = s.sante; d.profil_coach = s.profil;
       // Hors ligne ou script absent : on garde les contenus de la copie précédente
       d.sante_contenu = s.sante ? (s.contenu || (DERNIERES_DONNEES && DERNIERES_DONNEES.sante_contenu) || null) : null;
-      return d;
+      // v73 : contenus EPURE (lot 7), avec la même règle de repli sur la copie précédente
+      return chargerEpure().then(function(e) {
+        d.epure_contenu = e.acces ? (e.contenu || (DERNIERES_DONNEES && DERNIERES_DONNEES.epure_contenu) || null) : null;
+        return d;
+      });
     });
   });
 }
@@ -2405,6 +2530,7 @@ function rafraichirAffichage() {
   if (!HAS_SANTE && currentView === 'sante') _rawSwitchView(premiereVue());
   if (!HAS_SANTE && PS.id) fermerProtoSante();
   if (HAS_SANTE && currentView === 'sante') renderSante();
+  if (currentView === 'epure') renderEpure();
   buildFilters();
   buildCriteriaCards();
   renderProtocols();
@@ -2523,7 +2649,7 @@ function ouvrirSession(user) {
 }
 
 function reinitialiserSession() {
-  COFFRE = null; SEANCE = null; CLIENT_OUVERT = null;
+  COFFRE = null; SEANCE = null; CLIENT_OUVERT = null; EPURE_C = null; epReinit();
   USER = null; IS_ADMIN = false; HAS_SANTE = false; PROFIL_COACH = null; SANTE = null; COMPTES = null; DERNIERES_DONNEES = null; DONNEES_PRETES = false; HORS_LIGNE = false;
   PROTOCOLES = []; POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
   MES_NOTES = []; MES_FAVORIS = [];
@@ -4730,6 +4856,7 @@ function _rawSwitchView(v) {
   if (v === 'accueil') renderAccueil();
   if (v === 'gestion') renderGestion();
   if (v === 'sante') renderSante();
+  if (v === 'epure') renderEpure();
 }
 
 // ═══════════════════════════════════════
@@ -4765,7 +4892,7 @@ var FICHES_OUTILS = {
   epure:   { vue: 'epure',      forme: 'tri',   texte: 'Diagnostic du dirigeant en cinq axes : énergie, clarté, posture, décision, écosystème.' },
   enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du client et lecture du profil.' }
 };
-var OUTILS_EN_PREPARATION = ['epure', 'enneade'];
+var OUTILS_EN_PREPARATION = ['enneade'];
 function fichesAccueil() {
   var l = CATALOGUE_OUTILS.filter(function(o) { return aOutil(o.code); }).map(function(o) {
     var f = FICHES_OUTILS[o.code] || { vue: null, forme: 'carre', texte: '' };
@@ -4804,6 +4931,515 @@ function majRetourAccueil() {
   document.body.classList.toggle('sur-accueil', currentView === 'accueil');
 }
 function requestGestionAccess() { switchView('gestion'); }
+
+// ═══════════════════════════════════════
+// v73 : MODULE EPURE (v74 : charte GOELAND stricte)
+// Principe du coaching de santé : contenus lus en base (lot 7), réservés
+// aux comptes qui ont l'accès EPURE. Aucune réponse ni aucun rapport n'est
+// envoyé en base. Les réponses en cours et le dernier rapport restent sur
+// l'appareil. L'adresse mail sert à l'envoi puis n'est gardée nulle part.
+// ═══════════════════════════════════════
+var EPURE_C = null;   // contenus {familles, questions, modes, parametres}
+var EP = { etape: 'accueil', page: 0, rep: null, res: null, manque: null, envoi: '' };
+
+function cleEpEnCours() { return 'goeland_epure_encours:' + suffixeU(); }
+function cleEpRapport() { return 'goeland_epure_rapport:' + suffixeU(); }
+function epQ() { return (EPURE_C && EPURE_C.questions) || []; }
+function epParam(k, def) { var p = (EPURE_C && EPURE_C.parametres) || {}; return p[k] != null && p[k] !== '' ? p[k] : def; }
+function epParPage() { return Math.max(1, parseInt(epParam('par_page', 8), 10) || 8); }
+function epNbPages() { return Math.ceil(epQ().length / epParPage()); }
+function epLabel(f) { var m = EPURE_C.familles.meta[f]; return m ? m.label : f; }
+function epLireEnCours() { try { return JSON.parse(lsGet(cleEpEnCours()) || 'null'); } catch (e) { return null; } }
+function epLireRapport() { try { return JSON.parse(lsGet(cleEpRapport()) || 'null'); } catch (e) { return null; } }
+function epNbReponses(rep) { var n = 0; epQ().forEach(function(q) { if (rep && rep[q.id] !== undefined) n++; }); return n; }
+function epReinit() { EP = { etape: 'accueil', page: 0, rep: null, res: null, manque: null, envoi: '' }; }
+
+// ── Lecture serveur (lot 7). Ne bloque jamais le reste de l'appli. ──
+function chargerEpure() {
+  return sb.rpc('a_module', { m: 'epure' }).abortSignal(T()).then(function(r) {
+    if (r.error || r.data !== true) return { acces: false };
+    return sb.from('epure_contenus').select('cle, contenu').abortSignal(T()).then(function(rc) {
+      if (rc.error) return { acces: true, contenu: null };
+      var c = {}; (rc.data || []).forEach(function(x) { c[x.cle] = x.contenu; });
+      return { acces: true, contenu: (c.questions && c.familles && c.modes) ? c : null };
+    }, function() { return { acces: true, contenu: null }; });
+  }).catch(function(err) {
+    if (estErreurSession(err)) throw err;
+    return { acces: false };
+  });
+}
+
+// ── Affichage ──
+function renderEpure() {
+  var el = document.getElementById('epure-content'); if (!el) return;
+  if (!DONNEES_PRETES) { el.innerHTML = '<div class="load-st">Chargement…</div>'; return; }
+  if (!EPURE_C) {
+    el.innerHTML = '<div class="outil-vide"><h2>EPURE</h2><p>' + (IS_ADMIN
+      ? 'Les contenus EPURE ne sont pas encore en base. Exécutez le script « goeland-lot7-epure.sql » dans Supabase, puis rechargez l’appli.'
+      : 'Le questionnaire n’est pas disponible pour le moment. Vérifiez votre connexion, puis réessayez.') + '</p></div>';
+    return;
+  }
+  if (EP.etape === 'questions' && EP.rep) { el.innerHTML = epHtmlQuestions(); return; }
+  if (EP.etape === 'rapport' && EP.res) { el.innerHTML = epHtmlRapport(EP.res); epBrancherIA(); return; }
+  EP.etape = 'accueil';
+  el.innerHTML = epHtmlAccueil();
+}
+function epHaut() { var el = document.getElementById('epure-content'); if (el) el.scrollTop = 0; }
+
+// ── Présentation ──
+function epHtmlAccueil() {
+  var enCours = epLireEnCours(), dernier = epLireRapport(), n = epQ().length;
+  var fait = enCours ? epNbReponses(enCours.rep) : 0;
+  var axes = [
+    ['Energie', 'Votre niveau de ressources, votre récupération, la charge mentale que vous portez.', 'Dirigez-vous avec de la marge ou en mode survie ?'],
+    ['Clarte', 'La netteté de votre cap, la place réelle de vos priorités, ce que votre équipe en comprend.', 'Votre équipe sait-elle où vous l’emmenez ?'],
+    ['Posture', 'Votre façon d’occuper votre place, l’écart entre ce que vous montrez et ce que vous êtes.', 'Êtes-vous seul avec ce que vous portez ?'],
+    ['Decision', 'La fluidité de vos arbitrages, leur cohérence avec vos valeurs, ce qu’ils vous coûtent.', 'Quelles décisions remettez-vous à plus tard ?'],
+    ['Ecosysteme', 'Ce que votre organisation vous donne ou vous prend, la dynamique d’équipe.', 'Votre structure vous porte-t-elle ou vous épuise-t-elle ?']];
+  var poids = EPURE_C.familles.meta;
+  var h = '<div class="ep-hero"><div class="ep-formes" aria-hidden="true"><span class="f-r"></span><span class="f-c"></span><span class="f-t"></span></div>' +
+    '<div class="ep-sur">EPURE · Élan du dirigeant</div>' +
+    '<h1>Vous dirigez. Mais dans quel état ?</h1>' +
+    '<p>Un premier état des lieux de ce que vous portez comme dirigeant : votre énergie, la clarté de votre cap, votre posture, votre façon de décider et le système qui vous entoure.</p>' +
+    '<div class="ep-chiffres"><div><b>' + n + '</b>affirmations</div><div><b>5</b>axes</div><div><b>7</b>modes</div><div><b>15 min</b>pour répondre</div></div>';
+  if (enCours && fait > 0) {
+    h += '<button class="btn-sante" onclick="epDemarrer(true)">Reprendre le questionnaire · ' + fait + ' sur ' + n + '</button>' +
+      '<button class="ep-lien" onclick="epDemarrer(false)">Tout recommencer</button>';
+  } else {
+    h += '<button class="btn-sante" onclick="epDemarrer(false)">Commencer le questionnaire</button>';
+  }
+  if (dernier) h += '<button class="ep-lien" onclick="epRevoir()">Revoir mon dernier rapport · ' + esc(dernier.date) + '</button>';
+  h += '</div>';
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Les cinq axes</div><p class="ep-intro">Chaque axe reçoit un score sur 100. Leur pondération donne le score EPURE global. L’énergie et la clarté pèsent davantage, parce que sans elles le reste ne tient pas longtemps.</p><div class="ep-axes">' +
+    axes.map(function(a, i) {
+      var p = poids[a[0]] ? Math.round(poids[a[0]].poids * 100) : 0;
+      return '<div class="ep-axe a' + i + '"><div class="ep-axe-t">' + esc(epLabel(a[0])) + '<span>' + p + ' %</span></div><p>' + esc(a[1]) + '</p><div class="ep-axe-q">' + esc(a[2]) + '</div></div>';
+    }).join('') + '</div></div>';
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Le déroulé</div><ol class="ep-etapes">' +
+    '<li><b>Le questionnaire</b><span>' + n + ' affirmations, sur téléphone ou ordinateur. Aucune bonne ou mauvaise réponse, seulement ce qui est vrai pour vous aujourd’hui. Vous pouvez vous arrêter et reprendre plus tard.</span></li>' +
+    '<li><b>Votre rapport</b><span>Il s’affiche dès la dernière réponse : score global, cinq axes, ce qui anime et ce qui freine votre élan, lecture croisée et analyse rédigée.</span></li>' +
+    '<li><b>L’envoi</b><span>Vous l’envoyez à vous-même et à votre coach, ' + esc(epParam('coach_nom', 'Yann Fréhel')) + ', depuis votre messagerie.</span></li>' +
+    '<li><b>L’échange</b><span>Trente minutes pour relire votre rapport ensemble et décider de ce que vous voulez en faire.</span></li></ol></div>';
+
+  h += '<div class="ep-bloc"><div class="ep-bt">Le cadre</div><div class="ep-cadre">' +
+    '<div><b>Un premier état des lieux</b>Un questionnement standardisé, point de départ du travail, pas une vérité définitive sur vous.</div>' +
+    '<div><b>Confidentialité</b>Vos réponses ne sont enregistrées dans aucune base de données. Elles restent sur cet appareil, et le rapport ne part que vers vous et votre coach. Votre adresse mail sert à l’envoi et n’est pas conservée.</div>' +
+    '<div><b>Un regard de terrain</b>EPURE est construit à partir de trente ans de direction d’entreprise, pas d’un modèle théorique.</div>' +
+    '</div></div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+
+function epDemarrer(reprendre) {
+  var enCours = epLireEnCours();
+  if (!reprendre && enCours && epNbReponses(enCours.rep) > 0 && !confirm('Effacer vos réponses en cours et recommencer ?')) return;
+  EP.rep = reprendre && enCours ? (enCours.rep || {}) : {};
+  EP.page = 0; EP.manque = null;
+  if (reprendre) {
+    var pp = epParPage(), q = epQ();
+    for (var i = 0; i < q.length; i++) if (EP.rep[q[i].id] === undefined) { EP.page = Math.floor(i / pp); break; }
+  }
+  EP.etape = 'questions';
+  epSauverEnCours();
+  renderEpure(); epHaut();
+}
+function epRevoir() { var r = epLireRapport(); if (!r) return; EP.res = r; EP.etape = 'rapport'; renderEpure(); epHaut(); }
+function epAccueil() { EP.etape = 'accueil'; renderEpure(); epHaut(); }
+function epSauverEnCours() { lsSet(cleEpEnCours(), JSON.stringify({ rep: EP.rep, maj: new Date().toISOString() })); }
+
+// ── Questionnaire ──
+function epHtmlQuestions() {
+  var q = epQ(), pp = epParPage(), deb = EP.page * pp, fin = Math.min(deb + pp, q.length), nbp = epNbPages();
+  var fait = epNbReponses(EP.rep);
+  var h = '<div class="ep-qtete"><div class="ep-qt-l"><button class="ep-retour" onclick="epAccueil()" aria-label="Retour à la présentation">‹</button>' +
+    '<span class="ep-num"><b>' + (EP.page + 1) + '</b>sur ' + nbp + '</span><span class="ep-qt-n">' + fait + ' réponses sur ' + q.length + '</span></div>' +
+    '<div class="ep-seg" aria-hidden="true">' + Array.apply(null, Array(nbp)).map(function(_, k) { return '<span class="' + (k < EP.page ? 'fait' : k === EP.page ? 'cours' : '') + '"></span>'; }).join('') + '</div></div>';
+  h += '<div class="ep-qliste p' + (EP.page % 3) + '">';
+  for (var i = deb; i < fin; i++) {
+    var x = q[i], v = EP.rep[x.id], manque = EP.manque === x.id;
+    h += '<div class="ep-q' + (manque ? ' manque' : '') + '" id="epq-' + esc(x.id) + '"><div class="ep-qn">' + (i + 1) + '</div><div class="ep-qtxt">' + esc(x.q) + '</div>';
+    if (x.type === 'ab') {
+      h += '<div class="ep-ab">' + ['a', 'b'].map(function(k) {
+        return '<button class="ep-opt ab' + (v === k ? ' on' : '') + '" data-q="' + esc(x.id) + '" data-v="' + k + '" onclick="epRepondre(this)"><span class="ep-l">' + k.toUpperCase() + '</span><span>' + esc(x[k]) + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      h += '<div class="ep-echelle">' + (x.opts || ['1', '2', '3', '4', '5']).map(function(lib, j) {
+        return '<button class="ep-opt' + (v === j + 1 ? ' on' : '') + '" data-q="' + esc(x.id) + '" data-v="' + (j + 1) + '" onclick="epRepondre(this)"><span class="ep-pt" aria-hidden="true"></span><span>' + esc(lib) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+  }
+  h += '</div><div class="ep-nav"><button class="ss-btn" onclick="epPrecedent()"' + (EP.page === 0 ? ' disabled' : '') + '>Précédent</button>' +
+    '<button class="ss-btn prim" onclick="epSuivant()">' + (EP.page >= nbp - 1 ? 'Voir mon rapport' : 'Suivant') + '</button></div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+function epRepondre(btn) {
+  var id = btn.dataset.q, v = btn.dataset.v;
+  EP.rep[id] = (v === 'a' || v === 'b') ? v : parseInt(v, 10);
+  epSauverEnCours();
+  var bloc = btn.closest('.ep-q');
+  bloc.querySelectorAll('.ep-opt').forEach(function(b) { b.classList.toggle('on', b === btn); });
+  bloc.classList.remove('manque');
+  if (EP.manque === id) EP.manque = null;
+  var t = document.querySelector('.ep-qt-n'), q = epQ(), n = epNbReponses(EP.rep);
+  if (t) t.textContent = n + ' réponses sur ' + q.length;
+}
+function epSuivant() {
+  var q = epQ(), pp = epParPage(), deb = EP.page * pp, fin = Math.min(deb + pp, q.length);
+  for (var i = deb; i < fin; i++) if (EP.rep[q[i].id] === undefined) {
+    EP.manque = q[i].id; renderEpure();
+    var el = document.getElementById('epq-' + q[i].id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  EP.manque = null;
+  if (EP.page >= epNbPages() - 1) { epCalculer(); return; }
+  EP.page++; renderEpure(); epHaut();
+}
+function epPrecedent() { if (EP.page > 0) { EP.page--; EP.manque = null; renderEpure(); epHaut(); } }
+
+// ── Calcul (repris tel quel du diagnostic EPURE d'origine) ──
+function epNorm(q, v) { return q.type === 'scale' ? (v - 1) / 4 : (v === 'a' ? 1 : 0); }
+function epScores(rep) {
+  var F = EPURE_C.familles.ordre, s = {}, c = {}, pct = {};
+  F.forEach(function(f) { s[f] = 0; c[f] = 0; });
+  epQ().forEach(function(q) {
+    if (!q.famille || rep[q.id] === undefined) return;
+    s[q.famille] = (s[q.famille] || 0) + epNorm(q, rep[q.id]); c[q.famille] = (c[q.famille] || 0) + 1;
+  });
+  F.forEach(function(f) { pct[f] = Math.round((s[f] / (c[f] || 1)) * 100); });
+  return pct;
+}
+function epGlobal(sc) {
+  var t = 0; EPURE_C.familles.ordre.forEach(function(f) { var m = EPURE_C.familles.meta[f]; if (m) t += (sc[f] || 0) * m.poids; });
+  return Math.round(t);
+}
+function epModes(rep) {
+  var P = EPURE_C.modes.paires, d = {}, out = {};
+  Object.keys(P).forEach(function(mp) { d[mp] = { l: 0, r: 0, nl: 0, nr: 0 }; });
+  epQ().forEach(function(q) {
+    if (q.famille || !P[q.mp] || rep[q.id] === undefined) return;
+    var n = epNorm(q, rep[q.id]);
+    if (q.pole === 'left') { d[q.mp].l += n; d[q.mp].nl++; } else { d[q.mp].r += n; d[q.mp].nr++; }
+  });
+  Object.keys(d).forEach(function(mp) {
+    var x = d[mp], la = x.nl ? x.l / x.nl : 0.5, ra = x.nr ? x.r / x.nr : 0.5, tot = la + ra || 1;
+    out[mp] = { g: Math.round(la / tot * 100), d: Math.round(ra / tot * 100) };
+  });
+  return out;
+}
+function epQualif(g) { return g >= 80 ? ['EPURE engagé', 'ok'] : g >= 60 ? ['EPURE en mouvement', 'ok'] : g >= 40 ? ['EPURE contraint', 'att'] : ['EPURE en veille', 'al']; }
+function epMot(p) { return p >= 80 ? 'Ancré' : p >= 65 ? 'Vivant' : p >= 50 ? 'Actif' : p >= 35 ? 'En construction' : 'En veille'; }
+function epNiv(p) { return p >= 65 ? 'n1' : p >= 50 ? 'n2' : p >= 35 ? 'n3' : 'n4'; }
+
+function epCalculer() {
+  var rep = EP.rep, F = EPURE_C.familles.ordre, sc = epScores(rep), md = epModes(rep), g = epGlobal(sc);
+  var tri = F.slice().sort(function(a, b) { return sc[b] - sc[a]; }), top = tri[0], bot = tri[tri.length - 1];
+  var tl = epLabel(top), bl = epLabel(bot), tp = sc[top] || 0, bp = sc[bot] || 0;
+  function bas(id) { return rep[id] !== undefined && rep[id] <= 2; }
+  var sensFaible = bas('E10b'), etatBas = bas('E5b'), tempsFou = bas('E19b'), emoFerme = bas('E14b');
+  var phrase;
+  if (g >= 70 && !sensFaible && !etatBas) phrase = tl + ' est votre terrain le plus solide. Votre élan est vivant et ancré dans ce que vous voulez construire.';
+  else if (g >= 70 && sensFaible) phrase = 'Votre pilotage est solide. Ce qui mérite attention, c’est le sens : ce que vous faites a-t-il encore du sens pour vous ?';
+  else if (g >= 50 && etatBas) phrase = 'Votre élan est présent mais votre état émotionnel mérite attention. C’est souvent le premier signal avant que le reste s’effrite.';
+  else if (g >= 50) phrase = 'Votre élan est présent mais inégal. ' + bl + ' mérite votre attention, c’est souvent là que le sens et l’énergie se perdent en premier.';
+  else phrase = 'Votre élan cherche son second souffle. ' + bl + ' est le signal le plus fort, et derrière, souvent, une question de sens.';
+  var ecart = tp - bp;
+  var ecartTxt = ecart >= 30 ? 'Écart de ' + ecart + ' points entre ' + tl + ' et ' + bl + '. Votre élan est concentré, pas encore équilibré.'
+    : 'Votre élan se répartit de façon assez homogène sur les cinq axes.';
+  var porte = tp >= 70 ? tl + ' à ' + tp + ' %, c’est votre zone de puissance. Votre élan y est pleinement mobilisé. Elle mérite d’être consciente, pas seulement performante.'
+    : 'Votre élan est réparti sans axe vraiment dominant. Aucun ne tire nettement vers le bas. Reste à savoir lequel pourrait tirer vers le haut.';
+  var retient = bp < 45 ? bl + ' à ' + bp + ' %, c’est le signal le plus fort de ce profil. Pas un défaut de capacité, plutôt le signe que l’élan ne circule plus librement ici.'
+    : bl + ' est l’axe où votre élan est le moins disponible. C’est souvent là que se jouent les décisions les plus structurantes.';
+  var mot = md['Aller-Vers / S\'éloigner-de'], rea = md['Proactif / Réactif'];
+  var lMot = mot && mot.g >= mot.d, lRea = rea && rea.g >= rea.d, signal;
+  if (sensFaible && etatBas) signal = 'Deux signaux se croisent : le sens de ce que vous faites semble s’être fragilisé, et votre état émotionnel le confirme à sa façon. Ensemble, ils méritent une attention sérieuse.';
+  else if (sensFaible) signal = 'Votre pilotage tient, mais la question du sens est là, en fond. Ce que vous construisez a-t-il encore du sens pour vous ? C’est souvent cette question qui précède les grandes réorientations.';
+  else if (etatBas || emoFerme) signal = 'Votre état émotionnel dans cette fonction mérite attention. Ce n’est pas un signal à minimiser, c’est souvent le premier indicateur que quelque chose a besoin d’être regardé.';
+  else if (tempsFou) signal = 'Ce que vous construisez aujourd’hui vous semble incertain sur le temps long. Pas une alerte, mais une question de fond qui gagne à être posée avec un regard extérieur.';
+  else if (!lMot && lRea) signal = 'Vous attendez que les situations s’imposent, et votre moteur fonctionne à l’évitement. Votre élan réagit plus qu’il n’initie. C’est précisément là que se trouve le levier.';
+  else if (ecart >= 35) signal = ecart + ' points d’écart entre votre axe fort et votre zone d’attention. Votre élan est puissant dans un registre et presque absent dans l’autre. Ce déséquilibre dit quelque chose d’important sur ce qui vous coûte vraiment.';
+  else signal = 'Votre profil est plus cohérent qu’il n’y paraît. Les nuances sont dans les détails, et c’est justement là qu’un accompagnement apporte le plus.';
+  var maint = new Date();
+  EP.res = {
+    date: maint.toLocaleDateString('fr-FR'), iso: maint.toISOString(), global: g, qualif: epQualif(g),
+    scores: sc, modes: md, top: top, bot: bot, phrase: phrase, ecart: ecartTxt,
+    porte: porte, retient: retient, signal: signal,
+    sante: sensFaible && etatBas ? 'deux' : sensFaible ? 'sens' : etatBas ? 'etat' : tempsFou ? 'temps' : '',
+    ia: null, iaEtat: 'attente'
+  };
+  lsSet(cleEpRapport(), JSON.stringify(EP.res));
+  lsDel(cleEpEnCours());
+  EP.rep = null; EP.etape = 'rapport';
+  renderEpure(); epHaut();
+}
+
+// ── Rapport à l'écran ──
+function epHtmlRapport(r) {
+  var F = EPURE_C.familles.ordre, M = EPURE_C.modes;
+  var h = '<div class="ep-rhero ' + r.qualif[1] + '"><div class="ep-sur">EPURE · ' + esc(r.date) + '</div>' +
+    '<div class="ep-score"><b>' + r.global + '</b><span>/ 100</span></div><div class="ep-qualif">' + esc(r.qualif[0]) + '</div>' +
+    '<p class="ep-phrase">' + esc(r.phrase) + '</p></div>';
+  h += '<div class="ep-bloc"><div class="ep-bt">Votre élan sur les cinq axes</div><div class="ep-barres">' + F.map(function(f) {
+    var p = r.scores[f] || 0;
+    return '<div class="ep-barre"><span class="ep-bn">' + esc(epLabel(f)) + '</span><span class="ep-bp">' + p + ' %</span>' +
+      '<span class="ep-bpiste"><span class="' + epNiv(p) + '" style="width:' + p + '%"></span></span><span class="ep-mot ' + epNiv(p) + '">' + epMot(p) + '</span></div>';
+  }).join('') + '</div><p class="ep-note">' + esc(r.ecart) + '</p></div>';
+  h += '<div class="ep-bloc"><div class="ep-bt">Ce qui anime et freine votre élan</div><div class="ep-leg"><span class="nourrit">Nourrit</span><span class="freine">Freine</span><span class="neutre">Neutre selon le contexte</span></div>' +
+    Object.keys(M.paires).map(function(mp) {
+      var d = r.modes[mp], def = M.elan[mp]; if (!d || !def) return '';
+      var dom = d.g >= d.d ? def.left : def.right, aut = d.g >= d.d ? def.right : def.left;
+      return '<div class="ep-mode"><div class="ep-mt">' + esc(M.titres[mp] || mp) + '</div>' +
+        '<div class="ep-md ' + dom[0] + '"><span class="ep-tag">' + epTag(dom[0]) + '</span>' + esc(dom[1]) + '</div>' +
+        '<div class="ep-ma"><span class="ep-tag">' + epTag(aut[0]) + '</span>' + esc(aut[1]) + '</div></div>';
+    }).join('') + '</div>';
+  h += '<div class="ep-bloc"><div class="ep-bt">Lecture croisée</div>' +
+    '<div class="ep-sig porte"><b>Ce qui porte votre élan</b>' + esc(r.porte) + '</div>' +
+    '<div class="ep-sig retient"><b>Ce qui retient votre élan</b>' + esc(r.retient) + '</div>' +
+    '<div class="ep-sig signal"><b>Le signal à regarder</b>' + esc(r.signal) + '</div></div>';
+  h += '<div class="ep-bloc"><div class="ep-bt">Analyse rédigée</div><div id="ep-ia">' + epHtmlIA(r) + '</div></div>';
+  h += '<div class="ep-bloc"><div class="ep-bt">Lire son score</div><div class="ep-niveaux">' +
+    [['80 · 100', 'EPURE engagé', 'Votre élan est disponible et circule. L’enjeu est de le préserver dans la durée.'],
+     ['60 · 79', 'EPURE en mouvement', 'L’élan est là, avec des zones plus fragiles qui méritent votre attention.'],
+     ['40 · 59', 'EPURE contraint', 'Une partie de votre énergie part à compenser. Le pilotage commence à coûter cher.'],
+     ['0 · 39', 'EPURE en veille', 'Votre élan cherche son second souffle. C’est le moment de vous faire accompagner.']].map(function(n) {
+      return '<div class="' + (n[1] === r.qualif[0] ? 'on' : '') + '"><b>' + n[0] + '</b><span>' + n[1] + '</span>' + n[2] + '</div>';
+    }).join('') + '</div><p class="ep-note">Le score situe votre élan à un instant donné. Il ne juge ni vos compétences ni votre valeur de dirigeant.</p></div>';
+  var coach = epParam('coach_nom', 'Yann Fréhel');
+  h += '<div class="ss-carte active ep-envoi"><div class="ss-t">Envoyer mon rapport</div>' +
+    '<div class="ss-s">Le rapport part en PDF vers vous et vers votre coach, ' + esc(coach) + ', depuis votre messagerie. Votre adresse sert uniquement à cet envoi : elle n’est enregistrée nulle part.</div>' +
+    '<input class="finput" id="ep-mail" type="email" autocomplete="off" inputmode="email" placeholder="Votre adresse mail" aria-label="Votre adresse mail">' +
+    '<div class="ss-ligne"><button class="ss-btn prim" id="ep-env" onclick="epEnvoyer()">Envoyer le rapport</button><button class="ss-btn" onclick="epTelechargerPdf()">Télécharger le PDF</button></div>' +
+    '<div class="sante-msg" id="ep-env-msg">' + esc(EP.envoi) + '</div></div>';
+  h += '<div class="ep-fin">La suite vous appartient</div>' +
+    '<div class="ep-actions"><button class="ep-lien" onclick="epAccueil()">Retour à la présentation</button>' +
+    '<button class="ep-lien dang" onclick="epEffacerRapport()">Effacer ce rapport de l’appareil</button></div>';
+  return '<div class="ep-scroll">' + h + '</div>';
+}
+function epTag(t) { return t === 'nourrit' ? 'Nourrit' : t === 'freine' ? 'Freine' : 'Neutre'; }
+function epHtmlIA(r) {
+  if (r.ia) return '<div class="ep-ia">' + esc(r.ia).split(/\n+/).map(function(p) { return '<p>' + p + '</p>'; }).join('') + '</div>';
+  return '<div class="ep-ia-att"><span class="ep-spin"></span>Rédaction de votre analyse…</div>';
+}
+function epEffacerRapport() {
+  if (!confirm('Effacer ce rapport de cet appareil ? Pensez à l’envoyer avant si vous voulez le garder.')) return;
+  lsDel(cleEpRapport()); EP.res = null; EP.envoi = ''; epAccueil();
+}
+
+// ── Analyse rédigée (service d'IA du coach). Aucune identité n'est transmise. ──
+var _epIaEnCours = false;
+function epBrancherIA() {
+  var r = EP.res; if (!r || r.ia || _epIaEnCours) return;
+  var url = epParam('ia_url', '');
+  if (!url) { epFinIA(r, null); return; }
+  _epIaEnCours = true;
+  var sig = (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(45000) : undefined;
+  fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: epPrompt(r) }), signal: sig })
+    .then(function(x) { if (!x.ok) throw new Error('HTTP ' + x.status); return x.json(); })
+    .then(function(d) { var t = d && d.text ? String(d.text).trim() : ''; if (!t) throw new Error('vide'); epFinIA(r, t); })
+    .catch(function() { epFinIA(r, null); });
+}
+function epFinIA(r, texte) {
+  _epIaEnCours = false;
+  r.ia = texte ? texte.replace(/\s*—\s*/g, ', ') :
+    'L’analyse rédigée n’a pas pu être générée cette fois. Les scores et la lecture croisée restent une base solide : nous les reprendrons ensemble lors de l’échange.';
+  r.iaEtat = texte ? 'ok' : 'secours';
+  if (EP.res === r) lsSet(cleEpRapport(), JSON.stringify(r));
+  var el = document.getElementById('ep-ia'); if (el && EP.res === r) el.innerHTML = epHtmlIA(r);
+}
+function epPrompt(r) {
+  var F = EPURE_C.familles.ordre, P = EPURE_C.modes.paires;
+  var sc = F.map(function(f) { var p = r.scores[f] || 0; return '- ' + epLabel(f) + ' : ' + p + ' % (' + epMot(p) + ')'; }).join('\n');
+  var mp = Object.keys(P).map(function(k) { var d = r.modes[k]; if (!d) return ''; return '- ' + k + ' : dominant ' + (d.g >= d.d ? P[k][0] : P[k][1]) + ' (' + Math.max(d.g, d.d) + ' %)'; }).join('\n');
+  var sig = { deux: '\nSIGNAUX SANTÉ GLOBALE : sens vécu faible et état émotionnel bas. Ces deux indicateurs croisés sont à nommer avec précision.',
+    sens: '\nSIGNAL SANTÉ GLOBALE : le sens de ce que fait ce dirigeant dans sa fonction est fragilisé. À intégrer dans la lecture.',
+    etat: '\nSIGNAL SANTÉ GLOBALE : état émotionnel bas dans la fonction. Signal à nommer sans dramatiser.',
+    temps: '\nSIGNAL SANTÉ GLOBALE : incertitude forte sur le sens à cinq ans. Signal de fond à mentionner sobrement.' }[r.sante] || '';
+  return 'Tu es ' + epParam('coach_nom', 'Yann Fréhel') + ', coach de dirigeants. Tu viens d’analyser le diagnostic EPURE d’un dirigeant.\n\n' +
+    'SCORE GLOBAL : ' + r.global + '/100, ' + r.qualif[0] + '\n\nÉTAT PAR AXE :\n' + sc + '\n\nMODES DE FONCTIONNEMENT :\n' + mp + '\n\n' +
+    'POINT FORT : ' + epLabel(r.top) + ' (' + r.scores[r.top] + ' %)\nPOINT DE VIGILANCE : ' + epLabel(r.bot) + ' (' + r.scores[r.bot] + ' %)' + sig + '\n\n' +
+    'CONSIGNE : rédige un texte court de 3 paragraphes maximum, de 2 à 3 phrases chacun.\n' +
+    '1. Ce qui ressort clairement de ce profil, la force réelle de ce dirigeant, dite simplement.\n' +
+    '2. Ce qui lui coûte de l’énergie en ce moment, nommé sans détour et sans jargon. Si un signal santé globale est présent, intègre-le ici avec sobriété.\n' +
+    '3. Une phrase finale sobre qui ouvre vers un échange. Pas une promesse, pas un argumentaire. Juste une porte.\n\n' +
+    'RÈGLES : zéro jargon (pas de méta-programme, ancrage, dissociation, PNL ni terme technique). Parle comme un dirigeant à un autre dirigeant, concret, direct, humain. ' +
+    'Pas de listes, pas de tirets, aucun tiret cadratin. Prose uniquement, phrases courtes, lecture en 30 secondes. Vouvoiement. ' +
+    'L’objectif n’est pas d’analyser mais de donner envie d’aller plus loin. Termine par : La suite vous appartient.';
+}
+
+// ── PDF du rapport ──
+function epNomPdf(r) { return 'Rapport-EPURE_' + r.iso.slice(0, 10) + '.pdf'; }
+function genererPdfEpure(r) {
+  return chargerPdfLib().then(function(L) {
+    var A4 = [595.28, 841.89], M = 50, LARG = A4[0] - 2 * M, doc, fR, fB, fI, page, y, cache = {};
+    var C = { noir: L.rgb(0.106, 0.165, 0.267), gris: L.rgb(0.29, 0.33, 0.4), clair: L.rgb(0.48, 0.5, 0.56), ligne: L.rgb(0.894, 0.859, 0.804),
+      bleu: L.rgb(0.118, 0.302, 0.545), rouge: L.rgb(0.871, 0.247, 0.212), jaune: L.rgb(0.937, 0.698, 0.133), vert: L.rgb(0.243, 0.541, 0.353), papier: L.rgb(0.969, 0.953, 0.933) };
+    function propre(t, f) {
+      return Array.from(String(t == null ? '' : t).replace(/[  ]/g, ' ').replace(/[’‘]/g, '\'').replace(/[“”«»]/g, '"')).map(function(ch) {
+        var k = f.name + ch;
+        if (cache[k] === undefined) { try { f.encodeText(ch); cache[k] = ch; } catch (e) { cache[k] = ({ '—': '-', '–': '-', '…': '...', 'œ': 'oe', 'Œ': 'OE' })[ch] || '?'; } }
+        return cache[k];
+      }).join('');
+    }
+    function nouvelle() { page = doc.addPage(A4); y = A4[1] - M; }
+    function place(h) { if (y - h < M + 24) nouvelle(); }
+    function lignes(t, f, s, w) {
+      var mots = propre(t, f).split(/\s+/), out = [], cur = '';
+      mots.forEach(function(m) { var e = cur ? cur + ' ' + m : m; if (f.widthOfTextAtSize(e, s) > w && cur) { out.push(cur); cur = m; } else cur = e; });
+      if (cur) out.push(cur); return out;
+    }
+    function ecrire(t, o) {
+      o = o || {}; var f = o.f || fR, s = o.s || 10.5, ih = s * 1.4, x = M + (o.ind || 0);
+      lignes(t, f, s, (o.w || LARG) - (o.ind || 0)).forEach(function(l) { place(ih); page.drawText(l, { x: x, y: y - s, size: s, font: f, color: o.c || C.noir }); y -= ih; });
+      y -= (o.apres != null ? o.apres : 6);
+    }
+    function titre(t, coul) {
+      place(46); y -= 10;
+      page.drawRectangle({ x: M, y: y - 12, width: 4, height: 13, color: coul || C.bleu });
+      page.drawText(propre(t.toUpperCase(), fB), { x: M + 11, y: y - 11, size: 10, font: fB, color: C.noir });
+      y -= 22;
+    }
+    var coulNiv = function(p) { return p >= 65 ? C.vert : p >= 50 ? C.bleu : p >= 35 ? C.jaune : C.rouge; };
+    var coulTag = function(t) { return t === 'nourrit' ? C.vert : t === 'freine' ? C.rouge : C.bleu; };
+    return L.PDFDocument.create().then(function(d) {
+      doc = d; doc.setTitle('Rapport EPURE du ' + r.date); doc.setAuthor(epParam('coach_nom', 'Yann Fréhel')); doc.setCreator('GOELAND · ' + APP_VERSION);
+      return Promise.all([doc.embedFont(L.StandardFonts.Helvetica), doc.embedFont(L.StandardFonts.HelveticaBold), doc.embedFont(L.StandardFonts.HelveticaOblique)]);
+    }).then(function(f) {
+      fR = f[0]; fB = f[1]; fI = f[2];
+      nouvelle();
+      // En-tête : les trois formes et le titre
+      page.drawCircle({ x: M + 7, y: y - 7, size: 7, color: C.jaune });
+      page.drawRectangle({ x: M + 20, y: y - 14, width: 14, height: 14, color: C.bleu });
+      page.drawSvgPath('M 0 0 L 8 14 L -8 14 Z', { x: M + 48, y: y, color: C.rouge });
+      page.drawText(propre('EPURE · ÉLAN DU DIRIGEANT', fB), { x: M + 66, y: y - 12, size: 11, font: fB, color: C.noir });
+      page.drawText(propre('Rapport du ' + r.date, fR), { x: A4[0] - M - fR.widthOfTextAtSize(propre('Rapport du ' + r.date, fR), 9), y: y - 11, size: 9, font: fR, color: C.clair });
+      y -= 34;
+      // Score global
+      var hb = 92; page.drawRectangle({ x: M, y: y - hb, width: LARG, height: hb, color: C.papier });
+      var sg = String(r.global);
+      page.drawText(sg, { x: M + 18, y: y - 62, size: 48, font: fB, color: r.qualif[1] === 'ok' ? C.vert : r.qualif[1] === 'att' ? C.jaune : C.rouge });
+      var ws = fB.widthOfTextAtSize(sg, 48);
+      page.drawText('/ 100', { x: M + 24 + ws, y: y - 60, size: 12, font: fR, color: C.clair });
+      page.drawText(propre(r.qualif[0], fB), { x: M + 18, y: y - 80, size: 11, font: fB, color: C.noir });
+      var xp = M + 160, yp = y; y -= 16;
+      lignes(r.phrase, fI, 10.5, LARG - 175).forEach(function(l) { page.drawText(l, { x: xp, y: y - 10.5, size: 10.5, font: fI, color: C.gris }); y -= 14.5; });
+      y = yp - hb - 8;
+      // Axes
+      titre('Votre élan sur les cinq axes', C.rouge);
+      EPURE_C.familles.ordre.forEach(function(fa) {
+        var p = r.scores[fa] || 0; place(22);
+        page.drawText(propre(epLabel(fa), fB), { x: M, y: y - 10, size: 10, font: fB, color: C.noir });
+        var bx = M + 95, bw = LARG - 95 - 120;
+        page.drawRectangle({ x: bx, y: y - 10, width: bw, height: 8, color: C.ligne });
+        page.drawRectangle({ x: bx, y: y - 10, width: Math.max(1, bw * p / 100), height: 8, color: coulNiv(p) });
+        page.drawText(p + ' %', { x: bx + bw + 8, y: y - 10, size: 10, font: fB, color: C.noir });
+        page.drawText(propre(epMot(p), fR), { x: bx + bw + 44, y: y - 10, size: 9, font: fR, color: C.clair });
+        y -= 20;
+      });
+      y -= 2; ecrire(r.ecart, { f: fI, s: 9.5, c: C.gris, apres: 4 });
+      // Modes
+      titre('Ce qui anime et freine votre élan', C.bleu);
+      var M_ = EPURE_C.modes;
+      Object.keys(M_.paires).forEach(function(mp) {
+        var d = r.modes[mp], def = M_.elan[mp]; if (!d || !def) return;
+        var dom = d.g >= d.d ? def.left : def.right;
+        place(40);
+        page.drawText(propre(M_.titres[mp] || mp, fB), { x: M, y: y - 9.5, size: 9.5, font: fB, color: C.noir });
+        var tg = propre(epTag(dom[0]).toUpperCase(), fB), wt = fB.widthOfTextAtSize(tg, 7.5);
+        page.drawRectangle({ x: A4[0] - M - wt - 10, y: y - 11, width: wt + 10, height: 12, color: coulTag(dom[0]) });
+        page.drawText(tg, { x: A4[0] - M - wt - 5, y: y - 8.5, size: 7.5, font: fB, color: L.rgb(1, 1, 1) });
+        y -= 15;
+        ecrire(dom[1], { s: 9.5, c: C.gris, apres: 7 });
+      });
+      // Lecture croisée
+      titre('Lecture croisée', C.jaune);
+      [['Ce qui porte votre élan', r.porte, C.vert], ['Ce qui retient votre élan', r.retient, C.rouge], ['Le signal à regarder', r.signal, C.bleu]].forEach(function(s) {
+        place(44);
+        page.drawRectangle({ x: M, y: y - 11, width: 3, height: 11, color: s[2] });
+        page.drawText(propre(s[0], fB), { x: M + 9, y: y - 10, size: 10, font: fB, color: C.noir }); y -= 15;
+        ecrire(s[1], { s: 10, ind: 9, c: C.gris, apres: 8 });
+      });
+      // Analyse rédigée
+      if (r.ia) {
+        titre('Analyse rédigée', C.rouge);
+        String(r.ia).split(/\n+/).forEach(function(p) { if (p.trim()) ecrire(p.trim(), { s: 10.5, apres: 7 }); });
+      }
+      // Lire son score
+      titre('Lire son score', C.bleu);
+      [['80 · 100', 'EPURE engagé', 'Votre élan est disponible et circule. L’enjeu est de le préserver dans la durée.'],
+       ['60 · 79', 'EPURE en mouvement', 'L’élan est là, avec des zones plus fragiles qui méritent votre attention.'],
+       ['40 · 59', 'EPURE contraint', 'Une partie de votre énergie part à compenser. Le pilotage commence à coûter cher.'],
+       ['0 · 39', 'EPURE en veille', 'Votre élan cherche son second souffle. C’est le moment de vous faire accompagner.']].forEach(function(n) {
+        var on = n[1] === r.qualif[0];
+        ecrire(n[0] + '   ' + n[1] + ' : ' + n[2], { s: 9, f: on ? fB : fR, c: on ? C.noir : C.clair, apres: 3 });
+      });
+      y -= 8;
+      ecrire('Ce rapport est un premier état des lieux, fondé sur un questionnement standardisé. Il pointe des zones de force et des pistes à explorer, pas des vérités définitives. Seul l’échange permet d’en affiner la lecture.', { f: fI, s: 8.5, c: C.clair, apres: 10 });
+      ecrire('La suite vous appartient', { f: fB, s: 12, c: C.rouge, apres: 0 });
+      var n = doc.getPageCount(), pied = epParam('coach_nom', 'Yann Fréhel') + ' · Coach de dirigeants · ' + epParam('coach_email', '');
+      doc.getPages().forEach(function(pg, i) {
+        pg.drawText(propre(pied, fR), { x: M, y: 26, size: 7.5, font: fR, color: C.clair });
+        var t = 'page ' + (i + 1) + ' sur ' + n; pg.drawText(t, { x: A4[0] - M - fR.widthOfTextAtSize(t, 7.5), y: 26, size: 7.5, font: fR, color: C.clair });
+      });
+      return doc.save();
+    });
+  });
+}
+
+// ── Envoi : partage du téléphone, ou téléchargement puis messagerie sur ordinateur ──
+function epMsg(t, cls) { EP.envoi = t; var m = document.getElementById('ep-env-msg'); if (m) { m.textContent = t; m.className = 'sante-msg' + (cls ? ' ' + cls : ''); } }
+function epTelechargerPdf() {
+  var r = EP.res; if (!r) return;
+  epMsg('Préparation du PDF…');
+  return genererPdfEpure(r).then(function(octets) {
+    var url = URL.createObjectURL(new Blob([octets], { type: 'application/pdf' }));
+    var a = document.createElement('a'); a.href = url; a.download = epNomPdf(r);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+    epMsg('PDF téléchargé.', 'ok');
+  }).catch(function() { epMsg('Le PDF n’a pas pu être préparé : vérifiez la connexion et réessayez.', 'err'); });
+}
+function epEnvoyer() {
+  var r = EP.res, champ = document.getElementById('ep-mail'), btn = document.getElementById('ep-env');
+  if (!r || !champ) return;
+  var mail = champ.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { epMsg('Saisissez une adresse mail valide.', 'err'); champ.focus(); return; }
+  var coach = epParam('coach_email', 'yannfrehel@free.fr');
+  var objet = 'Mon rapport EPURE du ' + r.date;
+  var corps = 'Bonjour,\n\nVoici mon rapport EPURE du ' + r.date + ' : score global ' + r.global + '/100, ' + r.qualif[0] + '.\n\n' +
+    'Le rapport complet est en pièce jointe.\n';
+  btn.disabled = true; epMsg('Préparation du PDF…');
+  genererPdfEpure(r).then(function(octets) {
+    var f = null; try { f = new File([octets], epNomPdf(r), { type: 'application/pdf' }); } catch (e) {}
+    var fini = function() { champ.value = ''; btn.disabled = false; };
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+      // Téléphone : feuille de partage. Les adresses sont copiées pour être collées dans le mail.
+      if (navigator.clipboard) navigator.clipboard.writeText(mail + ', ' + coach).catch(function() {});
+      navigator.share({ files: [f], title: objet, text: corps }).then(function() {
+        fini(); epMsg('Rapport transmis à votre messagerie. Destinataires : vous et ' + coach + '. Votre adresse a été effacée de l’appli.', 'ok');
+      }).catch(function(err) {
+        btn.disabled = false;
+        if (err && err.name === 'AbortError') { epMsg(''); return; }
+        epMailto(mail, coach, objet, corps, octets, r); fini();
+      });
+      epMsg('Choisissez votre messagerie. Les adresses (la vôtre et ' + coach + ') sont copiées : collez-les comme destinataires.');
+      return;
+    }
+    epMailto(mail, coach, objet, corps, octets, r); fini();
+  }).catch(function() { btn.disabled = false; epMsg('Le PDF n’a pas pu être préparé : vérifiez la connexion et réessayez.', 'err'); });
+}
+function epMailto(mail, coach, objet, corps, octets, r) {
+  var url = URL.createObjectURL(new Blob([octets], { type: 'application/pdf' }));
+  var a = document.createElement('a'); a.href = url; a.download = epNomPdf(r);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+  alert('Le PDF est téléchargé. Votre messagerie va s’ouvrir avec les destinataires : glissez-y le PDF téléchargé avant d’envoyer.');
+  var m = document.createElement('a');
+  m.href = 'mailto:' + encodeURIComponent(mail) + '?cc=' + encodeURIComponent(coach) + '&subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps + '\n(Pièce jointe : ' + epNomPdf(r) + ')');
+  m.target = '_blank'; m.rel = 'noopener';
+  document.body.appendChild(m); m.click(); document.body.removeChild(m);
+  epMsg('Mail préparé pour vous et ' + coach + ', PDF téléchargé. Votre adresse a été effacée de l’appli.', 'ok');
+}
 
 // ═══════════════════════════════════════
 // FILTER SHEET
@@ -4897,11 +5533,11 @@ var TEXTES_APROPOS = {
     'Je veux garder la trace des séances sans jamais écrire le nom du client.',
     'Je dois faire signer le contrat dès la première séance.'],
     cta: 'Démarrez une séance avec le code du client.' },
-  epure: { titre: 'Les outils du coach · EPURE', lignes: [
-    'Je veux une image claire de la situation du dirigeant avant de l’accompagner.',
-    'Je veux mesurer son énergie, sa clarté, sa posture, sa décision et son écosystème.',
-    'Je veux qu’il réponde seul, et recevoir ses réponses.'],
-    cta: 'Le questionnaire EPURE arrive dans une prochaine version.' },
+  epure: { titre: 'EPURE · Élan du dirigeant', lignes: [
+    'Je surveille tous les indicateurs de l’entreprise, sauf les miens.',
+    'Je sens que quelque chose s’use sans savoir le nommer.',
+    'Je décide seul et je veux un regard extérieur avant de trancher.'],
+    cta: 'Quinze minutes de questionnaire, votre rapport aussitôt. La suite vous appartient.' },
   enneade: { titre: 'Les outils du coach · ENNEADE', lignes: [
     'Je veux comprendre ce qui fait avancer un dirigeant, pas seulement ce qu’il fait.',
     'Je veux mon propre questionnaire, pas un test du commerce.',
