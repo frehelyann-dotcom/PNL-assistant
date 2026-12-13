@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GOELAND">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=70">
-<link rel="manifest" href="manifest.webmanifest?v=70">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=70">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=71">
+<link rel="manifest" href="manifest.webmanifest?v=71">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=71">
 <meta name="theme-color" content="#F7F3EE">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -1817,6 +1817,39 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .outil-vide p { font-family: var(--font-txt); font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; }
 .cpt-outils { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
 .cpt-outils .sw span:first-child { min-width: 0; }
+
+/* ═══════════════ v71 : page d'accueil des outils ═══════════════ */
+.tabbar { display: none !important; }
+.tnav-home { display: inline-flex; align-items: center; gap: 2px; margin-left: 8px; padding: 8px 10px 8px 4px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--blue); font: 500 14px var(--font-ui); cursor: pointer; flex-shrink: 0; }
+.tnav-home[hidden] { display: none; }
+.tnav-home:hover { background: var(--paper); }
+#view-accueil { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.acc-scroll { max-width: 1040px; margin: 0 auto; padding: 22px 16px calc(32px + var(--safe-bottom)); }
+.acc-tete h1 { font-family: var(--font-ui); font-size: 24px; font-weight: 600; color: var(--black); margin: 0 0 4px; }
+.acc-tete p { font-family: var(--font-txt); font-size: 15px; color: var(--text-2); margin: 0 0 18px; }
+.acc-grille { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.acc-fiche { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; cursor: pointer; color: var(--black); font: inherit; transition: border-color .15s, transform .15s; }
+.acc-fiche:hover { border-color: var(--blue); }
+.acc-fiche:active { transform: scale(.99); }
+.acc-fiche:disabled { cursor: default; opacity: .6; }
+.acc-forme { width: 44px; height: 44px; flex-shrink: 0; }
+.acc-forme.f-rond { border-radius: 50%; }
+.acc-forme.f-tri { width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 40px solid var(--red); }
+.c0 .acc-forme { background: var(--yellow); }
+.c1 .acc-forme { background: var(--blue); }
+.c2 .acc-forme { background: var(--red); }
+.acc-forme.f-tri { background: none !important; }
+.c0 .acc-forme.f-tri { border-bottom-color: var(--yellow); }
+.c1 .acc-forme.f-tri { border-bottom-color: var(--blue); }
+.adm .acc-forme { background: var(--black) !important; opacity: .85; }
+.acc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.acc-nom { font-family: var(--font-ui); font-size: 17px; font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.acc-desc { font-family: var(--font-txt); font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
+.acc-etat { font-family: var(--font-ui); font-size: 11px; font-weight: 500; color: var(--note-txt); background: var(--note-bg); border-radius: 999px; padding: 2px 9px; }
+.acc-etat.on { color: var(--on-blue); background: var(--blue); }
+.acc-fl { color: var(--text-3); flex-shrink: 0; }
+@media (min-width: 720px) { .acc-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acc-fiche { align-items: flex-start; min-height: 120px; } }
+@media (min-width: 1000px) { .acc-scroll { padding-top: 36px; } .acc-tete h1 { font-size: 28px; } }
 </style>
 
 </head>
@@ -1826,9 +1859,13 @@ button, input, select, textarea { font-family: var(--font-ui); }
 
   <!-- TOP NAV -->
   <nav class="topnav">
+    <button class="tnav-home" id="nav-home" onclick="allerAccueil()" aria-label="Retour à l’accueil, vos outils" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Outils</span>
+    </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Protocoles PNL</span> · v70 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v71 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -1865,7 +1902,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
   </div>
 
   <!-- VUE PROTOCOLES -->
-  <div class="view active" id="view-protocoles">
+  <div class="view" id="view-protocoles">
 
     <!-- HOME PAGE (critères + recherche) -->
     <div class="homepage" id="homepage">
@@ -1933,13 +1970,16 @@ button, input, select, textarea { font-family: var(--font-ui); }
     <div class="sante-scroll" id="sante-content"></div>
   </div>
 
+  <!-- v71 : page d'accueil, une fiche par outil ouvert au compte -->
+  <div class="view active" id="view-accueil"><div class="acc-scroll" id="accueil-content"><div class="load-st">Chargement…</div></div></div>
+
   <!-- v70 : outils en préparation, et compte sans outil -->
   <div class="view" id="view-epure"><div class="outil-vide"><h2>EPURE</h2><p>Le diagnostic EPURE arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
   <div class="view" id="view-enneade"><div class="outil-vide"><h2>ENNEADE</h2><p>L’Ennéagramme professionnel arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
   <div class="view" id="view-aucun"><div class="outil-vide"><h2>Aucun outil ouvert</h2><p>Votre compte est bien actif, mais aucun outil ne vous est encore ouvert. Votre coach ou l’administrateur de GOELAND vous donnera accès aux outils de votre abonnement.</p></div></div>
 
-  <!-- BOTTOM TAB BAR -->
-  <nav class="tabbar">
+  <!-- BOTTOM TAB BAR : remplacée par la page d'accueil en v71, gardée masquée -->
+  <nav class="tabbar" hidden>
     <button class="tabbtn act-r" id="tabbtn-p" onclick="switchView('protocoles')">
       <span class="tabbtn-icon">◈</span>
       Protocoles
@@ -1967,7 +2007,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 <!-- ECRAN DE CONNEXION (v54) -->
 <div class="pin-overlay" id="login-overlay">
   <div class="pin-box" id="login-box">
-    <img class="login-ico" src="icon-192.png?v=70" alt="" width="72" height="72">
+    <img class="login-ico" src="icon-192.png?v=71" alt="" width="72" height="72">
     <div class="pin-title">GOELAND</div>
     <div class="pin-sub">Connexion</div>
     <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -2099,7 +2139,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v70';
+var APP_VERSION = 'v71';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2351,16 +2391,18 @@ function rechargerManuellement() {
 function rafraichirAffichage() {
   var tg = document.getElementById('tabbtn-g');
   if (tg) tg.style.display = IS_ADMIN ? '' : 'none';
-  if (!IS_ADMIN && currentView === 'gestion') _rawSwitchView('protocoles');
+  if (!IS_ADMIN && currentView === 'gestion') _rawSwitchView(premiereVue());
   var ts = document.getElementById('tabbtn-s');
   if (ts) ts.style.display = HAS_SANTE ? '' : 'none';
   [['tabbtn-p', 'pnl'], ['tabbtn-e', 'epure'], ['tabbtn-n', 'enneade']].forEach(function(t) {
     var el = document.getElementById(t[0]); if (el) el.style.display = aOutil(t[1]) ? '' : 'none';
   });
-  if (!vueAutorisee(currentView) || (currentView === 'aucun' && premiereVue() !== 'aucun')) _rawSwitchView(premiereVue());
+  if (!vueAutorisee(currentView) || currentView === 'aucun' || (currentView === 'accueil' && premiereVue() !== 'accueil')) _rawSwitchView(premiereVue());
+  else if (currentView === 'accueil') renderAccueil();
+  majRetourAccueil();
   if (HAS_SANTE) chargerDossiers();
   majPastille();
-  if (!HAS_SANTE && currentView === 'sante') _rawSwitchView('protocoles');
+  if (!HAS_SANTE && currentView === 'sante') _rawSwitchView(premiereVue());
   if (!HAS_SANTE && PS.id) fermerProtoSante();
   if (HAS_SANTE && currentView === 'sante') renderSante();
   buildFilters();
@@ -2487,7 +2529,8 @@ function reinitialiserSession() {
   MES_NOTES = []; MES_FAVORIS = [];
   if (selectedId) closeDetail();
   closeModal();
-  _rawSwitchView('protocoles');
+  OUTILS = [];
+  _rawSwitchView('accueil');
   rafraichirAffichage();
 }
 
@@ -3555,7 +3598,7 @@ function ecrireSeance() {
   }
   majPastille();
 }
-function majPastille() { var p = document.getElementById('pastille-seance'); if (p) p.hidden = !(HAS_SANTE && (SEANCE || lsGet(cleSeanceEnCours()))); }
+function majPastille() { var p = document.getElementById('pastille-seance'); if (p) p.hidden = !(HAS_SANTE && (SEANCE || lsGet(cleSeanceEnCours()))); if (currentView === 'accueil' && USER) renderAccueil(); }
 function val(k) { return SEANCE && SEANCE.v[k] != null ? SEANCE.v[k] : ''; }
 function dateFr(iso) { var d = new Date(iso); return d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
 
@@ -4667,7 +4710,7 @@ var modalCtx = null;
 var _etapes = [];
 var CLR = ['r','b','y'];
 function clr(i){ return CLR[i % 3]; }
-var currentView = 'protocoles';
+var currentView = 'accueil';
 
 // ═══════════════════════════════════════
 // VIEW
@@ -4681,8 +4724,10 @@ function _rawSwitchView(v) {
   document.getElementById('tabbtn-s').className = 'tabbtn' + (v === 'sante' ? ' act-b' : '');
   document.getElementById('tabbtn-e').className = 'tabbtn' + (v === 'epure' ? ' act-b' : '');
   document.getElementById('tabbtn-n').className = 'tabbtn' + (v === 'enneade' ? ' act-b' : '');
-  var lib = { protocoles: 'Protocoles PNL', sante: 'Coaching de santé', epure: 'EPURE', enneade: 'ENNEADE', gestion: 'Gestion', aucun: 'Bienvenue' }[v];
+  var lib = { accueil: 'Vos outils', protocoles: 'Protocoles PNL', sante: 'Coaching de santé', epure: 'EPURE', enneade: 'ENNEADE', gestion: 'Gestion', aucun: 'Bienvenue' }[v];
   var to = document.getElementById('tnav-outil'); if (to && lib) to.textContent = lib;
+  majRetourAccueil();
+  if (v === 'accueil') renderAccueil();
   if (v === 'gestion') renderGestion();
   if (v === 'sante') renderSante();
 }
@@ -4700,14 +4745,63 @@ function switchView(v) {
 var VUE_OUTIL = { protocoles: 'pnl', sante: 'sante', epure: 'epure', enneade: 'enneade' };
 function vueAutorisee(v) {
   if (v === 'gestion') return IS_ADMIN;
-  if (v === 'aucun') return true;
+  if (v === 'aucun' || v === 'accueil') return true;
   return !!VUE_OUTIL[v] && aOutil(VUE_OUTIL[v]);
 }
 function aOutil(code) { return IS_ADMIN || OUTILS.indexOf(code) >= 0; }
 function premiereVue() {
-  var ordre = ['protocoles', 'sante', 'epure', 'enneade'];
-  for (var i = 0; i < ordre.length; i++) if (vueAutorisee(ordre[i])) return ordre[i];
-  return IS_ADMIN ? 'gestion' : 'aucun';
+  var f = fichesAccueil();
+  return f.length === 1 ? f[0].vue : 'accueil';
+}
+
+// ═══════════════════════════════════════
+// v71 : PAGE D'ACCUEIL
+// Une fiche par outil ouvert au compte, plus Gestion pour les administrateurs.
+// Un compte qui n'a qu'un outil entre directement dedans, sans retour à l'accueil.
+// ═══════════════════════════════════════
+var FICHES_OUTILS = {
+  pnl:     { vue: 'protocoles', forme: 'carre', texte: 'Trouver le bon protocole par critères et guider la séance étape par étape.' },
+  sante:   { vue: 'sante',      forme: 'rond',  texte: 'Démarche SCORE, protocoles santé, contrat et suivi des clients par code.' },
+  epure:   { vue: 'epure',      forme: 'tri',   texte: 'Diagnostic du dirigeant en cinq axes : énergie, clarté, posture, décision, écosystème.' },
+  enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du client et lecture du profil.' }
+};
+var OUTILS_EN_PREPARATION = ['epure', 'enneade'];
+function fichesAccueil() {
+  var l = CATALOGUE_OUTILS.filter(function(o) { return aOutil(o.code); }).map(function(o) {
+    var f = FICHES_OUTILS[o.code] || { vue: null, forme: 'carre', texte: '' };
+    return { code: o.code, nom: o.nom, vue: f.vue, forme: f.forme, texte: o.description && !FICHES_OUTILS[o.code] ? o.description : f.texte,
+      bientot: OUTILS_EN_PREPARATION.indexOf(o.code) >= 0 || !f.vue };
+  });
+  if (IS_ADMIN) l.push({ code: 'gestion', nom: 'Gestion', vue: 'gestion', forme: 'carre', texte: 'Fiches, modèles et contenus, comptes et accès aux outils.', admin: true });
+  return l;
+}
+function renderAccueil() {
+  var el = document.getElementById('accueil-content'); if (!el) return;
+  if (!DONNEES_PRETES) { el.innerHTML = '<div class="load-st">Chargement…</div>'; return; }
+  var f = fichesAccueil();
+  if (!f.length) {
+    el.innerHTML = '<div class="outil-vide"><h2>Aucun outil ouvert</h2><p>Votre compte est bien actif, mais aucun outil ne vous est encore ouvert. Votre coach ou l’administrateur de GOELAND vous donnera accès aux outils de votre abonnement.</p></div>';
+    return;
+  }
+  var enCours = HAS_SANTE && (SEANCE || lsGet(cleSeanceEnCours()));
+  el.innerHTML = '<div class="acc-tete"><h1>Vos outils</h1><p>' + (f.length === 1 ? 'Un outil est ouvert sur votre compte.' : f.length + ' outils sont ouverts sur votre compte.') + '</p></div>' +
+    '<div class="acc-grille">' + f.map(function(o, i) {
+      var etat = o.bientot ? '<span class="acc-etat">Bientôt</span>' : (o.code === 'sante' && enCours ? '<span class="acc-etat on">Séance en cours</span>' : '');
+      return '<button class="acc-fiche c' + (i % 3) + (o.admin ? ' adm' : '') + '" data-vue="' + esc(o.vue || '') + '" onclick="ouvrirOutil(this.dataset.vue)"' + (o.vue ? '' : ' disabled') + '>' +
+        '<span class="acc-forme f-' + o.forme + '" aria-hidden="true"></span>' +
+        '<span class="acc-txt"><span class="acc-nom">' + esc(o.nom) + etat + '</span><span class="acc-desc">' + esc(o.texte) + '</span></span>' +
+        '<svg class="acc-fl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    }).join('') + '</div>';
+}
+function ouvrirOutil(v) { if (v) switchView(v); }
+function allerAccueil() {
+  if (selectedId) closeDetail();
+  _rawSwitchView('accueil');
+}
+function majRetourAccueil() {
+  var b = document.getElementById('nav-home'); if (!b) return;
+  b.hidden = currentView === 'accueil' || fichesAccueil().length <= 1;
+  document.body.classList.toggle('sur-accueil', currentView === 'accueil');
 }
 function requestGestionAccess() { switchView('gestion'); }
 
