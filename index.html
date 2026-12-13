@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PNL Séance">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=68">
-<link rel="manifest" href="manifest.webmanifest?v=68">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=68">
+<meta name="apple-mobile-web-app-title" content="GOELAND">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=70">
+<link rel="manifest" href="manifest.webmanifest?v=70">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=70">
 <meta name="theme-color" content="#F7F3EE">
 <meta name="color-scheme" content="light dark">
 <script>
 (function(){try{var t=localStorage.getItem('pnl_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
-<title>PNL · Protocoles</title>
+<title>GOELAND</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════ TOKENS ═══════════════ */
@@ -1788,6 +1788,10 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .ct-res { font-size: 13px; color: var(--text-2); line-height: 1.6; word-break: break-all; }
 .ct-trace { font-size: 13px; line-height: 1.5; color: var(--text-2); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 10px 12px; }
 .ct-trace.manque { border-left-color: var(--yellow); }
+.ct-mails { display: flex; flex-direction: column; gap: 8px; }
+.ct-mail { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px; color: var(--black); }
+.ct-mail > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ct-ml { display: inline-block; min-width: 46px; font-size: 12px; color: var(--text-3); }
 /* ═══════════════ v68 : aide à l'orientation ═══════════════ */
 .or-case { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--black); cursor: pointer; }
 .or-case:first-child { border-top: none; }
@@ -1801,6 +1805,18 @@ button, input, select, textarea { font-family: var(--font-ui); }
   .ct-body { padding: 24px max(24px, calc((100% - 860px) / 2)); }
   .ct-ft { padding-left: max(14px, calc((100% - 860px) / 2)); padding-right: max(14px, calc((100% - 860px) / 2)); }
 }
+
+/* ═══════════════ v70 : GOELAND, accès par outil ═══════════════ */
+.m-marque { display: inline-flex; align-items: flex-end; gap: 4px; margin-left: 7px; }
+.m-rond { width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); }
+.m-tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--red); }
+.m-carre { width: 9px; height: 9px; background: var(--blue); }
+.login-ico { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 auto 4px; }
+.outil-vide { max-width: 520px; margin: 48px auto; padding: 28px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-align: center; }
+.outil-vide h2 { font-family: var(--font-ui); font-size: 18px; font-weight: 600; color: var(--black); margin: 0 0 8px; }
+.outil-vide p { font-family: var(--font-txt); font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; }
+.cpt-outils { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.cpt-outils .sw span:first-child { min-width: 0; }
 </style>
 
 </head>
@@ -1811,8 +1827,8 @@ button, input, select, textarea { font-family: var(--font-ui); }
   <!-- TOP NAV -->
   <nav class="topnav">
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
-      <div class="tnav-logo">PNL<span class="dot b"></span><span class="dot y"></span><span class="dot r"></span></div>
-      <div class="tnav-subtitle">Assistant de séance PNL · v68 ⓘ</div>
+      <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Protocoles PNL</span> · v70 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -1824,10 +1840,10 @@ button, input, select, textarea { font-family: var(--font-ui); }
   <div class="about-overlay" id="about-overlay" onclick="closeAbout()"></div>
   <div class="about-popup" id="about-popup">
     <div class="about-hd">
-      <div class="about-logo">PNL<span class="dot b"></span><span class="dot y"></span><span class="dot r"></span></div>
+      <div class="about-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
       <button class="about-close" onclick="closeAbout()">✕</button>
     </div>
-    <div class="about-title">Assistant de séance PNL</div>
+    <div class="about-title">Les outils du coach · Protocoles PNL</div>
     <div class="about-lines">
       <div class="about-line"><span class="about-pip r"></span>Je sais quoi faire… mais j'oublie une étape.</div>
       <div class="about-line"><span class="about-pip b"></span>Je doute si je suis dans le bon protocole.</div>
@@ -1917,6 +1933,11 @@ button, input, select, textarea { font-family: var(--font-ui); }
     <div class="sante-scroll" id="sante-content"></div>
   </div>
 
+  <!-- v70 : outils en préparation, et compte sans outil -->
+  <div class="view" id="view-epure"><div class="outil-vide"><h2>EPURE</h2><p>Le diagnostic EPURE arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
+  <div class="view" id="view-enneade"><div class="outil-vide"><h2>ENNEADE</h2><p>L’Ennéagramme professionnel arrive dans une prochaine version : questionnaire du client, envoyé à son coach référent.</p></div></div>
+  <div class="view" id="view-aucun"><div class="outil-vide"><h2>Aucun outil ouvert</h2><p>Votre compte est bien actif, mais aucun outil ne vous est encore ouvert. Votre coach ou l’administrateur de GOELAND vous donnera accès aux outils de votre abonnement.</p></div></div>
+
   <!-- BOTTOM TAB BAR -->
   <nav class="tabbar">
     <button class="tabbtn act-r" id="tabbtn-p" onclick="switchView('protocoles')">
@@ -1926,6 +1947,14 @@ button, input, select, textarea { font-family: var(--font-ui); }
     <button class="tabbtn" id="tabbtn-s" onclick="switchView('sante')" style="display:none">
       <span class="tabbtn-icon">✚</span>
       Santé<span class="pastille" id="pastille-seance" hidden></span>
+    </button>
+    <button class="tabbtn" id="tabbtn-e" onclick="switchView('epure')" style="display:none">
+      <span class="tabbtn-icon">◎</span>
+      EPURE
+    </button>
+    <button class="tabbtn" id="tabbtn-n" onclick="switchView('enneade')" style="display:none">
+      <span class="tabbtn-icon">✳</span>
+      ENNEADE
     </button>
     <button class="tabbtn" id="tabbtn-g" onclick="requestGestionAccess()">
       <span class="tabbtn-icon">⊞</span>
@@ -1938,9 +1967,9 @@ button, input, select, textarea { font-family: var(--font-ui); }
 <!-- ECRAN DE CONNEXION (v54) -->
 <div class="pin-overlay" id="login-overlay">
   <div class="pin-box" id="login-box">
-    <div class="pin-lock-icon">⚿</div>
-    <div class="pin-title">Connexion</div>
-    <div class="pin-sub">Assistant de séance PNL</div>
+    <img class="login-ico" src="icon-192.png?v=70" alt="" width="72" height="72">
+    <div class="pin-title">GOELAND</div>
+    <div class="pin-sub">Connexion</div>
     <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
     <input type="password" class="login-input" id="login-pass" placeholder="Mot de passe" autocomplete="current-password"
       onkeydown="if(event.key==='Enter') seConnecter();">
@@ -2070,7 +2099,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v68';
+var APP_VERSION = 'v70';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2087,6 +2116,10 @@ var VALEURS_PAR_ID = {};
 var USER = null;            // {id, email}
 var IS_ADMIN = false;
 var HAS_SANTE = false;      // v60 : accès au module Coaching de santé
+var OUTILS = [];            // v70 : codes des outils ouverts au compte (pnl, sante, epure, enneade…)
+var CATALOGUE_OUTILS = [    // v70 : remplacé par la table « outils » une fois le lot 6 exécuté
+  { code: 'pnl', nom: 'Protocoles PNL', ordre: 1 }, { code: 'sante', nom: 'Coaching de santé', ordre: 2 },
+  { code: 'epure', nom: 'EPURE', ordre: 3 }, { code: 'enneade', nom: 'ENNEADE', ordre: 4 }];
 var PROFIL_COACH = null;    // v60 : profil professionnel du coach connecté
 var SANTE = null;           // v61 : contenus santé {protocoles, score, orientation}
 var MES_NOTES = [];         // notes privées de l'utilisateur
@@ -2190,6 +2223,10 @@ function appliquerDonnees(d) {
   MES_FAVORIS = (d.favoris || []).slice();
   IS_ADMIN = d.role === 'admin';
   HAS_SANTE = d.sante === true;
+  if (d.catalogue) CATALOGUE_OUTILS = d.catalogue.filter(function(o) { return o.actif !== false; }).sort(function(a, b) { return (a.ordre || 0) - (b.ordre || 0); });
+  // Sans le lot 6 : PNL pour tous, santé selon l'autorisation (fonctionnement v69)
+  OUTILS = d.outils ? d.outils.slice() : ['pnl'].concat(HAS_SANTE ? ['sante'] : []);
+  if (IS_ADMIN) OUTILS = CATALOGUE_OUTILS.map(function(o) { return o.code; });
   PROFIL_COACH = HAS_SANTE ? (d.profil_coach || null) : null;
   SANTE = HAS_SANTE ? preparerSante(d.sante_contenu) : null;
   if (d.sante === false) { lsDel(NOTES_RAPIDES_KEY); verrouiller(); }  // accès retiré : notes effacées, dossiers déchargés
@@ -2216,14 +2253,20 @@ function chargerDepuisServeur() {
     sb.from('protocoles').select('*, protocole_criteres(valeur_id), protocole_postulats(postulat_id), protocole_briques(brique_id), etapes(*)').abortSignal(T()),
     sb.from('notes').select('*').eq('user_id', USER.id).abortSignal(T()),
     sb.from('favoris').select('*').eq('user_id', USER.id).abortSignal(T()),
-    sb.from('profils').select('role').eq('user_id', USER.id).abortSignal(T()).maybeSingle()
+    sb.from('profils').select('role').eq('user_id', USER.id).abortSignal(T()).maybeSingle(),
+    // v70 : outils du compte. Sans le lot 6, ces deux requêtes échouent et l'appli garde le fonctionnement v69.
+    sb.rpc('mes_outils').abortSignal(T()).then(function(x) { return x; }, function(e) { return { error: e }; }),
+    sb.from('outils').select('*').abortSignal(T()).then(function(x) { return x; }, function(e) { return { error: e }; })
   ];
   return Promise.all(requetes).then(function(r) {
-    for (var i = 0; i < r.length; i++) if (r[i].error) throw r[i].error;
+    for (var i = 0; i < 8; i++) if (r[i].error) throw r[i].error;
+    if (r[8].error && estErreurSession(r[8].error)) throw r[8].error;
     var d = {
       groupes: r[0].data, valeurs: r[1].data, postulats: r[2].data, briques: r[3].data,
       protocoles: r[4].data, notes: r[5].data, favoris: r[6].data,
       role: r[7].data ? r[7].data.role : 'utilisateur',
+      outils: (!r[8].error && Array.isArray(r[8].data)) ? r[8].data : null,
+      catalogue: (!r[9].error && Array.isArray(r[9].data) && r[9].data.length) ? r[9].data : null,
       charge_le: new Date().toISOString()
     };
     return chargerSante().then(function(s) {
@@ -2311,6 +2354,10 @@ function rafraichirAffichage() {
   if (!IS_ADMIN && currentView === 'gestion') _rawSwitchView('protocoles');
   var ts = document.getElementById('tabbtn-s');
   if (ts) ts.style.display = HAS_SANTE ? '' : 'none';
+  [['tabbtn-p', 'pnl'], ['tabbtn-e', 'epure'], ['tabbtn-n', 'enneade']].forEach(function(t) {
+    var el = document.getElementById(t[0]); if (el) el.style.display = aOutil(t[1]) ? '' : 'none';
+  });
+  if (!vueAutorisee(currentView) || (currentView === 'aucun' && premiereVue() !== 'aucun')) _rawSwitchView(premiereVue());
   if (HAS_SANTE) chargerDossiers();
   majPastille();
   if (!HAS_SANTE && currentView === 'sante') _rawSwitchView('protocoles');
@@ -2689,7 +2736,14 @@ function scriptSanteAbsent(err) {
 
 function chargerComptes() {
   if (!sb || !IS_ADMIN) return Promise.resolve();
-  return sb.rpc('admin_lister_comptes').abortSignal(T()).then(function(r) {
+  return sb.rpc('admin_lister_comptes_outils').abortSignal(T()).then(function(r) {
+    if (!r.error && Array.isArray(r.data)) return r;
+    // Lot 6 pas encore exécuté : ancienne liste, accès santé seulement
+    return sb.rpc('admin_lister_comptes').abortSignal(T()).then(function(r2) {
+      if (r2.error) return r2;
+      return { data: (r2.data || []).map(function(u) { return Object.assign({}, u, { outils: ['pnl'].concat(u.sante ? ['sante'] : []), ancien: true }); }) };
+    });
+  }).then(function(r) {
     if (r.error) throw r.error;
     COMPTES = r.data || []; COMPTES_ERREUR = '';
   }).catch(function(err) {
@@ -2707,8 +2761,11 @@ function renderGComptes() {
     chargerComptes().then(function() { if (currentView === 'gestion' && currentGTab === 'c') renderGComptes(); });
     return;
   }
-  var aide = '<div class="cpt-aide">Activez ou retirez l’accès au module Coaching de santé compte par compte. ' +
-    'Un administrateur y a toujours accès. Les nouveaux comptes se créent dans Supabase (Authentication, Add user).</div>';
+  var ancien = COMPTES && COMPTES.length && COMPTES[0].ancien;
+  var aide = '<div class="cpt-aide">' + (ancien
+    ? 'Le script « goeland-lot6-outils.sql » n’est pas encore exécuté : seul l’accès au Coaching de santé se règle ici. '
+    : 'Ouvrez ou fermez chaque outil, compte par compte. Un nouveau compte n’a aucun outil tant que vous ne l’ouvrez pas. ') +
+    'Un administrateur a toujours accès à tous les outils. Les nouveaux comptes se créent dans Supabase (Authentication, Add user).</div>';
   if (COMPTES_ERREUR) {
     el.innerHTML = aide + '<div class="load-st">' + esc(COMPTES_ERREUR) + '</div>' +
       '<div style="padding:0 14px"><button class="btn-sante" onclick="rafraichirComptes()">Réessayer</button></div>';
@@ -2719,22 +2776,26 @@ function renderGComptes() {
     var moi = USER && u.user_id === USER.id;
     var badges = '<span class="cpt-badge' + (estAdmin ? ' admin' : '') + '">' + (estAdmin ? 'Administrateur' : 'Utilisateur') + '</span>';
     if (u.permanent) badges += '<span class="cpt-badge perm">Permanent</span>';
-    if (u.sante && !estAdmin) badges += '<span class="cpt-badge ' + (u.profil_complet ? 'ok' : 'ko') + '">Profil ' + (u.profil_complet ? 'complet' : 'incomplet') + '</span>';
-    var depuis = (u.sante && !estAdmin && u.sante_depuis) ? 'Santé depuis le ' + new Date(u.sante_depuis).toLocaleDateString('fr-FR') : '';
+    var outilsU = u.outils || [];
+    if (outilsU.indexOf('sante') >= 0 && !estAdmin) badges += '<span class="cpt-badge ' + (u.profil_complet ? 'ok' : 'ko') + '">Profil ' + (u.profil_complet ? 'complet' : 'incomplet') + '</span>';
+    var depuis = '';
     var connexion = u.derniere_connexion ? 'Vu le ' + new Date(u.derniere_connexion).toLocaleDateString('fr-FR') : 'Jamais connecté';
-    var sw = '<label class="sw' + (estAdmin ? ' is-disabled' : '') + '">' +
-      '<span>' + (estAdmin ? 'Inclus' : 'Santé') + '</span>' +
-      '<input type="checkbox" data-uid="' + esc(u.user_id) + '" onchange="basculerAccesSante(this)"' +
-        (u.sante ? ' checked' : '') + (estAdmin ? ' disabled' : '') + ' aria-label="Accès coaching de santé pour ' + esc(u.email) + '">' +
-      '<span class="sw-track"></span></label>';
+    var cat = u.ancien ? CATALOGUE_OUTILS.filter(function(o) { return o.code === 'sante'; }) : CATALOGUE_OUTILS;
+    var sw = estAdmin ? '<div class="cpt-outils"><span class="cpt-badge perm">Tous les outils</span></div>' :
+      '<div class="cpt-outils">' + cat.map(function(o) {
+        var on = outilsU.indexOf(o.code) >= 0;
+        return '<label class="sw"><span>' + esc(o.nom) + '</span>' +
+          '<input type="checkbox" data-uid="' + esc(u.user_id) + '" data-mod="' + esc(o.code) + '" onchange="basculerAcces(this)"' + (on ? ' checked' : '') +
+          ' aria-label="Accès ' + esc(o.nom) + ' pour ' + esc(u.email) + '"><span class="sw-track"></span></label>';
+      }).join('') + '</div>';
     var roleBtn = '<button class="cpt-role" data-uid="' + esc(u.user_id) + '" data-role="' + (estAdmin ? 'utilisateur' : 'admin') + '"' +
       ' data-mail="' + esc(u.email) + '" onclick="changerRoleCompte(this)"' + ((u.permanent || moi) ? ' disabled' : '') + '>' +
       (estAdmin ? 'Retirer admin' : 'Passer admin') + '</button>';
     return '<div class="cpt-item"><div class="cpt-main">' +
       '<div class="cpt-mail">' + esc(u.email) + (moi ? ' (vous)' : '') + '</div>' +
       '<div class="cpt-sub">' + badges + '</div>' +
-      '<div class="cpt-sub">' + esc(connexion) + (depuis ? ' · ' + esc(depuis) : '') + '</div>' +
-      '</div><div class="cpt-acts">' + sw + roleBtn + '</div></div>';
+      '<div class="cpt-sub">' + esc(connexion) + (depuis ? ' · ' + esc(depuis) : '') + '</div>' + sw +
+      '</div><div class="cpt-acts">' + roleBtn + '</div></div>';
   }).join('');
   el.innerHTML = '<div class="gtoolbar"><div class="gsearch"><span style="color:var(--text-3);font-size:12px">🔍</span>' +
     '<input type="text" placeholder="Rechercher un compte…" oninput="filtrerComptes(this.value)" autocomplete="off"></div>' +
@@ -2754,11 +2815,11 @@ function rafraichirComptes() {
   renderGComptes();
 }
 
-function basculerAccesSante(cb) {
+function basculerAcces(cb) {
   if (!IS_ADMIN || !sb) return;
   var actif = cb.checked;
   cb.disabled = true;
-  sb.rpc('admin_definir_autorisation', { p_user: cb.dataset.uid, p_module: 'sante', p_actif: actif }).abortSignal(T())
+  sb.rpc('admin_definir_autorisation', { p_user: cb.dataset.uid, p_module: cb.dataset.mod, p_actif: actif }).abortSignal(T())
     .then(function(r) {
       if (r.error) throw r.error;
       return chargerComptes();
@@ -2803,7 +2864,7 @@ var CHAMPS_PROFIL = [
   ['telephone', 'Téléphone', true],
   ['email_pro', 'Mail professionnel', true],
   ['rc_pro', 'Assurance RC Pro (assureur et numéro)', true],
-  ['mediateur', 'Médiateur de la consommation', true],
+  ['mediateur', 'Médiateur de la consommation', false, ' (obligatoire pour les clients particuliers)'],
   ['certification', 'Certification', false]
 ];
 var LIEUX = ['', 'présentiel', 'distanciel', 'mixte'];
@@ -2818,7 +2879,7 @@ function renderSanteProfil(el) {
   var cd = pc.contrat_defauts || {};
   var complet = profilComplet(PROFIL_COACH);
   var champs = CHAMPS_PROFIL.map(function(f) {
-    return fld(f[1] + (f[2] ? '' : ' (facultatif)'), 'sp-' + f[0], esc(pc[f[0]] || ''));
+    return fld(f[1] + (f[2] ? '' : (f[3] || ' (facultatif)')), 'sp-' + f[0], esc(pc[f[0]] || ''));
   }).join('');
   el.innerHTML = ongletsSante() +
     '<div class="sante-hero">' +
@@ -2839,7 +2900,9 @@ function renderSanteProfil(el) {
     '<div class="sante-carte">' +
       fsep('Valeurs par défaut du contrat', 'y') +
       fld2(fld('Nombre de séances', 'sp-nb', esc(nz(cd.nb_seances))), fld('Fréquence', 'sp-freq', esc(nz(cd.frequence)))) +
-      fld2(fld('Durée d’une séance', 'sp-duree', esc(nz(cd.duree))), fld('Tarif', 'sp-tarif', esc(nz(cd.tarif)))) +
+      fld('Durée d’une séance', 'sp-duree', esc(nz(cd.duree))) +
+      fld2(fld('Tarif HT d’une séance (€)', 'sp-tarif', esc(tarifHtDefaut(cd))), fld('Taux de TVA (%)', 'sp-tva', esc(tvaDefaut(cd)))) +
+      '<div class="sante-aide">Taux de 0 si vous êtes en franchise de TVA : le contrat portera alors la mention « TVA non applicable, article 293 B du CGI ».</div>' +
       fld('Modalités de paiement', 'sp-paiement', esc(nz(cd.modalites_paiement))) +
       fld2(fld('Durée du contrat', 'sp-dureec', esc(nz(cd.duree_contrat))), fld('Ville de signature', 'sp-ville', esc(nz(cd.ville)))) +
       fld('Lieu', 'sp-lieu', nz(cd.lieu), 'select', LIEUX) +
@@ -2849,7 +2912,7 @@ function renderSanteProfil(el) {
       fsep('Mail d’envoi au client', 'r') +
       fld('Objet', 'sp-mobjet', esc(pc.mail_objet || '')) +
       '<div class="frow"><div class="flabel">Corps du mail</div><textarea class="ftextarea" id="sp-mcorps">' + esc(pc.mail_corps || '') + '</textarea></div>' +
-      '<div class="sante-aide">Laissez vide pour utiliser le mail par défaut. Variables possibles : {client_nom}, {coach_nom}, {date}, {nb_seances}, {tarif}.</div>' +
+      '<div class="sante-aide">Laissez vide pour utiliser le mail par défaut. Variables possibles : {client_nom}, {coach_nom}, {date}, {nb_seances}, {tarif_ht}, {tarif_ttc}.</div>' +
     '</div>' +
     '<div class="sante-msg" id="sp-msg"></div>' +
     '<button class="btn-sante" id="sp-save" onclick="enregistrerProfilCoach()"' + (HORS_LIGNE ? ' disabled' : '') + '>' +
@@ -2872,7 +2935,7 @@ function enregistrerProfilCoach() {
   CHAMPS_PROFIL.forEach(function(f) { ligne[f[0]] = fval('sp-' + f[0]) || null; });
   ligne.contrat_defauts = {
     nb_seances: fval('sp-nb'), frequence: fval('sp-freq'), duree: fval('sp-duree'),
-    tarif: fval('sp-tarif'), modalites_paiement: fval('sp-paiement'), lieu: fval('sp-lieu'),
+    tarif_ht: fval('sp-tarif'), tva_taux: fval('sp-tva'), modalites_paiement: fval('sp-paiement'), lieu: fval('sp-lieu'),
     duree_contrat: fval('sp-dureec'), ville: fval('sp-ville')
   };
   ligne.mail_objet = fval('sp-mobjet') || null;
@@ -3161,7 +3224,8 @@ var _sEtapes = [];              // étapes en cours d'édition
 var MODELES_NOMS = { contrat: 'Contrat de coaching', deontologie: 'Code de déontologie', mail: 'Mail au client', preuve: 'Page de preuve' };
 var VARIABLES_MODELE = ['coach_nom', 'coach_statut', 'coach_raison_sociale', 'coach_siret', 'coach_adresse', 'coach_email',
   'coach_telephone', 'coach_rc_pro', 'coach_mediateur', 'coach_certification', 'client_nom', 'client_email', 'nb_seances',
-  'frequence', 'duree', 'tarif', 'modalites_paiement', 'lieu', 'duree_contrat', 'date', 'ville',
+  'frequence', 'duree', 'tarif_ht', 'tva_taux', 'tva_montant', 'tarif_ttc', 'mention_tva', 'tarif', 'client_societe',
+  'modalites_paiement', 'lieu', 'duree_contrat', 'date', 'ville',
   'horodatage', 'consentement_contrat', 'consentement_deontologie', 'consentement_medical',
   'version_contrat', 'version_deontologie', 'appareil', 'empreinte'];
 
@@ -3370,20 +3434,20 @@ function valeursExemple() {
   var pc = PROFIL_COACH || {}, cd = pc.contrat_defauts || {};
   function v(x, d) { return x && String(x).trim() ? x : d; }
   var now = new Date();
-  return {
+  return Object.assign(valeursTarif(tarifHtDefaut(cd) || '80', tvaDefaut(cd)), {
     coach_nom: v(pc.nom, 'Yann Fréhel'), coach_statut: v(pc.statut, 'Entreprise individuelle'), coach_raison_sociale: v(pc.raison_sociale, ''),
     coach_siret: v(pc.siret, '000 000 000 00000'), coach_adresse: v(pc.adresse, 'Adresse du coach'), coach_email: v(pc.email_pro, 'coach@exemple.fr'),
     coach_telephone: v(pc.telephone, '06 00 00 00 00'), coach_rc_pro: v(pc.rc_pro, 'Assureur, contrat n° 000'), coach_mediateur: v(pc.mediateur, 'Médiateur de la consommation'),
     coach_certification: v(pc.certification, 'Coach de santé certifié'),
     client_nom: 'Client Exemple', client_email: 'client@exemple.fr',
     nb_seances: v(cd.nb_seances, '6'), frequence: v(cd.frequence, 'une séance tous les quinze jours'), duree: v(cd.duree, '60 minutes'),
-    tarif: v(cd.tarif, '80 €'), modalites_paiement: v(cd.modalites_paiement, 'à chaque séance'), lieu: v(cd.lieu, 'présentiel'),
+    modalites_paiement: v(cd.modalites_paiement, 'à chaque séance'), lieu: v(cd.lieu, 'présentiel'), client_societe: '',
     duree_contrat: v(cd.duree_contrat, '3 mois'), ville: v(cd.ville, 'Lyon'), date: now.toLocaleDateString('fr-FR'),
     horodatage: now.toLocaleString('fr-FR') + ' (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')',
     consentement_contrat: 'oui', consentement_deontologie: 'oui', consentement_medical: 'oui',
     version_contrat: String((modele('contrat') || {}).version || 1), version_deontologie: String((modele('deontologie') || {}).version || 1),
     appareil: navigator.userAgent.slice(0, 60), empreinte: '3f8a…(exemple)'
-  };
+  });
 }
 function rendreModele(texte, vals) {
   function remplir(s) {
@@ -3395,6 +3459,7 @@ function rendreModele(texte, vals) {
   var out = '', liste = false;
   String(texte || '').split('\n').forEach(function(l) {
     var t = l.trim();
+    if (/^\[\[\/?[a-z]+\]\]$/.test(t)) return;
     if (t.indexOf('- ') === 0) { if (!liste) { out += '<ul>'; liste = true; } out += '<li>' + remplir(t.slice(2)) + '</li>'; return; }
     if (liste) { out += '</ul>'; liste = false; }
     if (!t) return;
@@ -4202,8 +4267,9 @@ function ouvrirContrat(code) {
   if (!mc || !mc.contenu || !md || !md.contenu) { alert('Les modèles du contrat et du code de déontologie ne sont pas installés.'); return; }
   var cd = (PROFIL_COACH && PROFIL_COACH.contrat_defauts) || {};
   CT = { etape: 'prep', code: code, lu: false, annexe: false, cases: [false, false, false],
-    vals: { client_nom: '', client_email: '', nb_seances: nz(cd.nb_seances), frequence: nz(cd.frequence), duree: nz(cd.duree),
-      tarif: nz(cd.tarif), modalites_paiement: nz(cd.modalites_paiement), lieu: nz(cd.lieu), duree_contrat: nz(cd.duree_contrat), ville: nz(cd.ville) },
+    vals: { client_type: 'particulier', client_nom: '', client_email: '', client_raison: '', client_siret: '',
+      nb_seances: nz(cd.nb_seances), frequence: nz(cd.frequence), duree: nz(cd.duree),
+      tarif_ht: tarifHtDefaut(cd), tva_taux: tvaDefaut(cd), modalites_paiement: nz(cd.modalites_paiement), lieu: nz(cd.lieu), duree_contrat: nz(cd.duree_contrat), ville: nz(cd.ville) },
     modeles: { contrat: mc, deontologie: md, preuve: modele('preuve') } };
   chargerPdfLib().catch(function() {});
   document.getElementById('ct-ov').classList.add('open');
@@ -4228,7 +4294,43 @@ function valeursContrat() {
     date: now.toLocaleDateString('fr-FR')
   };
   Object.keys(CT.vals).forEach(function(k) { v[k] = CT.vals[k]; });
+  Object.assign(v, valeursTarif(CT.vals.tarif_ht, CT.vals.tva_taux));
+  v.client_societe = clientPro() && CT.vals.client_raison.trim()
+    ? ', représentant la société ' + CT.vals.client_raison.trim() + (CT.vals.client_siret.trim() ? ' (SIRET ' + CT.vals.client_siret.trim() + ')' : '') : '';
   return v;
+}
+function clientPro() { return CT && CT.vals.client_type === 'professionnel'; }
+
+// ── Tarif : HT saisi, TVA à 20 % par défaut, TTC calculé ──
+function nombreFr(x) { var n = parseFloat(String(x == null ? '' : x).replace(/\s/g, '').replace(',', '.').replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; }
+function euros(n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[\u202f\u00a0]/g, ' ') + ' €'; }
+function tarifHtDefaut(cd) { var n = nombreFr(cd && (cd.tarif_ht != null && cd.tarif_ht !== '' ? cd.tarif_ht : cd.tarif)); return n == null ? '' : String(n).replace('.', ','); }
+function tvaDefaut(cd) { return cd && cd.tva_taux != null && String(cd.tva_taux).trim() !== '' ? String(cd.tva_taux) : '20'; }
+function valeursTarif(ht, taux) {
+  var h = nombreFr(ht), t = nombreFr(taux);
+  if (t == null) t = 20;
+  if (h == null) return { tarif_ht: '', tva_taux: String(t).replace('.', ','), tva_montant: '', tarif_ttc: '', mention_tva: '', tarif: '' };
+  var tva = Math.round(h * t) / 100, ttc = Math.round((h + tva) * 100) / 100, tx = String(t).replace('.', ',');
+  var mention = t > 0 ? 'TVA au taux de ' + tx + ' % : ' + euros(tva) + ', soit ' + euros(ttc) + ' TTC par séance.'
+                      : 'TVA non applicable, article 293 B du CGI.';
+  return { tarif_ht: euros(h), tva_taux: tx, tva_montant: euros(tva), tarif_ttc: euros(ttc), mention_tva: mention,
+    tarif: t > 0 ? euros(h) + ' HT, soit ' + euros(ttc) + ' TTC' : euros(h) + ' (TVA non applicable)' };
+}
+// Blocs réservés à un type de client : [[particulier]] … [[/particulier]], [[professionnel]] … [[/professionnel]]
+function filtrerClient(texte) {
+  var garder = clientPro() ? 'professionnel' : 'particulier', dedans = null;
+  return String(texte || '').split('\n').filter(function(l) {
+    var m = l.trim().match(/^\[\[(\/?)([a-z]+)\]\]$/);
+    if (m) { dedans = m[1] ? null : m[2]; return false; }
+    return !dedans || dedans === garder;
+  }).join('\n');
+}
+function majTarifContrat() {
+  var t = valeursTarif(CT.vals.tarif_ht, CT.vals.tva_taux), el = document.getElementById('ct-calc');
+  if (el) el.textContent = t.tarif_ht ? (nombreFr(CT.vals.tva_taux) === 0 ? t.mention_tva : 'TVA : ' + t.tva_montant + ' · TTC : ' + t.tarif_ttc) : 'Indiquez le tarif HT.';
+}
+function choisirTypeClient(v) {
+  CT.vals.client_type = v; renderContrat();
 }
 function remplirTexte(t, vals) { return String(t || '').replace(/\{([a-z_]+)\}/g, function(m, k) { return vals[k] != null ? String(vals[k]) : m; }).replace(/ +([,.])/g, '$1').replace(/ {2,}/g, ' '); }
 
@@ -4242,21 +4344,30 @@ function renderContrat() {
   if (CT.etape === 'prep') {
     var v = CT.vals;
     function ch(k, l, t) { return '<div class="frow"><label class="flabel" for="ct-' + k + '">' + l + '</label><input class="finput" id="ct-' + k + '" ' + (t ? 'type="' + t + '" ' : '') + 'value="' + esc(v[k]) + '" oninput="CT.vals[\'' + k + '\']=this.value" autocomplete="off"></div>'; }
+    var pro = clientPro();
     b.innerHTML = '<div class="ct-info">Le nom et l’adresse mail du client servent uniquement à ce contrat. Ils sont effacés de l’appli dès l’envoi. Le dossier ' + esc(CT.code) + ' n’en garde aucune trace.</div>' +
-      ch('client_nom', 'Nom et prénom du client') + ch('client_email', 'Adresse mail du client', 'email') +
+      '<div class="frow"><label class="flabel" for="ct-type">Le client est</label><select class="fselect" id="ct-type" onchange="choisirTypeClient(this.value)">' +
+        '<option value="particulier"' + (pro ? '' : ' selected') + '>un particulier</option><option value="professionnel"' + (pro ? ' selected' : '') + '>un professionnel (entreprise, dirigeant)</option></select></div>' +
+      ch('client_nom', pro ? 'Nom et prénom du signataire' : 'Nom et prénom du client') + ch('client_email', 'Adresse mail du client', 'email') +
+      (pro ? fld2(ch('client_raison', 'Société'), ch('client_siret', 'SIRET de la société (facultatif)')) +
+        '<div class="sante-aide">Client professionnel : la clause de médiation de la consommation ne figure pas au contrat.</div>' : '') +
       fsep('Conditions', 'y') +
-      fld2(ch('nb_seances', 'Nombre de séances'), ch('frequence', 'Fréquence')) +
-      fld2(ch('duree', 'Durée d’une séance'), ch('tarif', 'Tarif')) +
+      fld2(ch('nb_seances', 'Nombre de séances prévisionnel'), ch('frequence', 'Fréquence')) +
+      ch('duree', 'Durée d’une séance') +
+      fld2(ch('tarif_ht', 'Tarif HT d’une séance (€)', 'text" inputmode="decimal'), ch('tva_taux', 'Taux de TVA (%)', 'text" inputmode="decimal')) +
+      '<div class="sante-aide" id="ct-calc"></div>' +
       ch('modalites_paiement', 'Modalités de paiement') +
       fld2(ch('duree_contrat', 'Durée du contrat'), ch('ville', 'Ville de signature')) +
       '<div class="frow"><label class="flabel" for="ct-lieu">Lieu</label><select class="fselect" id="ct-lieu" onchange="CT.vals.lieu=this.value">' +
         LIEUX.map(function(o) { return '<option value="' + o + '"' + (o === v.lieu ? ' selected' : '') + '>' + (o || '·') + '</option>'; }).join('') + '</select></div>';
     f.innerHTML = '<button class="btn-sante" onclick="versLecture()">Passer l’appareil au client</button>';
+    ['tarif_ht', 'tva_taux'].forEach(function(k) { document.getElementById('ct-' + k).addEventListener('input', majTarifContrat); });
+    majTarifContrat();
     return;
   }
   if (CT.etape === 'lecture') {
     var vals = valeursContrat();
-    b.innerHTML = '<div class="ct-doc">' + rendreModele(remplirTexte(CT.modeles.contrat.contenu, vals), vals) + '</div>' +
+    b.innerHTML = '<div class="ct-doc">' + rendreModele(remplirTexte(filtrerClient(CT.modeles.contrat.contenu), vals), vals) + '</div>' +
       '<button class="ss-btn" onclick="CT.annexe=!CT.annexe; renderContrat()">' + (CT.annexe ? 'Masquer le code de déontologie' : 'Lire le code de déontologie (annexe)') + '</button>' +
       (CT.annexe ? '<div class="ct-doc">' + rendreModele(CT.modeles.deontologie.contenu, vals) + '</div>' : '') +
       '<div class="ct-cases" id="ct-cases">' + ['J’ai lu et j’accepte le contrat.', 'J’ai reçu le code de déontologie.',
@@ -4291,6 +4402,7 @@ function renderContrat() {
     b.innerHTML = '<div class="ct-info">Le contrat est signé par les deux parties. Envoyez-le au client : le PDF part depuis votre messagerie, et vous vous mettez en copie cachée pour l’archiver.</div>' +
       '<div class="ct-res"><strong>' + esc(CT.nomFichier) + '</strong><br>' + CT.pages + ' pages · contrat v' + CT.modeles.contrat.version + ' · code de déontologie v' + CT.modeles.deontologie.version +
       '<br>Empreinte du fichier (SHA-256) : ' + esc(CT.empreinteFichier) + '</div>' +
+      blocMailContrat() +
       '<button class="btn-sante" onclick="envoyerContrat()">Envoyer par mail</button>' +
       '<button class="ss-btn" onclick="telechargerContrat()">Télécharger le PDF</button>' +
       (CT.tentative ? '<div class="ct-info">Une fois le mail envoyé, confirmez ci-dessous : l’appli range la trace dans le dossier ' + esc(CT.code) + ' et efface le nom, le mail, les signatures et le PDF.</div>' : '');
@@ -4302,7 +4414,12 @@ function versLecture() {
   ['client_nom', 'client_email'].forEach(function(k) { v[k] = String(v[k] || '').trim(); });
   if (!v.client_nom) { alert('Indiquez le nom du client.'); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.client_email)) { alert('Indiquez une adresse mail valide pour le client.'); return; }
-  var manque = ['nb_seances', 'frequence', 'duree', 'tarif', 'modalites_paiement', 'lieu', 'duree_contrat', 'ville'].filter(function(k) { return !String(v[k] || '').trim(); });
+  if (clientPro() && !String(v.client_raison || '').trim()) { alert('Indiquez la société du client professionnel.'); return; }
+  if (!clientPro() && !String((PROFIL_COACH || {}).mediateur || '').trim()) {
+    alert('Pour un client particulier, le contrat doit indiquer votre médiateur de la consommation. Renseignez-le dans votre profil, ou choisissez « un professionnel » si le client contracte pour son entreprise.'); return; }
+  if (nombreFr(v.tarif_ht) == null) { alert('Indiquez le tarif HT d’une séance.'); return; }
+  if (nombreFr(v.tva_taux) == null || nombreFr(v.tva_taux) > 100) { alert('Le taux de TVA doit être un nombre, 20 par défaut ou 0 en franchise.'); return; }
+  var manque = ['nb_seances', 'frequence', 'duree', 'modalites_paiement', 'lieu', 'duree_contrat', 'ville'].filter(function(k) { return !String(v[k] || '').trim(); });
   if (manque.length && !confirm('Certaines conditions sont vides (' + manque.length + '). Elles apparaîtront vides dans le contrat. Continuer ?')) return;
   CT.etape = 'lecture'; CT.lu = false; renderContrat();
 }
@@ -4393,7 +4510,7 @@ function genererPdfContrat() {
     function document_(texte) {
       String(texte || '').split('\n').forEach(function(l) {
         var t = remplirTexte(l.trim(), vals);
-        if (!t) return;
+        if (!t || /^\[\[\/?[a-z]+\]\]$/.test(t)) return;
         if (t.indexOf('## ') === 0) { place(40); y -= 6; ecrire(t.slice(3), { font: fB, taille: 11.5, apres: 3 }); }
         else if (t.indexOf('# ') === 0) ecrire(t.slice(2), { font: fB, taille: 15, centre: true, apres: 12 });
         else if (t.indexOf('- ') === 0) ecrire(t.slice(2), { indent: 14, puce: true, apres: 3 });
@@ -4410,7 +4527,7 @@ function genererPdfContrat() {
       fR = r[0]; fB = r[1]; fI = r[2];
       var sigCl = r[3], sigCo = r[4];
       nouvellePage();
-      document_(CT.modeles.contrat.contenu);
+      document_(filtrerClient(CT.modeles.contrat.contenu));
       // Bloc des signatures
       var h = 150; place(h + 20); y -= 10;
       var col = (LARG - 20) / 2, quand = new Date(CT.horodatage);
@@ -4447,7 +4564,7 @@ function genererPdfContrat() {
       var preuve = CT.modeles.preuve && CT.modeles.preuve.contenu ? CT.modeles.preuve.contenu :
         '# PAGE DE PREUVE DE SIGNATURE\n- Date et heure : {horodatage}\n- Empreinte : {empreinte}';
       vals = vp;
-      document_(preuve);
+      document_(filtrerClient(preuve));
       var n = doc.getPageCount();
       doc.getPages()[n - 1].drawText(propre('Contrat de coaching de santé · page ' + n + ' sur ' + n, fR), { x: M, y: 28, size: 8, font: fR, color: L.rgb(0.45, 0.47, 0.53) });
       CT.pages = n;
@@ -4471,6 +4588,18 @@ function mailContrat() {
   }
   return { a: CT.vals.client_email, objet: remplirTexte(objet || 'Votre contrat de coaching de santé', vals), corps: remplirTexte(corps, vals) };
 }
+function blocMailContrat() {
+  var m = mailContrat();
+  function ligne(lib, val, k) { return '<div class="ct-mail"><div><span class="ct-ml">' + lib + '</span>' + esc(val) + '</div><button class="ss-btn" onclick="copierMail(\'' + k + '\', this)">Copier</button></div>'; }
+  return '<div class="ct-mails">' + ligne('À', m.a, 'a') + ligne('Objet', m.objet, 'objet') +
+    '<div class="ct-ment">Sur téléphone, le partage transmet le PDF et le texte du mail, mais ni l’adresse ni l’objet : collez-les avec ces boutons.</div></div>';
+}
+function copierMail(k, btn) {
+  var t = mailContrat()[k];
+  var ok = function() { btn.textContent = 'Copié'; setTimeout(function() { btn.textContent = 'Copier'; }, 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function() { prompt('Copiez :', t); });
+  else prompt('Copiez :', t);
+}
 function fichierContrat() { try { return new File([CT.pdf], CT.nomFichier, { type: 'application/pdf' }); } catch (e) { return null; } }
 function telechargerContrat() {
   var url = URL.createObjectURL(new Blob([CT.pdf], { type: 'application/pdf' }));
@@ -4483,7 +4612,8 @@ function envoyerContrat() {
   var m = mailContrat(), f = fichierContrat();
   if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
     // Téléphone : feuille de partage (Mail, Gmail…). L'adresse et le texte sont aussi copiés si l'appli ne les reprend pas.
-    if (navigator.clipboard) navigator.clipboard.writeText(m.a + '\n\n' + m.objet + '\n\n' + m.corps).catch(function() {});
+    // Le partage ne transmet pas l'objet : il est mis dans le presse-papiers pour être collé
+    if (navigator.clipboard) navigator.clipboard.writeText(m.objet).catch(function() {});
     navigator.share({ files: [f], title: m.objet, text: m.corps }).then(function() { CT.tentative = true; renderContrat(); })
       .catch(function(err) { if (!err || err.name !== 'AbortError') { telechargerContrat(); ouvrirMailto(m); } });
     return;
@@ -4549,6 +4679,10 @@ function _rawSwitchView(v) {
   document.getElementById('tabbtn-p').className = 'tabbtn' + (v === 'protocoles' ? ' act-r' : '');
   document.getElementById('tabbtn-g').className = 'tabbtn' + (v === 'gestion' ? ' act-b' : '');
   document.getElementById('tabbtn-s').className = 'tabbtn' + (v === 'sante' ? ' act-b' : '');
+  document.getElementById('tabbtn-e').className = 'tabbtn' + (v === 'epure' ? ' act-b' : '');
+  document.getElementById('tabbtn-n').className = 'tabbtn' + (v === 'enneade' ? ' act-b' : '');
+  var lib = { protocoles: 'Protocoles PNL', sante: 'Coaching de santé', epure: 'EPURE', enneade: 'ENNEADE', gestion: 'Gestion', aucun: 'Bienvenue' }[v];
+  var to = document.getElementById('tnav-outil'); if (to && lib) to.textContent = lib;
   if (v === 'gestion') renderGestion();
   if (v === 'sante') renderSante();
 }
@@ -4559,9 +4693,21 @@ function _rawSwitchView(v) {
 // aucune écriture n'est acceptée, quel que soit le code de la page.
 // ═══════════════════════════════════════
 function switchView(v) {
-  if (v === 'gestion' && !IS_ADMIN) return;
-  if (v === 'sante' && !HAS_SANTE) return;
+  if (!vueAutorisee(v)) return;
   _rawSwitchView(v);
+}
+// v70 : une vue par outil, ouverte si le compte y a accès (contrôle réel dans la base)
+var VUE_OUTIL = { protocoles: 'pnl', sante: 'sante', epure: 'epure', enneade: 'enneade' };
+function vueAutorisee(v) {
+  if (v === 'gestion') return IS_ADMIN;
+  if (v === 'aucun') return true;
+  return !!VUE_OUTIL[v] && aOutil(VUE_OUTIL[v]);
+}
+function aOutil(code) { return IS_ADMIN || OUTILS.indexOf(code) >= 0; }
+function premiereVue() {
+  var ordre = ['protocoles', 'sante', 'epure', 'enneade'];
+  for (var i = 0; i < ordre.length; i++) if (vueAutorisee(ordre[i])) return ordre[i];
+  return IS_ADMIN ? 'gestion' : 'aucun';
 }
 function requestGestionAccess() { switchView('gestion'); }
 
