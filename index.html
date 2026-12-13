@@ -2044,7 +2044,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v75 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v76 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2318,7 +2318,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v75';
+var APP_VERSION = 'v76';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -4907,6 +4907,8 @@ var currentView = 'accueil';
 // VIEW
 // ═══════════════════════════════════════
 function _rawSwitchView(v) {
+  // v76 : Kronos est une page à part (kronos.html, même dépôt), qui reprend la session GOELAND
+  if (v === 'kronos') { location.href = 'kronos.html'; return; }
   currentView = v;
   document.querySelectorAll('.view').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('view-' + v).classList.add('active');
@@ -4935,7 +4937,7 @@ function switchView(v) {
   _rawSwitchView(v);
 }
 // v70 : une vue par outil, ouverte si le compte y a accès (contrôle réel dans la base)
-var VUE_OUTIL = { protocoles: 'pnl', sante: 'sante', epure: 'epure', enneade: 'enneade' };
+var VUE_OUTIL = { protocoles: 'pnl', sante: 'sante', epure: 'epure', enneade: 'enneade', kronos: 'kronos' };
 function vueAutorisee(v) {
   if (v === 'gestion') return IS_ADMIN;
   if (v === 'aucun' || v === 'accueil') return true;
@@ -4944,7 +4946,8 @@ function vueAutorisee(v) {
 function aOutil(code) { return IS_ADMIN || OUTILS.indexOf(code) >= 0; }
 function premiereVue() {
   var f = fichesAccueil();
-  return f.length === 1 ? f[0].vue : 'accueil';
+  // v76 : un compte qui n'a que Kronos reste sur l'accueil, pour que « Retour à GOELAND » ait un sens
+  return f.length === 1 && f[0].vue !== 'kronos' ? f[0].vue : 'accueil';
 }
 
 // ═══════════════════════════════════════
@@ -4956,7 +4959,8 @@ var FICHES_OUTILS = {
   pnl:     { vue: 'protocoles', forme: 'carre', texte: 'Trouver le bon protocole par critères et guider la séance étape par étape.' },
   sante:   { vue: 'sante',      forme: 'rond',  texte: 'Démarche SCORE, protocoles santé, contrat et suivi des clients par code.' },
   epure:   { vue: 'epure',      forme: 'tri',   texte: 'Diagnostic du dirigeant en cinq axes : énergie, clarté, posture, décision, écosystème.' },
-  enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du dirigeant, profil transmis au coach.' }
+  enneade: { vue: 'enneade',    forme: 'rond',  texte: 'Ennéagramme professionnel : questionnaire du dirigeant, profil transmis au coach.' },
+  kronos:  { vue: 'kronos',     forme: 'carre', texte: 'Audit d’entreprise : recueil guidé, questionnaire anonyme des salariés, rapport envoyé au coach.' }
 };
 var OUTILS_EN_PREPARATION = [];  // v75 : ENNEADE est en service
 function fichesAccueil() {
