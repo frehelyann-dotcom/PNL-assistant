@@ -2066,8 +2066,6 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 .img-vue-c { flex: 1; min-height: 0; overflow: auto; display: flex; cursor: zoom-in; } .img-vue-c img { margin: auto; max-width: 100%; max-height: 100%; background: #fff; }
 .img-vue.zoom .img-vue-c { cursor: zoom-out; } .img-vue.zoom .img-vue-c img { max-width: none; max-height: none; width: 220%; }
 .img-vue-p { padding: 10px; text-align: center; font-size: 12px; color: #C7CDD9; }
-.lot-l { display: flex; gap: 12px; padding: 10px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); } .lot-l.vide { border-color: var(--yellow); }
-.lot-l img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: 8px; flex-shrink: 0; } .lot-m { flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
 @media (min-width: 1000px) { .img-proto img { max-height: 420px; } .img-vue.zoom .img-vue-c img { width: 150%; } }
 </style>
 
@@ -2084,7 +2082,7 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v83 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v84 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2365,7 +2363,7 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v83';
+var APP_VERSION = 'v84';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2438,8 +2436,7 @@ var IMG_AIDE = 'Formats acceptés : JPEG, PNG, WebP et SVG. Le poids est réduit
 var IMG_INFOS = {};                          // format et poids des images lues
 var IMG_URLS = {};                           // image déjà lue pendant cette session
 var _imgChoix = null;                        // formulaire : { blob, type, url } | 'retirer' | null
-var _imgLot = [];                            // dépôt en lot
-var _imgReste = 0, _imgTour = 0;             // images encore en préparation, formulaire concerné
+var _imgReste = 0, _imgTour = 0;             // image en préparation, formulaire concerné
 
 function cleImage(chemin) { return 'https://goeland.local/' + chemin; }
 function cacheImages() { return window.caches ? caches.open(IMG_CACHE).catch(function() { return null; }) : Promise.resolve(null); }
@@ -2611,70 +2608,8 @@ function suiteImage(res, existant) {
   });
 }
 
-// ── Dépôt en lot : chaque fichier est rapproché d'une fiche par son nom ──
+// Texte sans accents ni ponctuation, pour le nom des fichiers
 function simplifier(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-function ficheDuFichier(nom) {
-  var base = nom.replace(/\.[^.]+$/, ''), m = base.match(/(?:^|[^a-z0-9])(P\d\.\d+|PNL-\d+)(?!\d)/i);
-  if (m) { var c = PROTOCOLES.filter(function(p) { return p.code.toUpperCase() === m[1].toUpperCase(); })[0]; if (c) return c.id; }
-  function mots(t) { return simplifier(t).split(' ').filter(function(x) { return x.length > 2 && ['les', 'des', 'une', 'avec', 'pour', 'entre', 'image', 'protocole', 'pnl'].indexOf(x) < 0; }).map(function(x) { return x.replace(/s$/, ''); }); }
-  var mf = mots(base), notes = PROTOCOLES.map(function(p) {
-    var mp = mots(p.nom), n = mp.filter(function(x) { return mf.indexOf(x) >= 0; }).length;
-    return { id: p.id, n: mp.length && mf.length ? 2 * n / (mp.length + mf.length) : 0 };
-  }).sort(function(a, b) { return b.n - a.n; });
-  return notes[0] && notes[0].n >= 0.6 && (!notes[1] || notes[0].n - notes[1].n > 0.05) ? notes[0].id : '';
-}
-function ouvrirLotImages() {
-  _imgLot = [];
-  openModal('y', 'Bibliothèque', 'Déposer des images',
-    '<div class="sante-aide">Choisissez plusieurs images à la fois. Nommez-les par le repère (P2.1) ou par le titre du protocole : la fiche est trouvée toute seule, et vous vérifiez avant d’enregistrer. Une fiche qui a déjà une image la voit remplacée.</div><div class="sante-aide" style="margin-top:8px">' + IMG_AIDE + '</div>' +
-    '<button class="ss-btn prim" style="width:100%;padding:12px;margin:12px 0" onclick="document.getElementById(\'lot-f\').click()">Choisir les images</button>' +
-    '<input type="file" id="lot-f" accept="' + IMG_ACCEPTE + '" multiple hidden onchange="ajouterLot(this)"><div id="lot-liste"></div>', { type: 'im' });
-}
-function ajouterLot(inp) {
-  var fs = Array.from(inp.files), tour = _imgTour; inp.value = '';
-  var suite = Promise.resolve();
-  _imgReste += fs.length; dessinerLot();
-  fs.forEach(function(f) {   // une par une : 67 photos à la fois satureraient un téléphone
-    suite = suite.then(function() { if (tour !== _imgTour) throw new Error('fermé'); return allegerImage(f); }).then(function(r) {
-      if (tour !== _imgTour) return;
-      _imgLot.push({ nom: f.name, avant: f.size, blob: r.blob, type: r.type, dim: r.dim, url: URL.createObjectURL(r.blob), id: ficheDuFichier(f.name) });
-    }, function(e) { if (tour === _imgTour) _imgLot.push({ nom: f.name, erreur: e.message }); }).then(function() { if (tour === _imgTour) { _imgReste--; dessinerLot(); } });
-  });
-}
-function dessinerLot() {
-  var el = document.getElementById('lot-liste'); if (!el) return;
-  var prets = _imgLot.filter(function(x) { return x.id; }).length;
-  el.innerHTML = '<div class="s-count">' + _imgLot.length + ' image' + (_imgLot.length > 1 ? 's' : '') + ' · ' + prets + ' reliée' + (prets > 1 ? 's' : '') + ' à une fiche' + (_imgReste ? ' · ' + _imgReste + ' en préparation…' : '') + '</div>' +
-    _imgLot.map(function(x, i) {
-      if (x.erreur) return '<div class="lot-l"><div class="lot-m"><strong>' + esc(x.nom) + '</strong><div class="sante-aide">Refusée : ' + esc(x.erreur) + '.</div></div></div>';
-      return '<div class="lot-l' + (x.id ? '' : ' vide') + '"><img src="' + x.url + '" alt=""><div class="lot-m"><strong>' + esc(x.nom) + '</strong><div class="sante-aide">' + resumeImage(x.avant, x) + '</div>' +
-        '<select class="fselect" data-i="' + i + '" onchange="_imgLot[this.dataset.i].id=this.value;dessinerLot()" aria-label="Fiche pour ' + esc(x.nom) + '"><option value="">Ne pas déposer</option>' +
-        PROTOCOLES.map(function(p) { return '<option value="' + p.id + '"' + (p.id === x.id ? ' selected' : '') + '>' + esc(p.code + ' · ' + p.nom) + (p.image_path ? ' (remplacer)' : '') + '</option>'; }).join('') + '</select></div></div>';
-    }).join('');
-}
-function enregistrerLot(btn) {
-  if (_imgReste) { alert('Encore ' + _imgReste + ' image(s) en préparation. Patientez quelques secondes.'); return; }
-  var l = _imgLot.filter(function(x) { return x.id; }), vus = {}, double = '';
-  if (!l.length) { alert('Aucune image n’est reliée à une fiche.'); return; }
-  l.forEach(function(x) { if (vus[x.id]) double = trouverProtocole(x.id).nom; vus[x.id] = 1; });
-  if (double) { alert('Deux images visent la même fiche : ' + double + '. Gardez-en une seule.'); return; }
-  var faits = 0, suite = Promise.resolve(null);
-  l.forEach(function(x) {
-    suite = suite.then(function(err) {
-      if (err) return err;
-      btn.textContent = 'Envoi ' + (faits + 1) + ' sur ' + l.length + '…';
-      return Promise.resolve(deposerImage(x.id, x, trouverProtocole(x.id).image_path)).then(function(y) {
-        if (y.error) return y;
-        faits++; x.id = ''; return null;
-      });
-    });
-  });
-  executerEcriture(suite.then(function(err) {
-    if (!err) return {};
-    dessinerLot();
-    return { error: { message: faits + ' image(s) envoyée(s) sur ' + l.length + ', puis : ' + messageErreur(err.error) + '. Les images restantes sont toujours dans la liste' } };
-  }), function() { closeModal(); }, btn);
-}
 
 // ── Lignes de la base → objets utilisés par l'affichage ──
 function appliquerDonnees(d) {
@@ -4017,7 +3952,7 @@ function enregistrerAdmBloc(btn) {
     function() { closeModal(); }, btn);
 }
 
-var ENREGISTREURS_SANTE = { im: enregistrerLot, ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
+var ENREGISTREURS_SANTE = { ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
 
 
 // ═══════════════════════════════════════
@@ -6918,7 +6853,6 @@ function renderGP() {
   }).join('');
   document.getElementById('gcontent').innerHTML =
     '<div class="gtoolbar"><div class="gsearch"><span style="color:var(--text-3);font-size:12px">🔍</span><input type="text" placeholder="Rechercher..." oninput="filterGList(this.value)" autocomplete="off"></div>' +
-    (IMAGES_OK ? '<button class="btn-gexport" onclick="ouvrirLotImages()" title="Déposer plusieurs images"><span class="exp-icon">🖼</span><span class="exp-label">Images</span></button>' : '') +
     '<button class="btn-gexport" id="btn-gexport-p" onclick="openExportSelect()" title="Exporter des protocoles en .rtf"><span class="exp-icon">⤓</span><span class="exp-label">Word</span></button>' +
     '<button class="btn-add" onclick="openMdlP(null)">+ Nouveau</button></div>' +
     (BIBLIO ? '' : '<div class="load-st">Pour réunir les protocoles PNL et santé, exécutez « goeland-lot10-bibliotheque.sql » dans Supabase, puis rechargez les données.</div>') +
@@ -7105,8 +7039,7 @@ function openModal(color, sub, name, body, ctx) {
 function closeModal() {
   document.getElementById('modal').classList.remove('open');
   if (_imgChoix && _imgChoix.url) URL.revokeObjectURL(_imgChoix.url);
-  _imgLot.forEach(function(x) { if (x.url) URL.revokeObjectURL(x.url); });
-  _imgChoix = null; _imgLot = []; _imgReste = 0; _imgTour++;
+  _imgChoix = null; _imgReste = 0; _imgTour++;
   modalCtx = null; _etapes = []; _declencheurs = [];
 }
 
