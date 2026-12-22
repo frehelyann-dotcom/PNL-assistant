@@ -2042,6 +2042,14 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 .dq-add textarea { flex: 1; border: 1px dashed var(--line-2); border-radius: 10px; background: var(--paper); color: var(--black); font-size: 14px; padding: 8px 10px; outline: none; }
 .dq-ref { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); }
 .dq-ref-b { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* ═══════════════ v81 : bibliothèque unique ═══════════════ */
+.gsearch, .gsearch input { min-width: 0; }
+.fsep.fsep-g::before { background: var(--green); }
+.bloc-sante { border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 14px; padding: 4px 14px 14px; margin: 14px 0; background: var(--paper); }
+.sp-var { font-size: 14px; font-style: italic; color: var(--text-2); border-left: 2px solid var(--line-2); padding-left: 10px; margin: 6px 0 0; }
+.et-section .sp-var { margin: 0 14px 8px; font-size: 13px; }
+.sp-voir { display: flex; flex-wrap: wrap; gap: 8px; } .sp-voir .ss-btn { white-space: normal; text-align: left; }
 </style>
 
 </head>
@@ -2057,7 +2065,7 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v80 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v81 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2331,14 +2339,15 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v80';
+var APP_VERSION = 'v81';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
   ? window.supabase.createClient(SB_URL, SB_KEY)
   : null;
 
-var PROTOCOLES = [];
+var PROTOCOLES = [];   // v81 : bibliothèque commune aux outils PNL et santé
+var BIBLIO = false;    // vrai quand le lot 10 est installé
 var POSTULATS = [];
 var BRIQUES = [];
 var FILTRES = {};
@@ -2410,7 +2419,9 @@ function appliquerDonnees(d) {
   var brParId = {}; BRIQUES.forEach(function(b) { brParId[b.id] = b; });
   var vues = lireVues();
 
+  BIBLIO = (d.protocoles || []).some(function(p) { return p.code; });
   PROTOCOLES = (d.protocoles || []).slice().sort(byOrdre).map(function(r) {
+    var ps = Array.isArray(r.protocole_sante) ? r.protocole_sante[0] : r.protocole_sante;
     var parGroupe = {};
     (r.protocole_criteres || []).forEach(function(l) {
       var v = VALEURS_PAR_ID[l.valeur_id]; if (!v) return;
@@ -2434,6 +2445,7 @@ function appliquerDonnees(d) {
     });
     return {
       id: r.id, nom: r.nom,
+      code: nz(r.code), usage_pnl: r.usage_pnl !== false, usage_sante: r.usage_sante !== false, sante: ps || null,
       description: nz(r.description), histoire: nz(r.histoire), socle: nz(r.socle),
       principe: nz(r.principe), utilite: nz(r.utilite), vigilance: nz(r.vigilance),
       le_plus: nz(r.le_plus), duree_estimee: nz(r.duree_estimee),
@@ -2441,7 +2453,7 @@ function appliquerDonnees(d) {
       score_objectif: nz(r.score_objectif), score_ressources: nz(r.score_ressources),
       score_effet: nz(r.score_effet),
       exemple_quotidien: nz(r.exemple_quotidien), exemple_professionnel: nz(r.exemple_professionnel),
-      exemple_sport: nz(r.exemple_sport), exemple_sante: nz(r.exemple_sante),
+      exemple_sport: nz(r.exemple_sport), exemple_sante: nz(ps ? ps.exemple : r.exemple_sante),
       declencheurs: r.declencheurs || [], criteres: crit,
       postulats: poIds.map(function(id) { return poParId[id].texte; }), _postulat_ids: poIds,
       briques: brIds.map(function(id) { return brParId[id].nom; }), _brique_ids: brIds,
@@ -2462,7 +2474,7 @@ function appliquerDonnees(d) {
   OUTILS = d.outils ? d.outils.slice() : ['pnl'].concat(HAS_SANTE ? ['sante'] : []);
   if (IS_ADMIN) OUTILS = CATALOGUE_OUTILS.map(function(o) { return o.code; });
   PROFIL_COACH = HAS_SANTE ? (d.profil_coach || null) : null;
-  SANTE = HAS_SANTE ? preparerSante(d.sante_contenu) : null;
+  SANTE = HAS_SANTE ? preparerSante(d.sante_contenu) : null;  // après PROTOCOLES
   EPURE_C = d.epure_contenu || null;
   ENNEADE_C = d.enneade_contenu || null;  // v75
   if (d.sante === false) { lsDel(NOTES_RAPIDES_KEY); verrouiller(); }  // accès retiré : notes effacées, dossiers déchargés
@@ -2480,13 +2492,22 @@ function appliquerFavoris() {
 }
 
 // ── Lecture serveur ──
+// v81 : les éléments santé arrivent avec la fiche, si le compte a l'outil santé (la base décide).
+// Sans le lot 10, on relit les fiches comme avant.
+function lireProtocoles() {
+  var champs = '*, protocole_criteres(valeur_id), protocole_postulats(postulat_id), protocole_briques(brique_id), etapes(*)';
+  return sb.from('protocoles').select(champs + ', protocole_sante(*)').abortSignal(T()).then(function(x) {
+    if (!x.error || !/^PGRST20|^42P01/.test(x.error.code || '')) return x;
+    return sb.from('protocoles').select(champs).abortSignal(T());
+  });
+}
 function chargerDepuisServeur() {
   var requetes = [
     sb.from('criteres_groupes').select('*').abortSignal(T()),
     sb.from('criteres_valeurs').select('*').abortSignal(T()),
     sb.from('postulats').select('*').abortSignal(T()),
     sb.from('briques').select('*').abortSignal(T()),
-    sb.from('protocoles').select('*, protocole_criteres(valeur_id), protocole_postulats(postulat_id), protocole_briques(brique_id), etapes(*)').abortSignal(T()),
+    lireProtocoles(),
     sb.from('notes').select('*').eq('user_id', USER.id).abortSignal(T()),
     sb.from('favoris').select('*').eq('user_id', USER.id).abortSignal(T()),
     sb.from('profils').select('role').eq('user_id', USER.id).abortSignal(T()).maybeSingle(),
@@ -2505,7 +2526,7 @@ function chargerDepuisServeur() {
       catalogue: (!r[9].error && Array.isArray(r[9].data) && r[9].data.length) ? r[9].data : null,
       charge_le: new Date().toISOString()
     };
-    return chargerSante().then(function(s) {
+    return chargerSante((r[4].data || []).some(function(p) { return p.code; })).then(function(s) {
       d.sante = s.sante; d.profil_coach = s.profil;
       // Hors ligne ou script absent : on garde les contenus de la copie précédente
       d.sante_contenu = s.sante ? (s.contenu || (DERNIERES_DONNEES && DERNIERES_DONNEES.sante_contenu) || null) : null;
@@ -2525,12 +2546,12 @@ function chargerDepuisServeur() {
 // v60 : droit au module santé et profil du coach.
 // Ce volet ne doit jamais bloquer l'appli PNL : si le script SQL du module
 // n'est pas encore installé, ou si la requête échoue, le module reste masqué.
-function chargerSante() {
+function chargerSante(biblio) {
   return sb.rpc('a_module', { m: 'sante' }).abortSignal(T()).then(function(r) {
     if (r.error || r.data !== true) return { sante: false, profil: null };
     return Promise.all([
       sb.from('profils_coach').select('*').eq('user_id', USER.id).abortSignal(T()).maybeSingle(),
-      chargerContenusSante()
+      chargerContenusSante(biblio)
     ]).then(function(rr) { return { sante: true, profil: rr[0].error ? null : rr[0].data, contenu: rr[1] }; });
   }).catch(function(err) {
     if (estErreurSession(err)) throw err;
@@ -2540,9 +2561,9 @@ function chargerSante() {
 
 // v61 : protocoles, étapes SCORE et orientation. Si le script du lot 2 n'est
 // pas encore installé, le module reste utilisable pour le profil.
-function chargerContenusSante() {
+function chargerContenusSante(biblio) {
   return Promise.all([
-    sb.from('sante_protocols').select('*, sante_protocol_steps(ordre, type, texte)').abortSignal(T()),
+    biblio ? { data: [] } : sb.from('sante_protocols').select('*, sante_protocol_steps(ordre, type, texte)').abortSignal(T()),
     sb.from('sante_score_steps').select('*').abortSignal(T()),
     sb.from('sante_orientation').select('*').abortSignal(T())
   ]).then(function(r) {
@@ -2731,7 +2752,7 @@ function ouvrirSession(user) {
 function reinitialiserSession() {
   COFFRE = null; SEANCE = null; CLIENT_OUVERT = null; EPURE_C = null; epReinit(); ENNEADE_C = null; enReinit();
   USER = null; IS_ADMIN = false; HAS_SANTE = false; PROFIL_COACH = null; SANTE = null; COMPTES = null; DERNIERES_DONNEES = null; DONNEES_PRETES = false; HORS_LIGNE = false;
-  PROTOCOLES = []; POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
+  PROTOCOLES = []; BIBLIO = false; POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
   MES_NOTES = []; MES_FAVORIS = [];
   if (selectedId) closeDetail();
   closeModal();
@@ -3219,13 +3240,37 @@ var PS = { id: null, mode: 'jouer', slide: 0, depuis: null };   // protocole san
 var ETAPES_NOMS = ['Cadre', 'Symptôme', 'Causes', 'Objectif', 'Effets', 'Ressources', 'Technique', 'SCORE dansant', 'Test'];
 var TYPES_ETAPE = { action: 'Action', instruction: 'Instruction', question: 'Question' };
 
+function rangEtape(p) { return p.etape == null ? 99 : p.etape; }   // sans étape : en fin de liste
+function nomEtape(p) { return p.etape == null ? 'À classer dans le SCORE' : 'Étape ' + p.etape + ' · ' + ETAPES_NOMS[p.etape]; }
+// v81 : fiche de la bibliothèque vue par le coaching de santé. L'identifiant y reste le repère
+// (P2.1, PNL-04) : la grille d'orientation et les dossiers clients s'y réfèrent.
+function ficheSante(p) {
+  var s = p.sante || {};
+  return {
+    id: p.code, uuid: p.id, titre: p.nom, actif: p.publie, etape: s.etape == null ? null : s.etape, ordre: s.ordre || 0,
+    choisir_quand: nz(s.choisir_quand), apporte: nz(s.apporte), indication: nz(s.indication), source: nz(s.source),
+    precautions: [p.vigilance, s.precautions].filter(Boolean).join('\n'), exemple: nz(s.exemple), voir_aussi: s.voir_aussi || [],
+    description: p.description === s.apporte ? '' : p.description, principe: p.principe, utilite: p.utilite,
+    steps: p.etapes.map(function(e, i) {
+      return { ordre: i + 1, titre: e.titre, parties: [
+        { type: 'action', texte: e.content, variantes: [] },
+        { type: 'instruction', texte: e.instruction, variantes: e.instruction_variants },
+        { type: 'question', texte: e.questionnement, variantes: e.question_variants }
+      ].filter(function(x) { return x.texte && x.texte.trim(); }) };
+    })
+  };
+}
+function ficheSanteAncienne(p) {
+  return Object.assign({}, p, { voir_aussi: [], steps: (p.sante_protocol_steps || []).slice().sort(byOrdre).map(function(s) {
+    return { ordre: s.ordre, titre: '', parties: [{ type: s.type, texte: s.texte, variantes: [] }] };
+  }) });
+}
+
 function preparerSante(c) {
   if (!c) return null;
-  var protos = (c.protocoles || []).filter(function(p) { return p.actif !== false || IS_ADMIN; })
-    .map(function(p) {
-      var s = (p.sante_protocol_steps || []).slice().sort(byOrdre);
-      return Object.assign({}, p, { steps: s });
-    }).sort(function(a, b) { return a.etape - b.etape || a.ordre - b.ordre; });
+  var protos = (BIBLIO ? PROTOCOLES.filter(function(p) { return p.usage_sante; }).map(ficheSante) : (c.protocoles || []).map(ficheSanteAncienne))
+    .filter(function(p) { return p.actif !== false || IS_ADMIN; })
+    .sort(function(a, b) { return rangEtape(a) - rangEtape(b) || a.ordre - b.ordre; });
   var parId = {}; protos.forEach(function(p) { parId[p.id] = p; });
   return {
     protocoles: protos, parId: parId,
@@ -3271,9 +3316,10 @@ function renderSante() {
 function carteProtoSante(p, depuis) {
   return '<button class="s-card' + (p.actif === false ? ' s-inactif' : '') + '" data-id="' + esc(p.id) + '" data-depuis="' + (depuis || '') + '" onclick="ouvrirProtoSante(this.dataset.id, this.dataset.depuis)">' +
     '<div class="s-card-hd"><span class="s-id">' + esc(p.id) + '</span><span class="s-titre">' + esc(p.titre) + '</span></div>' +
+    (!p.choisir_quand && !p.apporte && p.description ? '<div class="s-txt">' + esc(p.description) + '</div>' : '') +
     (p.choisir_quand ? '<div class="s-lbl">Le choisir quand</div><div class="s-txt">' + esc(p.choisir_quand) + '</div>' : '') +
     (p.apporte ? '<div class="s-lbl">Ce qu’il apporte</div><div class="s-txt">' + esc(p.apporte) + '</div>' : '') +
-    '<div class="s-foot">Étape ' + p.etape + ' · ' + esc(p.famille) + ' · ' + p.steps.length + ' étape' + (p.steps.length > 1 ? 's' : '') +
+    '<div class="s-foot">' + nomEtape(p) + ' · ' + p.steps.length + ' étape' + (p.steps.length > 1 ? 's' : '') +
       (p.actif === false ? ' · masqué' : '') + '</div>' +
   '</button>';
 }
@@ -3281,9 +3327,9 @@ function carteProtoSante(p, depuis) {
 function protosFiltres() {
   var q = SANTE_FILTRE.q.toLowerCase().trim();
   return SANTE.protocoles.filter(function(p) {
-    if (SANTE_FILTRE.etape !== null && p.etape !== SANTE_FILTRE.etape) return false;
+    if (SANTE_FILTRE.etape !== null && rangEtape(p) !== SANTE_FILTRE.etape) return false;
     if (!q) return true;
-    return [p.id, p.titre, p.choisir_quand, p.apporte, p.indication].join(' ').toLowerCase().indexOf(q) >= 0;
+    return [p.id, p.titre, p.choisir_quand, p.apporte, p.indication, p.description].join(' ').toLowerCase().indexOf(q) >= 0;
   });
 }
 
@@ -3293,6 +3339,8 @@ function renderSanteCatalogue(el) {
     if (!SANTE.protocoles.some(function(p) { return p.etape === i; })) continue;
     chips += '<button class="s-chip' + (SANTE_FILTRE.etape === i ? ' on' : '') + '" data-e="' + i + '" onclick="filtreEtapeSante(this.dataset.e)">' + i + ' · ' + ETAPES_NOMS[i] + '</button>';
   }
+  if (SANTE.protocoles.some(function(p) { return p.etape == null; }))
+    chips += '<button class="s-chip' + (SANTE_FILTRE.etape === 99 ? ' on' : '') + '" data-e="99" onclick="filtreEtapeSante(this.dataset.e)">À classer</button>';
   el.innerHTML = ongletsSante() + carteReprise() +
     '<div class="s-search"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/><line x1="9.5" y1="9.5" x2="13" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
       '<input type="search" id="s-q" placeholder="Rechercher un protocole…" value="' + esc(SANTE_FILTRE.q) + '" oninput="rechercheSante(this.value)" autocomplete="off"></div>' +
@@ -3388,29 +3436,36 @@ function saisirNoteRapide(t) {
 function blocEtapeSante(s, grand) {
   var cls = grand ? 'swipe-section' : 'et-section';
   var txt = grand ? 'swipe-sec-txt' : 'et-section-text';
-  return '<div class="' + cls + ' s-' + s.type + '"><div class="sp-type">' + TYPES_ETAPE[s.type] + '</div>' +
-    '<div class="' + txt + '" style="white-space:pre-line">' + esc(s.texte) + '</div></div>';
+  return (s.titre ? '<div class="' + (grand ? 'swipe-titre' : 'et-titre') + '"' + (grand ? '' : ' style="padding:10px 14px 0"') + '>' + esc(s.titre) + '</div>' : '') +
+    s.parties.map(function(x) {
+      return '<div class="' + cls + ' s-' + x.type + '"><div class="sp-type">' + TYPES_ETAPE[x.type] + '</div>' +
+        '<div class="' + txt + '" style="white-space:pre-line">' + esc(x.texte) + '</div>' +
+        (x.variantes || []).filter(Boolean).map(function(v) { return '<div class="sp-var">→ ' + esc(v) + '</div>'; }).join('') + '</div>';
+    }).join('');
 }
 
 function renderProtoSante() {
   var p = SANTE && SANTE.parId[PS.id]; if (!p) return;
   document.getElementById('ss-nom').textContent = p.id + ' · ' + p.titre;
-  document.getElementById('ss-meta').textContent = 'Étape ' + p.etape + ' · ' + p.famille + ' · ' + p.steps.length + ' étapes';
+  document.getElementById('ss-meta').textContent = nomEtape(p) + ' · ' + p.steps.length + ' étapes';
   document.getElementById('ss-m-jouer').className = PS.mode === 'jouer' ? 'on' : '';
   document.getElementById('ss-m-fiche').className = PS.mode === 'fiche' ? 'on' : '';
   var body = document.getElementById('ss-body');
   function carte(t, v, a) {
     if (!v) return '';
-    return '<div class="dc"><div class="dc-head"><div class="dc-accent ' + (a || 'k') + '"></div><div class="dc-title">' + t + '</div></div><div class="dc-body">' + esc(v) + '</div></div>';
+    return '<div class="dc"><div class="dc-head"><div class="dc-accent ' + (a || 'k') + '"></div><div class="dc-title">' + t + '</div></div><div class="dc-body" style="white-space:pre-line">' + esc(v) + '</div></div>';
   }
+  var voisines = p.voir_aussi.filter(function(c) { return SANTE.parId[c]; });
   if (PS.mode === 'fiche') {
     body.innerHTML =
       carte('Le choisir quand', p.choisir_quand, 'b') + carte('Ce qu’il apporte', p.apporte, 'y') +
       carte('Indication', capitaliser(p.indication)) + carte('Précautions', capitaliser(p.precautions), 'r') +
-      carte('Principe', p.principe) +
+      carte('Description', p.description) + carte('Principe', p.principe) + carte('Utilité', p.utilite) + carte('Exemple santé', p.exemple, 'y') +
       '<div class="et-card"><div class="et-header"><div class="et-titre">Déroulé en ' + p.steps.length + ' étapes</div></div>' +
         p.steps.map(function(s) { return '<div style="display:flex;gap:8px;padding:0 0 0 14px"><div class="et-num" style="font-size:15px;min-width:18px">' + s.ordre + '</div><div style="flex:1">' + blocEtapeSante(s, false) + '</div></div>'; }).join('') +
       '</div>' +
+      (voisines.length ? '<div class="dc"><div class="dc-head"><div class="dc-accent b"></div><div class="dc-title">Voir aussi</div></div><div class="dc-body sp-voir">' +
+        voisines.map(function(c) { return '<button class="ss-btn" data-id="' + esc(c) + '" onclick="ouvrirProtoSante(this.dataset.id, PS.depuis)">' + esc(c) + ' · ' + esc(SANTE.parId[c].titre) + '</button>'; }).join('') + '</div></div>' : '') +
       carte('Source', p.source);
     body.scrollTop = 0;
     return;
@@ -3421,12 +3476,12 @@ function renderProtoSante() {
   if (!s) { body.innerHTML = '<div class="s-vide">Ce protocole n’a pas encore d’étapes.</div>'; return; }
   var seg = ''; for (var k = 0; k < tot; k++) seg += '<span class="' + (k < i ? 'done' : k === i ? 'cur' : '') + '"></span>';
   var fin = i === tot - 1;
-  var retour = PS.depuis === 'score' ? 'Retour à l’étape ' + p.etape + ' du SCORE' : 'Retour au catalogue';
+  var retour = PS.depuis === 'score' ? (p.etape == null ? 'Retour au SCORE' : 'Retour à l’étape ' + p.etape + ' du SCORE') : 'Retour au catalogue';
   body.innerHTML =
     '<div class="swipe-wrap" id="ss-swipe"><div class="swipe-slide active">' +
       '<div class="swipe-step-num">' + (i + 1) + ' <span class="swipe-step-tot">sur ' + tot + '</span></div>' +
       '<div class="seg-bar">' + seg + '</div>' +
-      (i === 0 && p.precautions ? '<div class="sc-note" style="margin:0 20px 14px">Précaution : ' + esc(p.precautions) + '</div>' : '') +
+      (i === 0 && p.precautions ? '<div class="sc-note" style="margin:0 20px 14px;white-space:pre-line">Précautions : ' + esc(p.precautions) + '</div>' : '') +
       blocEtapeSante(s, true) +
       '<div class="nr-box"><textarea data-pid="' + esc(p.id) + '" data-o="' + s.ordre + '" oninput="saisirNoteRapide(this)" maxlength="1000" placeholder="Note rapide sur cette étape">' + esc(noteRapide(p.id, s.ordre)) + '</textarea>' +
         '<div class="nr-aide">Reste sur cet appareil. Pas de nom de client.</div></div>' +
@@ -3468,8 +3523,7 @@ function etapeProtoSante(d) {
 // Tout le contenu du module se modifie ici, sans nouvelle version de l'appli.
 // La base n'accepte ces écritures que d'un administrateur (RLS).
 // ═══════════════════════════════════════
-var ADM_TAB = 'protocoles';     // protocoles | score | orientation | modeles
-var _sEtapes = [];              // étapes en cours d'édition
+var ADM_TAB = 'score';     // score | orientation | modeles (v81 : les protocoles sont dans la bibliothèque)
 var MODELES_NOMS = { contrat: 'Contrat de coaching', deontologie: 'Code de déontologie', mail: 'Mail au client', preuve: 'Page de preuve' };
 var VARIABLES_MODELE = ['coach_nom', 'coach_statut', 'coach_raison_sociale', 'coach_siret', 'coach_adresse', 'coach_email',
   'coach_telephone', 'coach_rc_pro', 'coach_mediateur', 'coach_certification', 'client_nom', 'client_email', 'nb_seances',
@@ -3478,12 +3532,6 @@ var VARIABLES_MODELE = ['coach_nom', 'coach_statut', 'coach_raison_sociale', 'co
   'horodatage', 'consentement_contrat', 'consentement_deontologie', 'consentement_medical',
   'version_contrat', 'version_deontologie', 'appareil', 'empreinte'];
 
-function ongletsAdm() {
-  function b(k, l) { return '<button class="' + (ADM_TAB === k ? 'on' : '') + '" data-t="' + k + '" onclick="ongletAdm(this.dataset.t)">' + l + '</button>'; }
-  return '<div class="adm-tabs">' + b('protocoles', 'Protocoles') + b('score', 'Parcours SCORE') + b('orientation', 'Orientation') + b('modeles', 'Modèles') + '</div>';
-}
-function ongletAdm(t) { switchGTab(t === 'protocoles' ? 's' : 's:' + t); }
-
 function renderGSante() {
   var el = document.getElementById('gcontent');
   if (!SANTE) {
@@ -3491,19 +3539,7 @@ function renderGSante() {
     return;
   }
   var html = '';
-  if (ADM_TAB === 'protocoles') {
-    html += '<div class="gtoolbar"><div class="gsearch"><span style="color:var(--text-3);font-size:12px">🔍</span>' +
-      '<input type="text" placeholder="Rechercher…" oninput="filtrerAdm(this.value)" autocomplete="off"></div>' +
-      '<button class="btn-add" onclick="ouvrirAdmProto(null)">+ Nouveau</button></div><div id="adm-list">';
-    var cur = -1;
-    SANTE.protocoles.forEach(function(p) {
-      if (p.etape !== cur) { cur = p.etape; html += '<div class="adm-grp">Étape ' + cur + ' · ' + esc(ETAPES_NOMS[cur] || '') + '</div>'; }
-      html += '<div class="adm-item' + (p.actif === false ? ' s-inactif' : '') + '" data-id="' + esc(p.id) + '" onclick="ouvrirAdmProto(this.dataset.id)">' +
-        '<span class="adm-id">' + esc(p.id) + '</span><div class="adm-main"><div class="adm-t">' + esc(p.titre) + '</div>' +
-        '<div class="adm-s">' + p.steps.length + ' étapes' + (p.actif === false ? ' · masqué aux coachs' : '') + '</div></div><span class="gli-chevron">›</span></div>';
-    });
-    html += '</div>';
-  } else if (ADM_TAB === 'score') {
+  if (ADM_TAB === 'score') {
     SANTE.score.forEach(function(e) {
       html += '<div class="adm-item" data-e="' + e.etape + '" onclick="ouvrirAdmScore(this.dataset.e)"><span class="adm-id">' + e.etape + '</span>' +
         '<div class="adm-main"><div class="adm-t">' + esc(capitaliser(e.titre)) + '</div><div class="adm-s">' +
@@ -3535,93 +3571,10 @@ function renderGSante() {
   }
   el.innerHTML = html;
 }
-function filtrerAdm(q) {
-  q = String(q || '').toLowerCase();
-  document.querySelectorAll('#adm-list .adm-item').forEach(function(it) {
-    it.style.display = it.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
-  });
-}
 function modele(k) {
   if (!SANTE) return null;
   for (var i = 0; i < SANTE.modeles.length; i++) if (SANTE.modeles[i].cle === k) return SANTE.modeles[i];
   return null;
-}
-
-// ── Protocole ──
-function ouvrirAdmProto(id) {
-  var p = id ? SANTE.parId[id] : null;
-  var etapes = []; for (var i = 0; i <= 8; i++) etapes.push(String(i));
-  var body =
-    fsep('Identification') +
-    fld2(fld('Repère (ex. P2.15)' + (p ? ', non modifiable' : ''), 'sa-id', esc(p ? p.id : '')),
-         fld('Étape du SCORE', 'sa-etape', p ? String(p.etape) : '1', 'select', etapes)) +
-    fld('Titre', 'sa-titre', esc(p ? p.titre : '')) +
-    fld('Ordre d’affichage', 'sa-ordre', p ? String(p.ordre) : String(SANTE.protocoles.length + 1)) +
-    '<div class="frow"><label style="display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer">' +
-      '<input type="checkbox" id="sa-actif" style="width:20px;height:20px;accent-color:var(--blue)"' + (!p || p.actif !== false ? ' checked' : '') + '>' +
-      '<span style="font-size:14px">Visible par les coachs</span></label></div>' +
-    fsep('Choix du protocole', 'b') +
-    fld('Le choisir quand', 'sa-quand', esc(p ? nz(p.choisir_quand) : ''), 'textarea') +
-    fld('Ce qu’il apporte', 'sa-apporte', esc(p ? nz(p.apporte) : ''), 'textarea') +
-    fld('Indication', 'sa-indic', esc(p ? nz(p.indication) : ''), 'textarea') +
-    fld('Précautions', 'sa-prec', esc(p ? nz(p.precautions) : ''), 'textarea') +
-    fld('Principe (facultatif)', 'sa-princ', esc(p ? nz(p.principe) : ''), 'textarea') +
-    fld('Source', 'sa-source', esc(p ? nz(p.source) : '')) +
-    fsep('Déroulé', 'y') +
-    '<div id="se-wrap" style="display:flex;flex-direction:column;gap:8px"></div>' +
-    '<button class="btn-dynadd" onclick="ajouterEtapeSante()">+ Ajouter une étape</button>' +
-    (p ? '<button class="btn-danger" data-id="' + esc(p.id) + '" onclick="supprimerAdmProto(this.dataset.id)">Supprimer ce protocole</button>' : '');
-  openModal('r', p ? 'Protocole santé ' + p.id : 'Nouveau protocole santé', p ? p.titre : '', body, { type: 'sp', id: id });
-  if (p) { var inp = document.getElementById('sa-id'); inp.readOnly = true; inp.style.opacity = '.6'; }
-  _sEtapes = p ? p.steps.map(function(s) { return { type: s.type, texte: s.texte }; }) : [{ type: 'action', texte: '' }];
-  dessinerEtapesSante();
-}
-function dessinerEtapesSante() {
-  var w = document.getElementById('se-wrap'); if (!w) return;
-  w.innerHTML = _sEtapes.map(function(s, i) {
-    var opts = ['action', 'instruction', 'question'].map(function(t) {
-      return '<option value="' + t + '"' + (s.type === t ? ' selected' : '') + '>' + TYPES_ETAPE[t] + '</option>';
-    }).join('');
-    return '<div class="se-row t-' + s.type + '"><div class="se-hd"><span class="se-num">' + (i + 1) + '</span>' +
-      '<select data-i="' + i + '" onchange="typeEtapeSante(this)" aria-label="Type de l’étape ' + (i + 1) + '">' + opts + '</select>' +
-      '<button class="se-btn" data-i="' + i + '" data-d="-1" onclick="deplacerEtapeSante(this)"' + (i === 0 ? ' disabled' : '') + ' aria-label="Monter">↑</button>' +
-      '<button class="se-btn" data-i="' + i + '" data-d="1" onclick="deplacerEtapeSante(this)"' + (i === _sEtapes.length - 1 ? ' disabled' : '') + ' aria-label="Descendre">↓</button>' +
-      '<button class="se-btn" data-i="' + i + '" onclick="retirerEtapeSante(this)" aria-label="Supprimer l’étape">✕</button></div>' +
-      '<textarea data-i="' + i + '" oninput="_sEtapes[this.dataset.i].texte=this.value" placeholder="Texte de l’étape">' + esc(s.texte) + '</textarea></div>';
-  }).join('');
-}
-function typeEtapeSante(sel) { _sEtapes[sel.dataset.i].type = sel.value; dessinerEtapesSante(); }
-function deplacerEtapeSante(b) {
-  var i = +b.dataset.i, j = i + (+b.dataset.d);
-  if (j < 0 || j >= _sEtapes.length) return;
-  var t = _sEtapes[i]; _sEtapes[i] = _sEtapes[j]; _sEtapes[j] = t;
-  dessinerEtapesSante();
-}
-function retirerEtapeSante(b) {
-  var i = +b.dataset.i;
-  if (_sEtapes[i].texte.trim() && !confirm('Supprimer l’étape ' + (i + 1) + ' ?')) return;
-  _sEtapes.splice(i, 1); dessinerEtapesSante();
-}
-function ajouterEtapeSante() {
-  _sEtapes.push({ type: 'action', texte: '' }); dessinerEtapesSante();
-  var t = document.querySelectorAll('#se-wrap textarea'); if (t.length) t[t.length - 1].focus();
-}
-function enregistrerAdmProto(btn) {
-  var id = fval('sa-id'), titre = fval('sa-titre'), etape = parseInt(fval('sa-etape'), 10);
-  if (!id || !titre) { alert('Le repère et le titre sont obligatoires.'); return; }
-  if (!modalCtx.id && SANTE.parId[id]) { alert('Le repère ' + id + ' existe déjà.'); return; }
-  var steps = _sEtapes.filter(function(s) { return s.texte.trim(); }).map(function(s) { return { type: s.type, texte: s.texte.trim() }; });
-  if (!steps.length && !confirm('Ce protocole n’a aucune étape. Enregistrer quand même ?')) return;
-  executerEcriture(sb.rpc('sante_enregistrer_protocole', { p: {
-    id: id, etape: etape, famille: ETAPES_NOMS[etape] || '', titre: titre,
-    indication: fval('sa-indic'), choisir_quand: fval('sa-quand'), apporte: fval('sa-apporte'),
-    precautions: fval('sa-prec'), source: fval('sa-source'), principe: fval('sa-princ'),
-    ordre: parseInt(fval('sa-ordre'), 10) || 0, actif: document.getElementById('sa-actif').checked, steps: steps
-  } }).abortSignal(T()), function() { closeModal(); }, btn);
-}
-function supprimerAdmProto(id) {
-  if (!confirm('Supprimer définitivement le protocole ' + id + ' et toutes ses étapes ? Pour le retirer sans le perdre, décochez plutôt « Visible par les coachs ».')) return;
-  executerEcriture(sb.from('sante_protocols').delete().eq('id', id), function() { closeModal(); });
 }
 
 // ── Étape du parcours SCORE ──
@@ -3782,7 +3735,7 @@ function enregistrerAdmBloc(btn) {
     function() { closeModal(); }, btn);
 }
 
-var ENREGISTREURS_SANTE = { sp: enregistrerAdmProto, ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
+var ENREGISTREURS_SANTE = { ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
 
 
 // ═══════════════════════════════════════
@@ -4161,7 +4114,7 @@ function texteSeance() {
       var sg = suggestionsOrientation();
       if (sg.length) bloc.push('- Protocoles proposés : ' + sg.slice(0, 6).map(function(x) { return x.id + ' ' + SANTE.parId[x.id].titre; }).join(' ; '));
     }
-    var pj = SEANCE.protocoles.filter(function(id) { return SANTE.parId[id] && SANTE.parId[id].etape === e.etape; });
+    var pj = SEANCE.protocoles.filter(function(id) { return SANTE.parId[id] && (SANTE.parId[id].etape == null ? 6 : SANTE.parId[id].etape) === e.etape; });
     if (pj.length) bloc.push('- Protocoles utilisés : ' + pj.map(function(id) { return id + ' ' + SANTE.parId[id].titre; }).join(' ; '));
     if (bloc.length) { L.push('ÉTAPE ' + e.etape + ' · ' + capitaliser(e.titre).toUpperCase()); L.push.apply(L, bloc); L.push(''); }
   });
@@ -6175,8 +6128,9 @@ function matchCritere(p, type, values) {
 function getFiltered() {
   var q = (document.getElementById('search').value || '').toLowerCase().trim();
   return PROTOCOLES.filter(function(p) {
+    if (!p.usage_pnl) return false;
     if (q) {
-      var hay = [p.nom, p.description, p.principe, p.utilite].concat(p.declencheurs || []).join(' ').toLowerCase();
+      var hay = [p.nom, p.code, p.description, p.principe, p.utilite].concat(p.declencheurs || []).join(' ').toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     var types = Object.keys(activeFilters);
@@ -6535,7 +6489,7 @@ function renderDetail(garderPosition) {
     if (p.postulats && p.postulats.length) parts.push(dcBullets('Postulats', p.postulats, 'b'));
     if (p.declencheurs && p.declencheurs.length) parts.push(dcBullets('Déclencheurs', p.declencheurs, 'k'));
     // Exemples
-    var exMap = {'Quotidien':p.exemple_quotidien,'Professionnel':p.exemple_professionnel,'Sport':p.exemple_sport,'Santé':p.exemple_sante};
+    var exMap = {'Quotidien':p.exemple_quotidien,'Professionnel':p.exemple_professionnel,'Sport':p.exemple_sport};
     var exKeys = Object.keys(exMap).filter(function(k){ return exMap[k]; });
     if (exKeys.length) {
       var exRows = exKeys.map(function(k){ return '<div class="ex-ctx-lbl">' + k + '</div><div class="dc-body" style="padding-top:6px;padding-bottom:12px">' + exMap[k] + '</div>'; }).join('');
@@ -6575,8 +6529,7 @@ function switchEx(k) {
   var map = {
     'Quotidien':     p.exemple_quotidien,
     'Professionnel': p.exemple_professionnel,
-    'Sport':         p.exemple_sport,
-    'Santé':         p.exemple_sante
+    'Sport':         p.exemple_sport
   };
   var el = document.getElementById('ex-cnt');
   if (el) el.textContent = map[k] || '';
@@ -6588,11 +6541,11 @@ function switchEx(k) {
 // v63 : Gestion en trois espaces, chacun avec ses sous-onglets.
 // currentGTab reste l'onglet affiché (p, po, b, f, pin, c, s).
 var G_ESPACES = {
-  protocoles: [['p', 'Protocoles', 'gb-p'], ['po', 'Postulats', 'gb-po'], ['b', 'Briques', 'gb-b'], ['f', 'Critères', 'gb-f']],
+  protocoles: [['p', 'Bibliothèque', 'gb-p'], ['po', 'Postulats', 'gb-po'], ['b', 'Briques', 'gb-b'], ['f', 'Critères', 'gb-f']],
   compte: [['pin', 'Mon compte'], ['c', 'Utilisateurs']],
-  sante: [['s', 'Protocoles'], ['s:score', 'SCORE'], ['s:orientation', 'Orientation'], ['s:modeles', 'Modèles']]
+  sante: [['s:score', 'SCORE'], ['s:orientation', 'Orientation'], ['s:modeles', 'Modèles']]
 };
-var G_DERNIER = { protocoles: 'p', compte: 'pin', sante: 's' };
+var G_DERNIER = { protocoles: 'p', compte: 'pin', sante: 's:score' };
 function espaceDe(tab) { return (tab === 'pin' || tab === 'c') ? 'compte' : tab === 's' ? 'sante' : 'protocoles'; }
 
 function switchGEspace(esp) {
@@ -6602,7 +6555,7 @@ function switchGEspace(esp) {
 }
 function switchGTab(tab) {
   if (tab.indexOf('s:') === 0) { ADM_TAB = tab.slice(2); tab = 's'; }
-  else if (tab === 's') ADM_TAB = 'protocoles';
+  else if (tab === 's') ADM_TAB = 'score';
   currentGTab = tab;
   G_DERNIER[espaceDe(tab)] = tab;
   renderGestion();
@@ -6616,7 +6569,7 @@ function renderGSub() {
   });
   var nb = { 'gb-p': PROTOCOLES.length, 'gb-po': POSTULATS.length, 'gb-b': BRIQUES.length,
     'gb-f': FILTRES_ORDER.reduce(function(a, k) { return a + (FILTRES[k] ? FILTRES[k].valeurs.length : 0); }, 0) };
-  var actif = currentGTab === 's' ? 's' + (ADM_TAB === 'protocoles' ? '' : ':' + ADM_TAB) : currentGTab;
+  var actif = currentGTab === 's' ? 's:' + ADM_TAB : currentGTab;
   document.getElementById('gsub').innerHTML = G_ESPACES[esp].map(function(o) {
     return '<button class="' + (o[0] === actif ? 'on' : '') + '" data-t="' + o[0] + '" onclick="switchGTab(this.dataset.t)">' + o[1] +
       (o[2] ? ' <span class="gbadge" id="' + o[2] + '">' + nb[o[2]] + '</span>' : '') + '</button>';
@@ -6651,6 +6604,14 @@ function renderGCompte() {
 
 // (connexion et déconnexion : voir la couche données v54)
 
+// Où la fiche est visible, et sa place dans le SCORE (ces mots servent aussi à la recherche)
+function usageFiche(p) {
+  if (!BIBLIO) return '';
+  if (!p.usage_sante) return p.usage_pnl ? 'PNL seule' : 'visible nulle part';
+  var e = p.sante && p.sante.etape != null ? 'santé ' + p.sante.etape + ' ' + ETAPES_NOMS[p.sante.etape] : 'santé à classer';
+  return p.usage_pnl ? e : e + ', pas en PNL';
+}
+
 function renderGP() {
   document.getElementById('gb-p').textContent = PROTOCOLES.length;
   var rows = PROTOCOLES.map(function(p) {
@@ -6663,7 +6624,7 @@ function renderGP() {
       '<div class="gli-dot ' + c + '"></div>' +
       '<div class="gli-main">' +
         '<div class="gli-nom">' + p.nom + '</div>' +
-        '<div class="gli-sub">' + (niv || '—') + (nb ? ' · ' + nb + ' étapes' : '') + '</div>' +
+        '<div class="gli-sub">' + [p.code, niv, nb ? nb + ' étapes' : '', usageFiche(p)].filter(Boolean).join(' · ') + '</div>' +
       '</div>' +
       '<div class="gli-meta">' + brouillon + '<span class="gstatus ' + s + '">' + s + '</span></div>' +
       '<div class="gli-chevron">›</div>' +
@@ -6673,6 +6634,7 @@ function renderGP() {
     '<div class="gtoolbar"><div class="gsearch"><span style="color:var(--text-3);font-size:12px">🔍</span><input type="text" placeholder="Rechercher..." oninput="filterGList(this.value)" autocomplete="off"></div>' +
     '<button class="btn-gexport" id="btn-gexport-p" onclick="openExportSelect()" title="Exporter des protocoles en .rtf"><span class="exp-icon">⤓</span><span class="exp-label">Word</span></button>' +
     '<button class="btn-add" onclick="openMdlP(null)">+ Nouveau</button></div>' +
+    (BIBLIO ? '' : '<div class="load-st">Pour réunir les protocoles PNL et santé, exécutez « goeland-lot10-bibliotheque.sql » dans Supabase, puis rechargez les données.</div>') +
     '<div class="glist" id="glist-p">' + rows + '</div>';
 }
 
@@ -6854,7 +6816,6 @@ function openModal(color, sub, name, body, ctx) {
   document.getElementById('modal').classList.add('open');
 }
 function closeModal() {
-  _sEtapes = [];
   document.getElementById('modal').classList.remove('open');
   modalCtx = null; _etapes = []; _declencheurs = [];
 }
@@ -7016,6 +6977,35 @@ function removeVariant(etapeIdx, field, varIdx) {
 function addEtape() { _etapes.push({content:'', instruction:'', instruction_variants:[], questionnement:'', question_variants:[]}); renderEtapesWrap(); }
 function removeEtape(i) { _etapes.splice(i, 1); renderEtapesWrap(); }
 
+function caseFiche(id, texte, coche) {
+  return '<label style="display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer"><input type="checkbox" id="' + id + '" style="width:20px;height:20px;accent-color:var(--blue)"' +
+    (coche ? ' checked' : '') + '><span style="font-size:14px">' + texte + '</span></label>';
+}
+// v81 : éléments vus dans le coaching de santé et ici, jamais dans Protocoles PNL
+function formulaireSante(p) {
+  var s = (p && p.sante) || {};
+  function t(lib, id, v) { return fld(lib, id, esc(nz(v)), 'textarea'); }
+  var opts = '<option value="">À classer</option>' + ETAPES_NOMS.map(function(n, i) {
+    return '<option value="' + i + '"' + (s.etape === i ? ' selected' : '') + '>' + i + ' · ' + n + '</option>';
+  }).join('');
+  return '<div class="bloc-sante">' + fsep('Coaching de santé', 'g') +
+    '<div class="sante-aide">Ces éléments n’apparaissent jamais dans Protocoles PNL. La vigilance, plus haut, est visible dans les deux outils.</div>' +
+    '<div class="frow two"><div><div class="flabel">Étape du SCORE</div><select class="fselect" id="f-setape">' + opts + '</select></div>' +
+      fld('Ordre dans l’étape', 'f-sordre', String(s.ordre || 0)) + '</div>' +
+    t('Le choisir quand', 'f-squand', s.choisir_quand) + t('Ce qu’il apporte', 'f-sapporte', s.apporte) +
+    t('Indication', 'f-sindic', s.indication) + t('Précautions propres à la santé', 'f-sprec', s.precautions) +
+    t('Exemple santé', 'f-sex', s.exemple) + fld('Source', 'f-ssource', esc(nz(s.source))) +
+    fmcl('f-svoir', 'Voir aussi (choix multiple)', PROTOCOLES.filter(function(x) { return x.usage_sante && (!p || x.id !== p.id); })
+      .map(function(x) { return { code: x.code, label: esc(x.code + ' · ' + x.nom) }; }), s.voir_aussi || []) + '</div>';
+}
+function supprimerProtocole(id) {
+  var p = trouverProtocole(id); if (!p || !IS_ADMIN || _ecritureEnCours) return;
+  var o = SANTE ? SANTE.orientation.filter(function(x) { return (x.protocol_ids || []).indexOf(p.code) >= 0; }).length : 0;
+  if (!confirm('Supprimer définitivement « ' + p.nom + ' », ses étapes et les notes posées dessus ? La fiche disparaît de tous les outils' +
+    (o ? ' et de ' + o + ' situation' + (o > 1 ? 's' : '') + ' de l’orientation santé' : '') + '. Pour la retirer sans la perdre, décochez plutôt « Visible par les utilisateurs ».')) return;
+  executerEcriture(sb.from('protocoles').delete().eq('id', id), function() { closeModal(); });
+}
+
 function openMdlP(id) {
   var p = id ? trouverProtocole(id) : null;
   var c = p ? (p.criteres || {}) : {};
@@ -7039,9 +7029,12 @@ function openMdlP(id) {
   var body =
     fsep('Identité') +
     fld('Nom', 'f-nom', p ? p.nom : '') +
+    (BIBLIO ? (p ? '<div class="sante-aide">Repère ' + esc(p.code) + '. Il ne change pas : l’orientation et les dossiers clients s’y réfèrent.</div>'
+                 : fld('Repère (ex. P2.15). Laissez vide pour un numéro automatique', 'f-code', '')) +
+      '<div class="frow"><div class="flabel">Visible dans</div>' + caseFiche('f-upnl', 'Protocoles PNL', !p || p.usage_pnl) + caseFiche('f-usante', 'Coaching de santé', !p || p.usage_sante) + '</div>' : '') +
     '<div class="frow"><div class="flabel">Publication</div>' +
     '<label style="display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer">' +
-    '<input type="checkbox" id="f-publie" style="width:20px;height:20px;accent-color:var(--blue)" ' + (p && p.publie ? 'checked' : '') + '>' +
+    '<input type="checkbox" id="f-publie" style="width:20px;height:20px;accent-color:var(--blue)" ' + (!p || p.publie ? 'checked' : '') + '>' +
     '<span style="font-size:14px;font-weight:300">Visible par les utilisateurs</span></label></div>' +
     '<div class="frow"><div class="flabel">Favori</div>' +
     '<label style="display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer">' +
@@ -7069,7 +7062,7 @@ function openMdlP(id) {
     fld('Quotidien', 'f-eq', p ? p.exemple_quotidien : '', 'textarea') +
     fld('Professionnel', 'f-ep', p ? p.exemple_professionnel : '', 'textarea') +
     fld('Sport', 'f-es', p ? p.exemple_sport : '', 'textarea') +
-    fld('Santé', 'f-esa', p ? p.exemple_sante : '', 'textarea') +
+    (BIBLIO ? '' : fld('Santé', 'f-esa', p ? p.exemple_sante : '', 'textarea')) +
 
     fsep('Contenu', 'b') +
     fld('Socle', 'f-socle', p ? p.socle : '', 'textarea') +
@@ -7097,13 +7090,16 @@ function openMdlP(id) {
     '<div id="etapes-wrap"></div>' +
     '<button onclick="addEtape()" style="width:100%;border:2px dashed var(--black);background:var(--white);padding:10px;font-family:var(--font-ui);font-size:12px;text-transform:none;letter-spacing:0;cursor:pointer;margin-top:4px">+ Ajouter une étape</button>' +
 
+    (BIBLIO ? formulaireSante(p) : '') +
+
     fsep('Note administrateur') +
     fld('Note visible par tous les utilisateurs', 'f-notes', p ? p.notes : '', 'textarea') +
 
     fsep('Médias', 'y') +
     fld('URL Image / Dessin', 'f-img', p ? p.image_url : '') +
     fld('URL Vidéo', 'f-vid', p ? p.video_url : '') +
-    fld('URL Podcast', 'f-pod', p ? (p.podcast_url || '') : '');
+    fld('URL Podcast', 'f-pod', p ? (p.podcast_url || '') : '') +
+    (p ? '<button class="btn-danger" data-id="' + p.id + '" onclick="supprimerProtocole(this.dataset.id)">Supprimer ce protocole</button>' : '');
 
   openModal('r', p ? 'Éditer protocole' : 'Nouveau protocole', p ? p.nom : '', body, {type:'p', id:id});
   setTimeout(function(){
@@ -7186,6 +7182,16 @@ function saveModal() {
         };
       })
     };
+    if (BIBLIO) {
+      var coche = function(i) { return !!(document.getElementById(i) || {}).checked; };
+      delete payload.exemple_sante;
+      payload.code = fval('f-code'); payload.usage_pnl = coche('f-upnl'); payload.usage_sante = coche('f-usante');
+      payload.sante = {
+        etape: fval('f-setape'), ordre: String(parseInt(fval('f-sordre'), 10) || 0), choisir_quand: fval('f-squand'), apporte: fval('f-sapporte'),
+        indication: fval('f-sindic'), precautions: fval('f-sprec'), exemple: fval('f-sex'), source: fval('f-ssource'), voir_aussi: getMclValues('f-svoir')
+      };
+      if (!payload.usage_pnl && !payload.usage_sante && !confirm('Cette fiche ne sera visible dans aucun outil. Enregistrer quand même ?')) return;
+    }
     op = sb.rpc('enregistrer_protocole', { p: payload }).abortSignal(T());
   }
 
@@ -7340,7 +7346,7 @@ function buildRTF(p) {
 }
 
 // Corps d'un protocole seul, réutilisable pour l'export unitaire et l'export liste complète
-function buildRTFProtocolBody(p, levelColor) {
+function buildRTFProtocolBody(p, levelColor, avecSante) {
   var crit = p.criteres || {};
   var out = '';
 
@@ -7370,7 +7376,7 @@ function buildRTFProtocolBody(p, levelColor) {
     ['Quotidien', p.exemple_quotidien],
     ['Professionnel', p.exemple_professionnel],
     ['Sport', p.exemple_sport],
-    ['Sant' + rtfEsc('é'), p.exemple_sante]
+    ['Sant' + rtfEsc('é'), avecSante ? p.exemple_sante : '']
   ].filter(function(e){ return e[1] && e[1].trim(); });
   if (exEntries.length) {
     out += rtfSecHead('EXEMPLES', 2);
@@ -7428,6 +7434,15 @@ function buildRTFProtocolBody(p, levelColor) {
     out += rtfEmptyLine();
   }
 
+  if (avecSante && p.sante && p.usage_sante) {
+    var sa = p.sante, lsa = [['ETAPE DU SCORE', sa.etape == null ? '' : sa.etape + ' · ' + ETAPES_NOMS[sa.etape]], ['LE CHOISIR QUAND', sa.choisir_quand],
+      ['CE QU’IL APPORTE', sa.apporte], ['INDICATION', sa.indication], ['PRECAUTIONS SANTE', sa.precautions], ['SOURCE', sa.source]].filter(function(x) { return x[1]; });
+    if (lsa.length) {
+      out += rtfSecHead('COACHING DE SANTE', 2);
+      lsa.forEach(function(x) { out += '\\pard\\sb60\\sa60\\fs22\\cf1 {\\b\\cf3 ' + rtfEsc(x[0]) + ' :}  ' + rtfEsc(x[1]) + '\\par\n'; });
+      out += rtfEmptyLine();
+    }
+  }
   if (p.notes && p.notes.trim()) { out += rtfSecHead('NOTES', 2); out += rtfBody(p.notes); out += rtfEmptyLine(); }
 
   // Medias
@@ -7450,13 +7465,13 @@ function buildRTFProtocolesListe(selectedIds) {
     ? PROTOCOLES.filter(function(p){ return selectedIds.indexOf(p.id) >= 0; })
     : PROTOCOLES;
   var out = rtfHeader();
-  out += rtfTitle('PROTOCOLES PNL', 2, 44);
+  out += rtfTitle('BIBLIOTHEQUE DES PROTOCOLES', 2, 44);
   out += '\\pard\\sb0\\sa200\\cf4\\fs18 ' + list.length + ' protocole' + (list.length > 1 ? 's' : '') + '\\cf1\\par\n';
   out += rtfEmptyLine();
   list.forEach(function(p, i) {
     var crit = p.criteres || {};
     var levelColor = (crit.NiveauPNL === 'Fondamentaux') ? 1 : (crit.NiveauPNL === 'Technicien') ? 3 : 2;
-    out += buildRTFProtocolBody(p, levelColor);
+    out += buildRTFProtocolBody(p, levelColor, true);
     if (i < list.length - 1) out += '\\page\n';
   });
   out += '}';
