@@ -2050,6 +2050,25 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 .sp-var { font-size: 14px; font-style: italic; color: var(--text-2); border-left: 2px solid var(--line-2); padding-left: 10px; margin: 6px 0 0; }
 .et-section .sp-var { margin: 0 14px 8px; font-size: 13px; }
 .sp-voir { display: flex; flex-wrap: wrap; gap: 8px; } .sp-voir .ss-btn { white-space: normal; text-align: left; }
+
+/* ═══════════════ v82 : image du protocole ═══════════════ */
+.img-proto { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; cursor: zoom-in; }
+.img-proto.fixe { cursor: default; }
+.img-proto img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+.img-proto span { display: block; padding: 28px 16px; font-size: 13px; color: #6B6F7B; }
+.swipe-slide .img-proto { width: calc(100% - 40px); margin: 0 20px 14px; } .swipe-overview .img-proto { width: calc(100% - 32px); margin: 14px 16px; }
+.img-lien { align-self: flex-start; margin: 4px 20px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--blue-txt); font-size: 13px; font-weight: 500; padding: 9px 12px; }
+.img-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.img-vue { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; background: #101828; color: #fff; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.img-vue.open { display: flex; }
+.img-vue-hd { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; } .img-vue-t { flex: 1; font-size: 14px; font-weight: 500; }
+.img-vue-hd button { width: 44px; height: 44px; border: 0; background: transparent; color: #fff; font-size: 18px; }
+.img-vue-c { flex: 1; min-height: 0; overflow: auto; display: flex; cursor: zoom-in; } .img-vue-c img { margin: auto; max-width: 100%; max-height: 100%; background: #fff; }
+.img-vue.zoom .img-vue-c { cursor: zoom-out; } .img-vue.zoom .img-vue-c img { max-width: none; max-height: none; width: 220%; }
+.img-vue-p { padding: 10px; text-align: center; font-size: 12px; color: #C7CDD9; }
+.lot-l { display: flex; gap: 12px; padding: 10px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); } .lot-l.vide { border-color: var(--yellow); }
+.lot-l img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: 8px; flex-shrink: 0; } .lot-m { flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+@media (min-width: 1000px) { .img-proto img { max-height: 420px; } .img-vue.zoom .img-vue-c img { width: 150%; } }
 </style>
 
 </head>
@@ -2065,7 +2084,7 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v81 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v83 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2291,6 +2310,13 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 </div>
 
 <!-- MODAL -->
+<!-- Image d'un protocole en grand (v82) -->
+<div class="img-vue" id="img-vue" role="dialog" aria-label="Image du protocole">
+  <div class="img-vue-hd"><span class="img-vue-t"></span><button onclick="fermerImage()" aria-label="Fermer">✕</button></div>
+  <div class="img-vue-c" onclick="document.getElementById('img-vue').classList.toggle('zoom')"><img alt=""></div>
+  <div class="img-vue-p">Touchez l’image pour agrandir ou réduire</div>
+</div>
+
 <div class="modal-ov" id="modal">
   <div class="modal">
     <div class="modal-hd">
@@ -2339,7 +2365,7 @@ textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v81';
+var APP_VERSION = 'v83';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2396,6 +2422,260 @@ function cacheCle() { return CACHE_PREFIX + (USER ? USER.id : 'anonyme'); }
 function lireCache() { try { var s = lsGet(cacheCle()); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function ecrireCache(d) { if (d) lsSet(cacheCle(), JSON.stringify(d)); }
 
+
+// ═══════════════════════════════════════
+// v82 : IMAGE DU PROTOCOLE (lot 11)
+// Une image par fiche, dans l'espace privé « protocoles » de Supabase.
+// Chargée à l'ouverture de la fiche, puis gardée sur l'appareil pour
+// travailler sans réseau. Le nom du fichier change à chaque remplacement :
+// une copie locale n'est donc jamais périmée.
+// ═══════════════════════════════════════
+var IMAGES_OK = false;                       // vrai quand le lot 11 est installé
+var IMG_BAC = 'protocoles', IMG_CACHE = 'goeland-images-v1';
+var IMG_CIBLE = 200 * 1024;                  // v83 : poids visé après allègement
+var IMG_ACCEPTE = 'image/jpeg,image/png,image/webp,image/svg+xml';
+var IMG_AIDE = 'Formats acceptés : JPEG, PNG, WebP et SVG. Le poids est réduit automatiquement (200 Ko visés) et le fichier est renommé d’après la fiche.';
+var IMG_INFOS = {};                          // format et poids des images lues
+var IMG_URLS = {};                           // image déjà lue pendant cette session
+var _imgChoix = null;                        // formulaire : { blob, type, url } | 'retirer' | null
+var _imgLot = [];                            // dépôt en lot
+var _imgReste = 0, _imgTour = 0;             // images encore en préparation, formulaire concerné
+
+function cleImage(chemin) { return 'https://goeland.local/' + chemin; }
+function cacheImages() { return window.caches ? caches.open(IMG_CACHE).catch(function() { return null; }) : Promise.resolve(null); }
+function lireImage(chemin) {
+  if (IMG_URLS[chemin]) return Promise.resolve(IMG_URLS[chemin]);
+  return cacheImages().then(function(c) {
+    return (c ? c.match(cleImage(chemin)) : Promise.resolve(null)).then(function(rep) {
+      if (rep) return rep.blob();
+      if (!sb) throw new Error('hors ligne');
+      return sb.storage.from(IMG_BAC).download(chemin).then(function(x) {
+        if (x.error || !x.data) throw x.error || new Error('image absente');
+        if (c) c.put(cleImage(chemin), new Response(x.data, { headers: { 'Content-Type': x.data.type } })).catch(function() {});
+        return x.data;
+      });
+    });
+  }).then(function(b) { IMG_INFOS[chemin] = nomFormat(b.type) + ' · ' + poids(b.size); return (IMG_URLS[chemin] = IMG_URLS[chemin] || URL.createObjectURL(b)); });
+}
+// Images retirées ou remplacées : la copie locale est effacée
+function elaguerImages(lignes) {
+  var garde = {}; lignes.forEach(function(p) { if (p.image_path) garde[cleImage(p.image_path)] = 1; });
+  cacheImages().then(function(c) {
+    return c && c.keys().then(function(k) { k.forEach(function(q) { if (!garde[q.url]) c.delete(q); }); });
+  }).catch(function() {});
+}
+function viderImages() {
+  Object.keys(IMG_URLS).forEach(function(k) { URL.revokeObjectURL(IMG_URLS[k]); });
+  IMG_URLS = {}; fermerImage();
+  if (window.caches) caches.delete(IMG_CACHE).catch(function() {});
+}
+
+// Affichage : blocImage dans le HTML, puis chargerImages une fois le HTML en place
+function blocImage(p) {
+  if (!p.image_path) return '';
+  return '<button class="img-proto" data-img="' + esc(p.image_path) + '" data-nom="' + esc(p.nom || p.titre) + '" onclick="ouvrirImage(this)" aria-label="Agrandir l’image du protocole"><span>Chargement de l’image…</span></button>';
+}
+function lienImage(p) {
+  if (!p.image_path) return '';
+  return '<button class="img-lien" data-img="' + esc(p.image_path) + '" data-nom="' + esc(p.nom || p.titre) + '" onclick="ouvrirImage(this)">Voir l’image</button>';
+}
+function chargerImages() {
+  document.querySelectorAll('.img-proto[data-img]:not([data-ok])').forEach(function(b) {
+    b.dataset.ok = '1';
+    lireImage(b.dataset.img).then(function(u) {
+      var i = new Image(); i.alt = 'Image du protocole ' + b.dataset.nom; i.src = u;
+      b.textContent = ''; b.appendChild(i);
+      i.onload = function() { var d = document.getElementById('f-image-info'); if (d && b.closest('#f-image')) d.textContent = b.dataset.img + ' · ' + IMG_INFOS[b.dataset.img] + (/svg/i.test(b.dataset.img) ? '' : ' · ' + i.naturalWidth + ' × ' + i.naturalHeight + ' pixels'); };
+    }).catch(function() { b.innerHTML = '<span>Image indisponible sans réseau. Elle s’affichera à la prochaine connexion.</span>'; delete b.dataset.ok; b.classList.add('ko'); });
+  });
+}
+function ouvrirImage(b) {
+  if (b.classList.contains('ko')) { b.classList.remove('ko'); chargerImages(); return; }
+  lireImage(b.dataset.img).then(function(u) {
+    var v = document.getElementById('img-vue'), i = v.querySelector('img');
+    i.src = u; i.alt = 'Image du protocole ' + b.dataset.nom; v.querySelector('.img-vue-t').textContent = b.dataset.nom;
+    v.classList.remove('zoom'); v.classList.add('open'); v.querySelector('button').focus();
+  }).catch(function() { alert('Image indisponible sans réseau.'); });
+}
+function fermerImage() { var v = document.getElementById('img-vue'); if (v) v.classList.remove('open', 'zoom'); }
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') fermerImage(); });
+
+// Allègement avant l'envoi : on baisse la qualité, puis la taille, jusqu'à passer sous IMG_CIBLE.
+// WebP, ou JPEG si le navigateur ne sait pas en produire. Le canevas retire aussi la position GPS des photos.
+var IMG_PALIERS = [[1600, 0.85], [1600, 0.75], [1600, 0.65], [1280, 0.72], [1280, 0.62], [1024, 0.65]];
+function allegerImage(f) {
+  if (f.type && IMG_ACCEPTE.split(',').indexOf(f.type) < 0) return Promise.reject(new Error('format non accepté. Utilisez JPEG, PNG, WebP ou SVG'));
+  if (f.type === 'image/svg+xml') {
+    return f.size > 500000 ? Promise.reject(new Error('dessin SVG trop lourd (500 Ko au plus)')) : Promise.resolve({ blob: f, type: f.type, dim: '' });
+  }
+  var url = URL.createObjectURL(f);
+  return new Promise(function(ok, ko) {
+    var i = new Image();
+    i.onload = function() { ok(i); };
+    i.onerror = function() { ko(new Error('format non lu par ce navigateur. Enregistrez l’image en JPEG ou en PNG')); };
+    i.src = url;
+  }).then(function(i) {
+    var max = Math.max(i.naturalWidth, i.naturalHeight), c = null, large = 0;
+    function essai(n) {
+      if (large !== IMG_PALIERS[n][0]) {
+        large = IMG_PALIERS[n][0]; c = document.createElement('canvas');
+        var k = Math.min(1, large / max);
+        c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height);
+      }
+      function sortir(type) { return new Promise(function(ok) { c.toBlob(ok, type, IMG_PALIERS[n][1]); }); }
+      return sortir('image/webp').then(function(b) { return b && b.type === 'image/webp' ? b : sortir('image/jpeg'); }).then(function(b) {
+        if (!b) throw new Error('image illisible');
+        var trop = b.size / IMG_CIBLE, fin = IMG_PALIERS.length - 1;
+        // Très au-dessus de la cible : on saute des paliers pour ne pas faire attendre
+        if (trop > 1 && n < fin) return essai(Math.min(fin, n + (trop > 2.5 ? 5 : trop > 1.6 ? 3 : 1)));
+        return { blob: b, type: b.type, dim: c.width + ' × ' + c.height };
+      });
+    }
+    return essai(0);
+  }).then(function(r) { URL.revokeObjectURL(url); return r; }, function(e) { URL.revokeObjectURL(url); throw e; });
+}
+function nomFormat(t) { return { 'image/webp': 'WebP', 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/svg+xml': 'SVG' }[t] || 'format inconnu'; }
+function poids(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' Ko' : (n / 1048576).toFixed(1).replace('.', ',') + ' Mo'; }
+
+function resumeImage(avant, r) { return nomFormat(r.type) + ' · ' + (r.dim ? r.dim + ' pixels · ' : '') + (r.blob.size === avant ? poids(avant) : poids(avant) + ' réduits à ' + poids(r.blob.size)); }
+// Nom automatique : repère, titre, date et heure. Exemple : P2.2_pont-de-croyance_20261222-171530.webp
+function nomImage(fiche, type) {
+  var d = new Date(), z = function(n) { return String(n).padStart(2, '0'); };
+  var titre = simplifier(fiche.nom).replace(/ /g, '-').slice(0, 50).replace(/-+$/, '') || 'protocole';
+  return String(fiche.code).replace(/[^A-Za-z0-9.-]/g, '-') + '_' + titre + '_' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) +
+    '.' + ({ 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg' }[type] || 'png');
+}
+
+// Dépôt : nouveau fichier, puis la fiche, puis effacement de l'ancien. Un échec laisse la fiche intacte.
+function deposerImage(id, img, ancien) {
+  var bac = sb.storage.from(IMG_BAC);
+  // Repère et titre relus en base : une fiche neuve vient de recevoir les siens
+  return sb.from('protocoles').select('code, nom').eq('id', id).maybeSingle().then(function(f) {
+    if (f.error || !f.data) return { error: f.error || { message: 'fiche introuvable' } };
+    return envoyerImage(id, img, ancien, bac, nomImage(f.data, img.type));
+  });
+}
+function envoyerImage(id, img, ancien, bac, chemin) {
+  return bac.upload(chemin, img.blob, { contentType: img.type, cacheControl: '31536000' }).then(function(x) {
+    if (x.error) return x;
+    return sb.from('protocoles').update({ image_path: chemin }).eq('id', id).then(function(y) {
+      return bac.remove(y.error ? [chemin] : ancien ? [ancien] : []).then(function() { return y; }, function() { return y; });
+    });
+  });
+}
+function retirerImage(id, ancien) {
+  return sb.from('protocoles').update({ image_path: null }).eq('id', id).then(function(y) {
+    if (y.error || !ancien) return y;
+    return sb.storage.from(IMG_BAC).remove([ancien]).then(function() { return y; }, function() { return y; });
+  });
+}
+
+// ── Formulaire d'une fiche ──
+function formulaireImage(p) {
+  if (!IMAGES_OK) return '<div class="sante-aide">Pour déposer une image, exécutez « goeland-lot11-images.sql » dans Supabase, puis rechargez les données.</div>';
+  return '<div class="frow"><div class="flabel">Image du protocole</div><div class="sante-aide">' + IMG_AIDE + '</div><div id="f-image"></div>' +
+    '<input type="file" id="f-image-f" accept="' + IMG_ACCEPTE + '" hidden onchange="choisirImage(this)"></div>';
+}
+function dessinerImage() {
+  var el = document.getElementById('f-image'); if (!el) return;
+  var p = modalCtx && modalCtx.id ? trouverProtocole(modalCtx.id) : null;
+  var a = _imgChoix === 'retirer' ? '' : _imgChoix ? '<div class="img-proto fixe"><img src="' + _imgChoix.url + '" alt="Nouvelle image"></div><div class="sante-aide">' + _imgChoix.info + '. Elle sera envoyée à l’enregistrement.</div>'
+    : p && p.image_path ? blocImage(p) + '<div class="sante-aide" id="f-image-info" style="overflow-wrap:anywhere"></div>' : '';
+  el.innerHTML = a + (_imgChoix === 'retirer' ? '<div class="sante-aide">L’image sera retirée à l’enregistrement.</div>' : '') +
+    '<div class="img-act"><button class="ss-btn prim" onclick="document.getElementById(\'f-image-f\').click()">' + (a ? 'Remplacer l’image' : 'Ajouter une image') + '</button>' +
+    (_imgChoix ? '<button class="ss-btn" onclick="annulerImage()">Annuler ce choix</button>' : p && p.image_path ? '<button class="ss-btn dang" onclick="_imgChoix=\'retirer\';dessinerImage()">Retirer</button>' : '') + '</div>';
+  chargerImages();
+}
+function annulerImage() { if (_imgChoix && _imgChoix.url) URL.revokeObjectURL(_imgChoix.url); _imgChoix = null; dessinerImage(); }
+function choisirImage(inp) {
+  var f = inp.files[0], tour = _imgTour; inp.value = ''; if (!f || _imgReste) return;
+  _imgReste = 1; document.getElementById('f-image').insertAdjacentHTML('beforeend', '<div class="sante-aide">Réduction de l’image…</div>');
+  allegerImage(f).then(function(r) {
+    if (tour !== _imgTour) return;
+    _imgReste = 0;
+    if (_imgChoix && _imgChoix.url) URL.revokeObjectURL(_imgChoix.url);
+    _imgChoix = { blob: r.blob, type: r.type, url: URL.createObjectURL(r.blob), info: resumeImage(f.size, r) };
+    dessinerImage();
+  }).catch(function(e) { if (tour !== _imgTour) return; _imgReste = 0; dessinerImage(); alert('Image refusée : ' + e.message + '.'); });
+}
+// Suite de l'enregistrement d'une fiche : l'image part une fois la fiche acceptée
+function suiteImage(res, existant) {
+  var c = _imgChoix, ancien = existant ? existant.image_path : '';
+  if (res.error || !c) return res;
+  return (c === 'retirer' ? retirerImage(res.data, ancien) : deposerImage(res.data, c, ancien)).then(function(x) {
+    if (!x.error) return res;
+    if (modalCtx && !modalCtx.id) modalCtx.id = res.data;   // fiche neuve déjà créée : ne pas la créer deux fois
+    return { error: { message: 'la fiche est enregistrée, mais pas son image (' + messageErreur(x.error) + ')' } };
+  });
+}
+
+// ── Dépôt en lot : chaque fichier est rapproché d'une fiche par son nom ──
+function simplifier(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function ficheDuFichier(nom) {
+  var base = nom.replace(/\.[^.]+$/, ''), m = base.match(/(?:^|[^a-z0-9])(P\d\.\d+|PNL-\d+)(?!\d)/i);
+  if (m) { var c = PROTOCOLES.filter(function(p) { return p.code.toUpperCase() === m[1].toUpperCase(); })[0]; if (c) return c.id; }
+  function mots(t) { return simplifier(t).split(' ').filter(function(x) { return x.length > 2 && ['les', 'des', 'une', 'avec', 'pour', 'entre', 'image', 'protocole', 'pnl'].indexOf(x) < 0; }).map(function(x) { return x.replace(/s$/, ''); }); }
+  var mf = mots(base), notes = PROTOCOLES.map(function(p) {
+    var mp = mots(p.nom), n = mp.filter(function(x) { return mf.indexOf(x) >= 0; }).length;
+    return { id: p.id, n: mp.length && mf.length ? 2 * n / (mp.length + mf.length) : 0 };
+  }).sort(function(a, b) { return b.n - a.n; });
+  return notes[0] && notes[0].n >= 0.6 && (!notes[1] || notes[0].n - notes[1].n > 0.05) ? notes[0].id : '';
+}
+function ouvrirLotImages() {
+  _imgLot = [];
+  openModal('y', 'Bibliothèque', 'Déposer des images',
+    '<div class="sante-aide">Choisissez plusieurs images à la fois. Nommez-les par le repère (P2.1) ou par le titre du protocole : la fiche est trouvée toute seule, et vous vérifiez avant d’enregistrer. Une fiche qui a déjà une image la voit remplacée.</div><div class="sante-aide" style="margin-top:8px">' + IMG_AIDE + '</div>' +
+    '<button class="ss-btn prim" style="width:100%;padding:12px;margin:12px 0" onclick="document.getElementById(\'lot-f\').click()">Choisir les images</button>' +
+    '<input type="file" id="lot-f" accept="' + IMG_ACCEPTE + '" multiple hidden onchange="ajouterLot(this)"><div id="lot-liste"></div>', { type: 'im' });
+}
+function ajouterLot(inp) {
+  var fs = Array.from(inp.files), tour = _imgTour; inp.value = '';
+  var suite = Promise.resolve();
+  _imgReste += fs.length; dessinerLot();
+  fs.forEach(function(f) {   // une par une : 67 photos à la fois satureraient un téléphone
+    suite = suite.then(function() { if (tour !== _imgTour) throw new Error('fermé'); return allegerImage(f); }).then(function(r) {
+      if (tour !== _imgTour) return;
+      _imgLot.push({ nom: f.name, avant: f.size, blob: r.blob, type: r.type, dim: r.dim, url: URL.createObjectURL(r.blob), id: ficheDuFichier(f.name) });
+    }, function(e) { if (tour === _imgTour) _imgLot.push({ nom: f.name, erreur: e.message }); }).then(function() { if (tour === _imgTour) { _imgReste--; dessinerLot(); } });
+  });
+}
+function dessinerLot() {
+  var el = document.getElementById('lot-liste'); if (!el) return;
+  var prets = _imgLot.filter(function(x) { return x.id; }).length;
+  el.innerHTML = '<div class="s-count">' + _imgLot.length + ' image' + (_imgLot.length > 1 ? 's' : '') + ' · ' + prets + ' reliée' + (prets > 1 ? 's' : '') + ' à une fiche' + (_imgReste ? ' · ' + _imgReste + ' en préparation…' : '') + '</div>' +
+    _imgLot.map(function(x, i) {
+      if (x.erreur) return '<div class="lot-l"><div class="lot-m"><strong>' + esc(x.nom) + '</strong><div class="sante-aide">Refusée : ' + esc(x.erreur) + '.</div></div></div>';
+      return '<div class="lot-l' + (x.id ? '' : ' vide') + '"><img src="' + x.url + '" alt=""><div class="lot-m"><strong>' + esc(x.nom) + '</strong><div class="sante-aide">' + resumeImage(x.avant, x) + '</div>' +
+        '<select class="fselect" data-i="' + i + '" onchange="_imgLot[this.dataset.i].id=this.value;dessinerLot()" aria-label="Fiche pour ' + esc(x.nom) + '"><option value="">Ne pas déposer</option>' +
+        PROTOCOLES.map(function(p) { return '<option value="' + p.id + '"' + (p.id === x.id ? ' selected' : '') + '>' + esc(p.code + ' · ' + p.nom) + (p.image_path ? ' (remplacer)' : '') + '</option>'; }).join('') + '</select></div></div>';
+    }).join('');
+}
+function enregistrerLot(btn) {
+  if (_imgReste) { alert('Encore ' + _imgReste + ' image(s) en préparation. Patientez quelques secondes.'); return; }
+  var l = _imgLot.filter(function(x) { return x.id; }), vus = {}, double = '';
+  if (!l.length) { alert('Aucune image n’est reliée à une fiche.'); return; }
+  l.forEach(function(x) { if (vus[x.id]) double = trouverProtocole(x.id).nom; vus[x.id] = 1; });
+  if (double) { alert('Deux images visent la même fiche : ' + double + '. Gardez-en une seule.'); return; }
+  var faits = 0, suite = Promise.resolve(null);
+  l.forEach(function(x) {
+    suite = suite.then(function(err) {
+      if (err) return err;
+      btn.textContent = 'Envoi ' + (faits + 1) + ' sur ' + l.length + '…';
+      return Promise.resolve(deposerImage(x.id, x, trouverProtocole(x.id).image_path)).then(function(y) {
+        if (y.error) return y;
+        faits++; x.id = ''; return null;
+      });
+    });
+  });
+  executerEcriture(suite.then(function(err) {
+    if (!err) return {};
+    dessinerLot();
+    return { error: { message: faits + ' image(s) envoyée(s) sur ' + l.length + ', puis : ' + messageErreur(err.error) + '. Les images restantes sont toujours dans la liste' } };
+  }), function() { closeModal(); }, btn);
+}
+
 // ── Lignes de la base → objets utilisés par l'affichage ──
 function appliquerDonnees(d) {
   FILTRES = {}; FILTRES_ORDER = []; VALEURS_PAR_ID = {};
@@ -2420,6 +2700,8 @@ function appliquerDonnees(d) {
   var vues = lireVues();
 
   BIBLIO = (d.protocoles || []).some(function(p) { return p.code; });
+  IMAGES_OK = (d.protocoles || []).some(function(p) { return 'image_path' in p; });
+  elaguerImages(d.protocoles || []);
   PROTOCOLES = (d.protocoles || []).slice().sort(byOrdre).map(function(r) {
     var ps = Array.isArray(r.protocole_sante) ? r.protocole_sante[0] : r.protocole_sante;
     var parGroupe = {};
@@ -2458,7 +2740,7 @@ function appliquerDonnees(d) {
       postulats: poIds.map(function(id) { return poParId[id].texte; }), _postulat_ids: poIds,
       briques: brIds.map(function(id) { return brParId[id].nom; }), _brique_ids: brIds,
       etapes: etapes, notes: nz(r.note_admin),
-      image_url: nz(r.image_url), video_url: nz(r.video_url), podcast_url: nz(r.podcast_url),
+      image_path: nz(r.image_path), image_url: nz(r.image_url), video_url: nz(r.video_url), podcast_url: nz(r.podcast_url),
       rang_favori_defaut: r.rang_favori_defaut || 0, favorite_rank: 0,
       publie: r.publie !== false, views: vues[r.id] || 0
     };
@@ -2752,7 +3034,7 @@ function ouvrirSession(user) {
 function reinitialiserSession() {
   COFFRE = null; SEANCE = null; CLIENT_OUVERT = null; EPURE_C = null; epReinit(); ENNEADE_C = null; enReinit();
   USER = null; IS_ADMIN = false; HAS_SANTE = false; PROFIL_COACH = null; SANTE = null; COMPTES = null; DERNIERES_DONNEES = null; DONNEES_PRETES = false; HORS_LIGNE = false;
-  PROTOCOLES = []; BIBLIO = false; POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
+  PROTOCOLES = []; BIBLIO = false; IMAGES_OK = false; viderImages(); POSTULATS = []; BRIQUES = []; FILTRES = {}; FILTRES_ORDER = [];
   MES_NOTES = []; MES_FAVORIS = [];
   if (selectedId) closeDetail();
   closeModal();
@@ -3247,7 +3529,7 @@ function nomEtape(p) { return p.etape == null ? 'À classer dans le SCORE' : 'É
 function ficheSante(p) {
   var s = p.sante || {};
   return {
-    id: p.code, uuid: p.id, titre: p.nom, actif: p.publie, etape: s.etape == null ? null : s.etape, ordre: s.ordre || 0,
+    id: p.code, uuid: p.id, image_path: p.image_path, titre: p.nom, actif: p.publie, etape: s.etape == null ? null : s.etape, ordre: s.ordre || 0,
     choisir_quand: nz(s.choisir_quand), apporte: nz(s.apporte), indication: nz(s.indication), source: nz(s.source),
     precautions: [p.vigilance, s.precautions].filter(Boolean).join('\n'), exemple: nz(s.exemple), voir_aussi: s.voir_aussi || [],
     description: p.description === s.apporte ? '' : p.description, principe: p.principe, utilite: p.utilite,
@@ -3458,7 +3740,7 @@ function renderProtoSante() {
   var voisines = p.voir_aussi.filter(function(c) { return SANTE.parId[c]; });
   if (PS.mode === 'fiche') {
     body.innerHTML =
-      carte('Le choisir quand', p.choisir_quand, 'b') + carte('Ce qu’il apporte', p.apporte, 'y') +
+      blocImage(p) + carte('Le choisir quand', p.choisir_quand, 'b') + carte('Ce qu’il apporte', p.apporte, 'y') +
       carte('Indication', capitaliser(p.indication)) + carte('Précautions', capitaliser(p.precautions), 'r') +
       carte('Description', p.description) + carte('Principe', p.principe) + carte('Utilité', p.utilite) + carte('Exemple santé', p.exemple, 'y') +
       '<div class="et-card"><div class="et-header"><div class="et-titre">Déroulé en ' + p.steps.length + ' étapes</div></div>' +
@@ -3467,7 +3749,7 @@ function renderProtoSante() {
       (voisines.length ? '<div class="dc"><div class="dc-head"><div class="dc-accent b"></div><div class="dc-title">Voir aussi</div></div><div class="dc-body sp-voir">' +
         voisines.map(function(c) { return '<button class="ss-btn" data-id="' + esc(c) + '" onclick="ouvrirProtoSante(this.dataset.id, PS.depuis)">' + esc(c) + ' · ' + esc(SANTE.parId[c].titre) + '</button>'; }).join('') + '</div></div>' : '') +
       carte('Source', p.source);
-    body.scrollTop = 0;
+    body.scrollTop = 0; chargerImages();
     return;
   }
   // Mode joué : un écran par étape du protocole
@@ -3482,7 +3764,7 @@ function renderProtoSante() {
       '<div class="swipe-step-num">' + (i + 1) + ' <span class="swipe-step-tot">sur ' + tot + '</span></div>' +
       '<div class="seg-bar">' + seg + '</div>' +
       (i === 0 && p.precautions ? '<div class="sc-note" style="margin:0 20px 14px;white-space:pre-line">Précautions : ' + esc(p.precautions) + '</div>' : '') +
-      blocEtapeSante(s, true) +
+      (i === 0 ? blocImage(p) : '') + blocEtapeSante(s, true) + (i === 0 ? '' : lienImage(p)) +
       '<div class="nr-box"><textarea data-pid="' + esc(p.id) + '" data-o="' + s.ordre + '" oninput="saisirNoteRapide(this)" maxlength="1000" placeholder="Note rapide sur cette étape">' + esc(noteRapide(p.id, s.ordre)) + '</textarea>' +
         '<div class="nr-aide">Reste sur cet appareil. Pas de nom de client.</div></div>' +
       (fin ? '<button class="sp-retour" onclick="fermerProtoSante()">Protocole terminé · ' + retour + '</button>' : '') +
@@ -3493,7 +3775,7 @@ function renderProtoSante() {
              : '<button class="swipe-next" onclick="etapeProtoSante(1)" aria-label="Étape suivante">→</button>') +
       '</div>' +
     '</div></div>';
-  body.scrollTop = 0;
+  body.scrollTop = 0; chargerImages();
 }
 function etapeProtoSante(d) {
   var p = SANTE && SANTE.parId[PS.id]; if (!p) return;
@@ -3735,7 +4017,7 @@ function enregistrerAdmBloc(btn) {
     function() { closeModal(); }, btn);
 }
 
-var ENREGISTREURS_SANTE = { ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
+var ENREGISTREURS_SANTE = { im: enregistrerLot, ss: enregistrerAdmScore, so: enregistrerAdmOrient, st: enregistrerAdmModele, sb: enregistrerAdmBloc };
 
 
 // ═══════════════════════════════════════
@@ -6386,7 +6668,7 @@ function renderDetail(garderPosition) {
         '</div>' +
         '<div style="padding:10px 16px 14px;font-size:13px;line-height:1.7;color:var(--black);font-weight:300">' + p.vigilance + '</div>';
     }
-    overviewContent += blocNotesFiche(p);
+    overviewContent += blocImage(p) + blocNotesFiche(p);
     slides.push({type:'overview', content: overviewContent});
 
     // One slide per step
@@ -6447,7 +6729,7 @@ function renderDetail(garderPosition) {
           : '';
         inner += '<div class="swipe-section s-question"><div class="swipe-sec-lbl question">Question</div><div class="swipe-sec-txt q-txt">❝ ' + question + '</div></div>' + qvarHtml;
       }
-      inner += blocNote(p.id, e && e._id);
+      inner += lienImage(p) + blocNote(p.id, e && e._id);
       var isLast = si === totalSlides - 1;
       return '<div class="swipe-slide" data-si="' + si + '">' +
         inner +
@@ -6465,12 +6747,14 @@ function renderDetail(garderPosition) {
     document.getElementById('dsh-body').innerHTML =
       '<div class="swipe-wrap" id="swipe-wrap">' + slidesHtml + '</div>';
     swipeGo(_pos ? _pos.slide : 0);
+    chargerImages();
     return; // Skip normal parts assembly
   }
 
   // ══ MODE RAPIDE ══════════════════════════════════════════════
   if (readMode === 'rapide') {
     if (tags) parts.push('<div class="dc-tags">' + tags + '</div>');
+    parts.push(blocImage(p));
     parts.push(blocNotesFiche(p));
     parts.push(dc('Description', p.description, 'k'));
     if (p.declencheurs && p.declencheurs.length) parts.push(dcBullets('Déclencheurs', p.declencheurs, 'k'));
@@ -6483,6 +6767,7 @@ function renderDetail(garderPosition) {
   // ══ MODE COMPLET : tout ════════════════════════════════════
   else {
     if (tags) parts.push('<div class="dc-tags">' + tags + '</div>');
+    parts.push(blocImage(p));
     parts.push(blocNotesFiche(p));
     parts.push(dc('Description', p.description, 'k'));
     parts.push(dc('Histoire', p.histoire, 'y'));
@@ -6510,13 +6795,14 @@ function renderDetail(garderPosition) {
     parts.push(dc('Notes & Recommandations', p.notes, 'k'));
     // Médias
     var mediaLinks = [];
-    if (p.image_url) mediaLinks.push('<a href="' + p.image_url + '" target="_blank" class="dc-media-link"><div class="dc-mdot draw">🖼</div>Dessin / Schéma</a>');
+    if (p.image_url && !p.image_path) mediaLinks.push('<a href="' + p.image_url + '" target="_blank" class="dc-media-link"><div class="dc-mdot draw">🖼</div>Dessin / Schéma</a>');
     if (p.video_url) mediaLinks.push('<a href="' + p.video_url + '" target="_blank" class="dc-media-link"><div class="dc-mdot vid">▶</div>Ressource vidéo</a>');
     if (p.podcast_url) mediaLinks.push('<a href="' + p.podcast_url + '" target="_blank" class="dc-media-link"><div class="dc-mdot pod">◎</div>Podcast</a>');
     if (mediaLinks.length) parts.push('<div class="dc"><div class="dc-head"><div class="dc-accent y"></div><div class="dc-title">Médias</div></div>' + mediaLinks.join('') + '</div>');
   }
 
   document.getElementById('dsh-body').innerHTML = parts.filter(Boolean).join('');
+  chargerImages();
   if (_pos) document.getElementById('dsh-body').scrollTop = _pos.scroll;
 }
 
@@ -6624,7 +6910,7 @@ function renderGP() {
       '<div class="gli-dot ' + c + '"></div>' +
       '<div class="gli-main">' +
         '<div class="gli-nom">' + p.nom + '</div>' +
-        '<div class="gli-sub">' + [p.code, niv, nb ? nb + ' étapes' : '', usageFiche(p)].filter(Boolean).join(' · ') + '</div>' +
+        '<div class="gli-sub">' + [p.code, niv, nb ? nb + ' étapes' : '', usageFiche(p), p.image_path ? 'image' : ''].filter(Boolean).join(' · ') + '</div>' +
       '</div>' +
       '<div class="gli-meta">' + brouillon + '<span class="gstatus ' + s + '">' + s + '</span></div>' +
       '<div class="gli-chevron">›</div>' +
@@ -6632,6 +6918,7 @@ function renderGP() {
   }).join('');
   document.getElementById('gcontent').innerHTML =
     '<div class="gtoolbar"><div class="gsearch"><span style="color:var(--text-3);font-size:12px">🔍</span><input type="text" placeholder="Rechercher..." oninput="filterGList(this.value)" autocomplete="off"></div>' +
+    (IMAGES_OK ? '<button class="btn-gexport" onclick="ouvrirLotImages()" title="Déposer plusieurs images"><span class="exp-icon">🖼</span><span class="exp-label">Images</span></button>' : '') +
     '<button class="btn-gexport" id="btn-gexport-p" onclick="openExportSelect()" title="Exporter des protocoles en .rtf"><span class="exp-icon">⤓</span><span class="exp-label">Word</span></button>' +
     '<button class="btn-add" onclick="openMdlP(null)">+ Nouveau</button></div>' +
     (BIBLIO ? '' : '<div class="load-st">Pour réunir les protocoles PNL et santé, exécutez « goeland-lot10-bibliotheque.sql » dans Supabase, puis rechargez les données.</div>') +
@@ -6817,6 +7104,9 @@ function openModal(color, sub, name, body, ctx) {
 }
 function closeModal() {
   document.getElementById('modal').classList.remove('open');
+  if (_imgChoix && _imgChoix.url) URL.revokeObjectURL(_imgChoix.url);
+  _imgLot.forEach(function(x) { if (x.url) URL.revokeObjectURL(x.url); });
+  _imgChoix = null; _imgLot = []; _imgReste = 0; _imgTour++;
   modalCtx = null; _etapes = []; _declencheurs = [];
 }
 
@@ -7003,7 +7293,10 @@ function supprimerProtocole(id) {
   var o = SANTE ? SANTE.orientation.filter(function(x) { return (x.protocol_ids || []).indexOf(p.code) >= 0; }).length : 0;
   if (!confirm('Supprimer définitivement « ' + p.nom + ' », ses étapes et les notes posées dessus ? La fiche disparaît de tous les outils' +
     (o ? ' et de ' + o + ' situation' + (o > 1 ? 's' : '') + ' de l’orientation santé' : '') + '. Pour la retirer sans la perdre, décochez plutôt « Visible par les utilisateurs ».')) return;
-  executerEcriture(sb.from('protocoles').delete().eq('id', id), function() { closeModal(); });
+  executerEcriture(sb.from('protocoles').delete().eq('id', id).then(function(x) {
+    if (x.error || !p.image_path) return x;
+    return sb.storage.from(IMG_BAC).remove([p.image_path]).then(function() { return x; }, function() { return x; });
+  }), function() { closeModal(); });
 }
 
 function openMdlP(id) {
@@ -7096,7 +7389,8 @@ function openMdlP(id) {
     fld('Note visible par tous les utilisateurs', 'f-notes', p ? p.notes : '', 'textarea') +
 
     fsep('Médias', 'y') +
-    fld('URL Image / Dessin', 'f-img', p ? p.image_url : '') +
+    formulaireImage(p) +
+    fld('Lien vers une image externe (affiché s’il n’y a pas d’image ci-dessus)', 'f-img', p ? p.image_url : '') +
     fld('URL Vidéo', 'f-vid', p ? p.video_url : '') +
     fld('URL Podcast', 'f-pod', p ? (p.podcast_url || '') : '') +
     (p ? '<button class="btn-danger" data-id="' + p.id + '" onclick="supprimerProtocole(this.dataset.id)">Supprimer ce protocole</button>' : '');
@@ -7105,6 +7399,7 @@ function openMdlP(id) {
   setTimeout(function(){
     populateEtapes(p ? p.etapes : []);
     initDynList(p ? (p.declencheurs || []) : []);
+    dessinerImage();
   }, 0);
 }
 
@@ -7135,6 +7430,7 @@ function saveModal() {
   var btn = document.querySelector('#modal .btn-save');
 
   if (type === 'p') {
+    if (_imgReste) { alert('L’image est en cours de réduction. Patientez quelques secondes.'); return; }
     if (!fval('f-nom')) { alert('Le nom du protocole est obligatoire.'); return; }
     var criteres = [];
     FILTRES_ORDER.forEach(function(k) {
@@ -7192,7 +7488,7 @@ function saveModal() {
       };
       if (!payload.usage_pnl && !payload.usage_sante && !confirm('Cette fiche ne sera visible dans aucun outil. Enregistrer quand même ?')) return;
     }
-    op = sb.rpc('enregistrer_protocole', { p: payload }).abortSignal(T());
+    op = sb.rpc('enregistrer_protocole', { p: payload }).abortSignal(T()).then(function(x) { return suiteImage(x, existant); });
   }
 
   if (type === 'po') {
