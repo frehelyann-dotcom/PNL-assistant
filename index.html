@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="GOELAND">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=74">
-<link rel="manifest" href="manifest.webmanifest?v=74">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=74">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=77">
+<link rel="manifest" href="manifest.webmanifest?v=77">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=77">
 <meta name="theme-color" content="#F7F3EE">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -614,7 +614,7 @@ body {
 
 .dsh-nav {
   display:flex; align-items:stretch;
-  height: calc(var(--nav-h) + var(--safe-top));
+  min-height: calc(var(--nav-h) + var(--safe-top));
   padding-top: var(--safe-top);
   border-bottom: var(--border);
   background: var(--white);
@@ -640,8 +640,8 @@ body {
 }
 .dsh-nom {
   font-family:var(--font-ui);
-  font-size:14px; letter-spacing:0; line-height:1;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;font-weight:600}
+  font-size:14px; letter-spacing:0; line-height:1.2;
+  overflow-wrap:anywhere;font-weight:600}
 .dsh-meta {
   font-family:var(--font-ui); font-size:12px;
   color:var(--text-3); text-transform:none; letter-spacing:0;
@@ -829,7 +829,7 @@ body {
 .gli-dot{width:8px;height:8px;flex-shrink:0;background:var(--black);border-radius:1px;}
 .gli-dot.r{background:var(--red);}.gli-dot.b{background:var(--blue);}.gli-dot.y{background:var(--yellow);}
 .gli-main{flex:1;min-width:0;}
-.gli-nom{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gli-nom{font-weight:500;font-size:14px;line-height:1.35;overflow-wrap:anywhere;}
 .gli-sub{font-family:var(--font-ui);font-size:12px;color:var(--text-3);text-transform:none;letter-spacing:0;margin-top:2px;}
 .gli-meta{display:flex;gap:5px;flex-shrink:0;}
 .gstatus{display:inline-block;font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;padding:2px 7px;border:1.5px solid;}
@@ -886,7 +886,7 @@ body {
   font-family:var(--font-ui);font-size:14px;letter-spacing:0;
   min-width:0;font-weight:600}
 .modal-title .mt-name{
-  font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+  font-size:20px;line-height:1.25;overflow-wrap:anywhere;display:block;
 }
 .modal-title .mt-sub{
   font-family:var(--font-ui);font-size:12px;font-weight:500;
@@ -1523,7 +1523,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .cpt-aide { padding: 12px 14px; font-size: 13px; line-height: 1.55; color: var(--text-2); background: var(--white); border-bottom: 1px solid var(--line); }
 .cpt-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
 .cpt-main { flex: 1; min-width: 0; }
-.cpt-mail { font-size: 14px; font-weight: 500; color: var(--black); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cpt-mail { font-size: 14px; font-weight: 500; color: var(--black); overflow-wrap: anywhere; }
 .cpt-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .cpt-badge { font-size: 11px; font-weight: 500; border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--text-2); }
 .cpt-badge.admin { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue-txt); }
@@ -1621,8 +1621,8 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .adm-item:active { background: var(--surface-2); }
 .adm-id { font-size: 12px; font-weight: 600; color: var(--blue-txt); min-width: 38px; }
 .adm-main { flex: 1; min-width: 0; }
-.adm-t { font-size: 14px; font-weight: 500; color: var(--black); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.adm-s { font-size: 12px; color: var(--text-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-t { font-size: 14px; font-weight: 500; color: var(--black); overflow-wrap: anywhere; }
+.adm-s { font-size: 12px; color: var(--text-3); margin-top: 2px; overflow-wrap: anywhere; }
 .adm-grp { padding: 14px 14px 6px; font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--paper); }
 .se-row { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; background: var(--paper); }
 .se-row.t-action { border-left-color: var(--blue); }
@@ -2015,7 +2015,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 .en-pass svg { color: var(--text-3); flex-shrink: 0; }
 .en-pass-base { width: 38px; height: 38px; line-height: 38px; text-align: center; flex-shrink: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); font-size: 17px; font-weight: 600; }
 .en-pass-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.en-pass-c { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-pass-c { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .en-pass-s { font-size: 12px; color: var(--text-3); }
 .en-det-bloc + .en-det-bloc { margin-top: 14px; }
 .en-det-t { font-size: 13px; font-weight: 600; color: var(--blue-txt); margin-bottom: 4px; }
@@ -2029,6 +2029,19 @@ button, input, select, textarea { font-family: var(--font-ui); }
   .en-barre { grid-template-columns: 70px 1fr 52px 1.4fr; }
   .en-det { flex-direction: row; justify-content: space-between; gap: 16px; } .en-det-r { flex-shrink: 0; max-width: 45%; text-align: right; }
 }
+
+/* ═══════════════ v78 : toutes les zones de texte reviennent à la ligne et grandissent avec leur contenu ═══════════════ */
+textarea { white-space: pre-wrap; overflow-wrap: anywhere; field-sizing: content; resize: none !important; min-width: 0; line-height: 1.4; box-sizing: border-box; }
+textarea.zl, .sf textarea.zl { display: block; width: 100%; min-height: 0; overflow: hidden; }
+textarea.tpl-area { field-sizing: fixed; resize: vertical !important; }
+.frow.two > * { min-width: 0; }
+.sf-anc { align-items: start; }
+@media (max-width: 560px) { .sf-anc { grid-template-columns: 1fr; } }
+.dsh-title { padding-top: 6px; padding-bottom: 6px; }
+.dq-add { align-items: flex-start; }
+.dq-add textarea { flex: 1; border: 1px dashed var(--line-2); border-radius: 10px; background: var(--paper); color: var(--black); font-size: 14px; padding: 8px 10px; outline: none; }
+.dq-ref { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); }
+.dq-ref-b { display: flex; justify-content: flex-end; gap: 6px; }
 </style>
 
 </head>
@@ -2044,7 +2057,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
     </button>
     <div class="tnav-logo-wrap" onclick="openAbout()" role="button" style="cursor:pointer">
       <div class="tnav-logo">GOELAND<span class="m-marque" aria-hidden="true"><span class="m-rond"></span><span class="m-tri"></span><span class="m-carre"></span></span></div>
-      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v76 ⓘ</div>
+      <div class="tnav-subtitle"><span id="tnav-outil">Vos outils</span> · v80 ⓘ</div>
     </div>
     <div class="tnav-actions">
       <button class="tnav-btn" id="nav-search-toggle" onclick="toggleSearch()" style="display:none">🔍</button>
@@ -2186,7 +2199,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 <!-- ECRAN DE CONNEXION (v54) -->
 <div class="pin-overlay" id="login-overlay">
   <div class="pin-box" id="login-box">
-    <img class="login-ico" src="icon-192.png?v=74" alt="" width="72" height="72">
+    <img class="login-ico" src="icon-192.png?v=77" alt="" width="72" height="72">
     <div class="pin-title">GOELAND</div>
     <div class="pin-sub">Connexion</div>
     <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -2318,7 +2331,7 @@ button, input, select, textarea { font-family: var(--font-ui); }
 // réseau est faible. La clé ci-dessous est publique par conception : les
 // droits sont appliqués par la base (Row Level Security).
 // ═══════════════════════════════════════
-var APP_VERSION = 'v76';
+var APP_VERSION = 'v80';
 var SB_URL = 'https://tavilnkwkgovcwxrnzfq.supabase.co';
 var SB_KEY = 'sb_publishable_FRipvkrteuUpNGWSS_fE3g_dBAGfaUF';
 var sb = (window.supabase && window.supabase.createClient)
@@ -2442,7 +2455,9 @@ function appliquerDonnees(d) {
   MES_FAVORIS = (d.favoris || []).slice();
   IS_ADMIN = d.role === 'admin';
   HAS_SANTE = d.sante === true;
-  if (d.catalogue) CATALOGUE_OUTILS = d.catalogue.filter(function(o) { return o.actif !== false; }).sort(function(a, b) { return (a.ordre || 0) - (b.ordre || 0); });
+  if (d.catalogue) CATALOGUE_OUTILS = d.catalogue.filter(function(o) { return o.actif !== false; }).map(function(o) {
+    return o.code === 'kronos' && o.nom === 'Kronos' ? Object.assign({}, o, { nom: 'Point Repère' }) : o;  // v79 : nouveau nom, code technique inchangé
+  }).sort(function(a, b) { return (a.ordre || 0) - (b.ordre || 0); });
   // Sans le lot 6 : PNL pour tous, santé selon l'autorisation (fonctionnement v69)
   OUTILS = d.outils ? d.outils.slice() : ['pnl'].concat(HAS_SANTE ? ['sante'] : []);
   if (IS_ADMIN) OUTILS = CATALOGUE_OUTILS.map(function(o) { return o.code; });
@@ -3922,7 +3937,7 @@ function choisir(b) {
 function champTexte(k, lib, aide, long) {
   return '<div class="sf"><label class="sf-l" for="f-' + k + '">' + esc(lib) + '</label>' +
     (long ? '<textarea id="f-' + k + '" data-k="' + k + '" oninput="saisir(this)" placeholder="' + esc(aide || '') + '">' + esc(val(k)) + '</textarea>'
-          : '<input type="text" id="f-' + k + '" data-k="' + k + '" oninput="saisir(this)" value="' + esc(val(k)) + '" placeholder="' + esc(aide || '') + '">') + '</div>';
+          : '<textarea class="zl" rows="1" id="f-' + k + '" data-k="' + k + '" oninput="saisir(this)" placeholder="' + esc(aide || '') + '">' + esc(val(k)) + '</textarea>') + '</div>';
 }
 function champEchelle(k, lib, max) {
   var b = '';
@@ -3939,7 +3954,7 @@ function champSaisie(k, f) {
   }
   if (t === 'ancrage') {
     return '<div class="sf"><div class="sf-l">' + esc(f.libelle) + '</div><div class="sf-anc">' + ['mot', 'image', 'geste'].map(function(a) {
-      return '<input type="text" data-k="' + k + '.' + a + '" oninput="saisir(this)" value="' + esc(val(k + '.' + a)) + '" placeholder="' + capitaliser(a) + '" aria-label="' + esc(f.libelle) + ' : ' + a + '">';
+      return '<textarea class="zl" rows="1" data-k="' + k + '.' + a + '" oninput="saisir(this)" placeholder="' + capitaliser(a) + '" aria-label="' + esc(f.libelle) + ' : ' + a + '">' + esc(val(k + '.' + a)) + '</textarea>';
     }).join('') + '</div></div>';
   }
   if (t === 'date') return '<div class="sf"><label class="sf-l" for="f-' + k + '">' + esc(f.libelle) + '</label><input type="date" id="f-' + k + '" data-k="' + k + '" onchange="saisir(this)" value="' + esc(val(k)) + '"></div>';
@@ -4036,7 +4051,7 @@ function questionDebrief(x) {
     '<textarea id="f-' + x.k + '" data-k="' + x.k + '" oninput="saisir(this)">' + esc(val(x.k)) + '</textarea></div>';
 }
 function ajoutQuestion(cote) {
-  return '<div class="dq-add"><input type="text" id="dq-' + cote + '" placeholder="Ajouter une question pour cette séance…" maxlength="300" onkeydown="if(event.key===\'Enter\') ajouterQuestion(\'' + cote + '\')">' +
+  return '<div class="dq-add"><textarea class="zl" rows="1" id="dq-' + cote + '" placeholder="Ajouter une question pour cette séance…" maxlength="300" onkeydown="if(event.key===\'Enter\') { event.preventDefault(); ajouterQuestion(\'' + cote + '\'); }"></textarea>' +
     '<button class="ss-btn" onclick="ajouterQuestion(\'' + cote + '\')">Ajouter</button></div>';
 }
 function blocDebrief() {
@@ -4069,8 +4084,22 @@ function reformulerQuestion(k) {
   var cote = k.slice(4, 6), x = null;
   questionsDebrief(cote).forEach(function(y) { if (y.k === k) x = y; });
   if (!x) return;
-  var n = prompt('Formulation pour cette séance (laisser vide pour revenir au texte d’origine) :', x.q);
-  if (n === null) return;
+  var zone = document.getElementById('f-' + k), bloc = zone && zone.closest('.sf');
+  if (!bloc) return;
+  var deja = bloc.querySelector('.dq-ref');
+  if (deja) { deja.remove(); return; }
+  var d = document.createElement('div'); d.className = 'dq-ref';
+  d.innerHTML = '<div class="sante-aide">Formulation pour cette séance. Laissez vide pour revenir au texte d’origine.</div>' +
+    '<textarea class="zl" rows="1" aria-label="Formulation de la question">' + esc(x.q) + '</textarea>' +
+    '<div class="dq-ref-b"><button class="ss-btn">Annuler</button><button class="ss-btn prim">Valider</button></div>';
+  var t = d.querySelector('textarea'), bt = d.querySelectorAll('button');
+  bt[0].onclick = function() { d.remove(); };
+  bt[1].onclick = function() { appliquerReformulation(k, cote, x, t.value); };
+  bloc.insertBefore(d, zone);
+  t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+}
+function appliquerReformulation(k, cote, x, n) {
+  if (!SEANCE) return;
   SEANCE.lib = SEANCE.lib || {};
   if (n.trim() && !x.ajout) SEANCE.lib[k] = n.trim();
   else if (n.trim()) SEANCE.ajouts[cote].forEach(function(a) { if (a.k === k) a.q = n.trim(); });
@@ -4577,7 +4606,9 @@ function renderContrat() {
   b.scrollTop = 0;
   if (CT.etape === 'prep') {
     var v = CT.vals;
-    function ch(k, l, t) { return '<div class="frow"><label class="flabel" for="ct-' + k + '">' + l + '</label><input class="finput" id="ct-' + k + '" ' + (t ? 'type="' + t + '" ' : '') + 'value="' + esc(v[k]) + '" oninput="CT.vals[\'' + k + '\']=this.value" autocomplete="off"></div>'; }
+    function ch(k, l, t) { return '<div class="frow"><label class="flabel" for="ct-' + k + '">' + l + '</label>' + (t
+      ? '<input class="finput" id="ct-' + k + '" type="' + t + '" value="' + esc(v[k]) + '" oninput="CT.vals[\'' + k + '\']=this.value" autocomplete="off">'
+      : '<textarea class="finput zl" rows="1" id="ct-' + k + '" oninput="CT.vals[\'' + k + '\']=this.value" autocomplete="off">' + esc(v[k]) + '</textarea>') + '</div>'; }
     var pro = clientPro();
     b.innerHTML = '<div class="ct-info">Le nom et l’adresse mail du client servent uniquement à ce contrat. Ils sont effacés de l’appli dès l’envoi. Le dossier ' + esc(CT.code) + ' n’en garde aucune trace.</div>' +
       '<div class="frow"><label class="flabel" for="ct-type">Le client est</label><select class="fselect" id="ct-type" onchange="choisirTypeClient(this.value)">' +
@@ -4907,8 +4938,8 @@ var currentView = 'accueil';
 // VIEW
 // ═══════════════════════════════════════
 function _rawSwitchView(v) {
-  // v76 : Kronos est une page à part (kronos.html, même dépôt), qui reprend la session GOELAND
-  if (v === 'kronos') { location.href = 'kronos.html'; return; }
+  // v76 : Point Repère est une page à part (point-repere.html, même dépôt), qui reprend la session GOELAND
+  if (v === 'kronos') { location.href = 'point-repere.html'; return; }
   currentView = v;
   document.querySelectorAll('.view').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('view-' + v).classList.add('active');
@@ -4946,7 +4977,7 @@ function vueAutorisee(v) {
 function aOutil(code) { return IS_ADMIN || OUTILS.indexOf(code) >= 0; }
 function premiereVue() {
   var f = fichesAccueil();
-  // v76 : un compte qui n'a que Kronos reste sur l'accueil, pour que « Retour à GOELAND » ait un sens
+  // v76 : un compte qui n'a que Point Repère reste sur l'accueil, pour que « Retour à GOELAND » ait un sens
   return f.length === 1 && f[0].vue !== 'kronos' ? f[0].vue : 'accueil';
 }
 
@@ -6752,7 +6783,7 @@ function renderGF() {
           '</div>' +
           '<div style="flex:1;padding:8px 12px;min-width:0">' +
             '<div style="font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--black)">' + v.code + '</div>' +
-            '<div style="font-size:11px;color:var(--text-3);margin-top:1px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + v.label + '</div>' +
+            '<div style="font-size:11px;color:var(--text-3);margin-top:1px;font-weight:300;overflow-wrap:anywhere">' + v.label + '</div>' +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:5px;padding:0 8px;flex-shrink:0">' +
             '<button class="btn-act" style="font-size:11px;padding:3px 7px" onclick="openMdlValeur(\'' + key + '\',\'' + v.id + '\')">Éditer</button>' +
@@ -6870,7 +6901,7 @@ function renderDynList() {
   var wrap = document.getElementById('dynlist-wrap'); if (!wrap) return;
   wrap.innerHTML = _declencheurs.map(function(val, i) {
     return '<div class="dynlist-item">' +
-      '<input class="finput" placeholder="Déclencheur…" value="' + val.replace(/"/g,'&quot;') + '" oninput="_declencheurs[' + i + ']=this.value" style="font-size:14px;padding:8px 10px">' +
+      '<textarea class="finput zl" rows="1" placeholder="Déclencheur…" oninput="_declencheurs[' + i + ']=this.value" style="font-size:14px;padding:8px 10px">' + zTxt(val) + '</textarea>' +
       '<button class="btn-dynrm" onclick="removeDynLine(' + i + ')">✕</button>' +
     '</div>';
   }).join('');
@@ -6883,6 +6914,8 @@ function getDynValues() {
   return _declencheurs.map(function(s){ return s.trim(); }).filter(Boolean);
 }
 
+function zTxt(v) { return String(v || '').replace(/</g, '&lt;'); }
+
 function fld(label, id, val, type, opts) {
   type = type || 'input'; opts = opts || [];
   var v = String(val || '').replace(/"/g, '&quot;');
@@ -6892,7 +6925,7 @@ function fld(label, id, val, type, opts) {
     var options = opts.map(function(o){ return '<option value="' + o + '"' + (o === (val||'') ? ' selected' : '') + '>' + (o||'—') + '</option>'; }).join('');
     return '<div class="frow">' + lbl + '<select class="fselect" id="' + id + '">' + options + '</select></div>';
   }
-  return '<div class="frow">' + lbl + '<input class="finput" id="' + id + '" value="' + v + '"></div>';
+  return '<div class="frow">' + lbl + '<textarea class="finput zl" rows="1" id="' + id + '">' + v.replace(/</g, '&lt;') + '</textarea></div>';
 }
 function fld2(a, b) { return '<div class="frow two">' + a + b + '</div>'; }
 function fsep(t, c) { return '<div class="fsep fsep-' + (c || 'r') + '">' + t + '</div>'; }
@@ -6921,9 +6954,9 @@ function renderEtapesWrap() {
   function variantLines(variants, field, i, color) {
     var lines = variants.map(function(v, vi) {
       return '<div style="display:flex;gap:4px;align-items:center">' +
-        '<input class="finput" placeholder="Variante de déblocage..." value="' + v.replace(/"/g,'&quot;') + '"' +
+        '<textarea class="finput zl" rows="1" placeholder="Variante de déblocage..."' +
           ' oninput="_etapes[' + i + '].' + field + '[' + vi + ']=this.value"' +
-          ' style="flex:1;font-size:12px;font-style:italic;border-color:color-mix(in srgb, ' + color + ' 30%, transparent)">' +
+          ' style="flex:1;font-size:12px;font-style:italic;border-color:color-mix(in srgb, ' + color + ' 30%, transparent)">' + zTxt(v) + '</textarea>' +
         '<button onclick="removeVariant(' + i + ',\'' + field + '\',' + vi + ')" style="border:1px solid var(--line-2);background:var(--white);width:24px;height:32px;cursor:pointer;font-size:11px;color:var(--text-3);flex-shrink:0">✕</button>' +
       '</div>';
     }).join('');
@@ -6943,17 +6976,17 @@ function renderEtapesWrap() {
       // Titre
       '<div style="display:flex;flex-direction:column;gap:3px">' +
         '<div style="font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-3)">Titre</div>' +
-        '<input class="finput" placeholder="Titre de l\'étape (facultatif)" value="' + (e.titre||'').replace(/"/g,'&quot;') + '" oninput="_etapes[' + i + '].titre=this.value">' +
+        '<textarea class="finput zl" rows="1" placeholder="Titre de l\'étape (facultatif)" oninput="_etapes[' + i + '].titre=this.value">' + zTxt(e.titre) + '</textarea>' +
       '</div>' +
       // Action
       '<div style="display:flex;flex-direction:column;gap:3px">' +
         '<div style="font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-3)">Action</div>' +
-        '<input class="finput" placeholder="Ce que le coach fait..." value="' + (e.content||'').replace(/"/g,'&quot;') + '" oninput="_etapes[' + i + '].content=this.value">' +
+        '<textarea class="finput zl" rows="1" placeholder="Ce que le coach fait..." oninput="_etapes[' + i + '].content=this.value">' + zTxt(e.content) + '</textarea>' +
       '</div>' +
       // Instruction + variantes
       '<div style="display:flex;flex-direction:column;gap:3px">' +
         '<div style="font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--blue)">Instruction</div>' +
-        '<input class="finput" placeholder="Comment il le fait..." value="' + (e.instruction||'').replace(/"/g,'&quot;') + '" oninput="_etapes[' + i + '].instruction=this.value" style="border-color:color-mix(in srgb, var(--blue) 30%, transparent)">' +
+        '<textarea class="finput zl" rows="1" placeholder="Comment il le fait..." oninput="_etapes[' + i + '].instruction=this.value" style="border-color:color-mix(in srgb, var(--blue) 30%, transparent)">' + zTxt(e.instruction) + '</textarea>' +
         '<div style="display:flex;flex-direction:column;gap:3px;padding-left:8px;border-left:2px solid color-mix(in srgb, var(--blue) 20%, transparent);margin-top:2px">' +
           variantLines(e.instruction_variants||[], 'instruction_variants', i, 'var(--blue)') +
         '</div>' +
@@ -6961,7 +6994,7 @@ function renderEtapesWrap() {
       // Question + variantes
       '<div style="display:flex;flex-direction:column;gap:3px">' +
         '<div style="font-family:var(--font-ui);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--red)">Question</div>' +
-        '<input class="finput" placeholder="Exploration par le questionnement..." value="' + (e.questionnement||'').replace(/"/g,'&quot;') + '" oninput="_etapes[' + i + '].questionnement=this.value" style="font-style:italic;border-color:color-mix(in srgb, var(--red) 30%, transparent)">' +
+        '<textarea class="finput zl" rows="1" placeholder="Exploration par le questionnement..." oninput="_etapes[' + i + '].questionnement=this.value" style="font-style:italic;border-color:color-mix(in srgb, var(--red) 30%, transparent)">' + zTxt(e.questionnement) + '</textarea>' +
         '<div style="display:flex;flex-direction:column;gap:3px;padding-left:8px;border-left:2px solid color-mix(in srgb, var(--red) 20%, transparent);margin-top:2px">' +
           variantLines(e.question_variants||[], 'question_variants', i, 'var(--red)') +
         '</div>' +
@@ -7923,6 +7956,52 @@ function refreshCriteriaChips() {
 // ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
+
+// ═══════════════════════════════════════
+// v78 : ZONES DE TEXTE
+// Hauteur ajustée au contenu (repli pour les navigateurs sans field-sizing).
+// Classe zl : texte d'un seul paragraphe, la touche Entrée n'y crée pas de ligne.
+// ═══════════════════════════════════════
+(function() {
+  document.addEventListener('beforeinput', function(e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('zl') && (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph')) e.preventDefault();
+  });
+  document.addEventListener('paste', function(e) {
+    var t = e.target;
+    if (!t.classList || !t.classList.contains('zl') || !e.clipboardData) return;
+    var x = e.clipboardData.getData('text/plain');
+    if (!/[\r\n]/.test(x)) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, x.trim().replace(/\s*[\r\n]+\s*/g, ' '));
+  });
+  if (window.CSS && CSS.supports && CSS.supports('field-sizing', 'content')) return;
+
+  function ajuster(t) {
+    if (!t.offsetWidth || t.classList.contains('tpl-area')) return;
+    var p = t.parentElement, pos = [];
+    while (p) { if (p.scrollTop) pos.push([p, p.scrollTop]); p = p.parentElement; }
+    t.style.height = 'auto';
+    t.style.height = (t.scrollHeight + t.offsetHeight - t.clientHeight) + 'px';
+    pos.forEach(function(x) { x[0].scrollTop = x[1]; });
+  }
+  document.addEventListener('input', function(e) { if (e.target.tagName === 'TEXTAREA') ajuster(e.target); });
+  var largeurs = new WeakMap();
+  var ro = window.ResizeObserver && new ResizeObserver(function(l) {
+    l.forEach(function(x) {
+      var t = x.target, w = t.offsetWidth;
+      if (!t.isConnected) { ro.unobserve(t); return; }
+      if (largeurs.get(t) !== w) { largeurs.set(t, w); ajuster(t); }
+    });
+  });
+  function suivre(n) {
+    if (n.nodeType !== 1) return;
+    (n.tagName === 'TEXTAREA' ? [n] : Array.from(n.querySelectorAll('textarea'))).forEach(function(t) { ajuster(t); if (ro) ro.observe(t); });
+  }
+  new MutationObserver(function(l) { l.forEach(function(m) { m.addedNodes.forEach(suivre); }); }).observe(document.body, { childList: true, subtree: true });
+  suivre(document.body);
+})();
+
 var viewMode = 'grid';
 buildCriteriaCards();
 showHomepage();
